@@ -12,6 +12,33 @@ Kart, grafik, ikon, şablon/"AI" görünümlü ekran, animasyonlu başlık, zoom
 Rakamlar ve marka adları da normal altyazı olarak geçer. Ekranda yalnızca: Aysun + altyazı + seyrek gerçek görsel/ekran kaydı kesiti + (gerekirse) kişi sticker'ı + girişte daktilo yazısı.
 Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İnternetten görsel bulunmaz; kişi fotoğraflarını Aysun verir.
 
+## Konumlanma (her kurgu kararının ölçütü)
+Tam doküman Drive'da: `claude` → `ozel (paylasim kapali)` → "Aysun Bektas - Konumlanma ve Video Formatlari.pdf". Her oturumda işe başlamadan oku. (Bu depo herkese açık olabilir; dokümanın içeriğini buraya kopyalama.)
+- **Hedef his: güvenilir, samimi, şeffaf, uzman.** Söylediği şey ondan ötürü inandırıcı olmalı.
+- Ton: sakin tempolu, net fikirli, sohbeti sıcak; arkadaşına evde anlatır gibi, göz hizasından. Sunucu tonu YOK.
+- Referans: anlatım akışı Nazlıcan Yöney (değişim → gerilim → tez → kanıt → yeniden yorum, ilerleyen bir düşünce), format mekaniği Grace Andrews.
+- Video iskeleti: Soru → İlke → Mesela (marka hikâyesi) → Sahada gördüğüm → Sana ne. Süre çoğunlukla 45–90 sn, araştırma/vaka 90–150 sn.
+
+### Tekrar seçerken öncelik sırası (Aysun'un kuralı: kameraya verdiği samimiyet en önemlisi)
+1. **Kameraya samimiyet ve güven:** gözü lenste, rahat, arkadaşına anlatır gibi; ezberden okuyor/metne bakıyor görünen, aceleyle söylenen, "rol yapan" tekleri ele.
+2. **Netlik:** cümle tam ve akıcı, takılma yok.
+3. **Canlılık:** gerçek merak, hayranlık, şaşırma, gülümseme anları ödüllendirilir; bir detayı beğendiğinde heyecanı görünmeli.
+4. **Teknik:** göz kapalı değil, kadraj/ışık iyi.
+Seçim tablosunda her seçimin gerekçesini bu ölçütlerle yaz.
+
+### Kurguda korunacak ritim
+- İlk cümleden sonra ve önemli cümlelerden sonra **bir nefeslik boşluk BIRAKILIR** (doküman: "fikri söyle, bitir, bir nefes bırak"). Sessizlik kesme bu duraklamaları yok etmemeli.
+- Hızlanma, şaşırma, gülme gibi doğal anlar kesilmez.
+- Marka ne yaptı / insanlar ne tepki verdi / Aysun'un yorumu ayrımı kurguda net hissedilmeli (gerekirse görsel geçişle).
+- Kapanış: tek cümlelik özet; uygunsa "sıradaki hangisi olsun?" daveti.
+
+### Ekran yazısı ve kanca
+- Ekran üstü açılış **ses kapalıyken** konuyu anlaşılır kılmalı; fazla kısaltılıp anlamını kaybeden başlık YAPMA.
+- Düz soru zayıf kanca: kapak/açılış merak uyandıran bir iddia ya da tanınan isim + beklenmedik sonuç olsun.
+- Gerektiğinde ilk karede konunun görseli (ör. Wrapped kartı) + soru yazısı birlikte gelir.
+- Seri adı görsele etiket olarak YAZILMAZ. Sabit kalanlar: yazı karakteri, #E85D2A, başlığın ekrandaki yeri, ışık, kadraj.
+- Eski işveren markalarının adı geçmez: kayıtta geçerse Aysun'a bildir.
+
 ## Akış
 
 ### 1. Kaynak
