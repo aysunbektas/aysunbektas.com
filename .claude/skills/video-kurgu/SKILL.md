@@ -28,7 +28,9 @@ Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İntern
 2. Yazıya dök: `scripts/transcribe.py` (faster-whisper, model `mobiuslabsgmbh/faster-whisper-large-v3-turbo`, Türkçe, kelime zamanlı). Gerekirse `pip install faster-whisper` ve `HF_HUB_DISABLE_XET=1` ile modeli indir.
 3. Tekrarları senaryo cümleleriyle eşleştir; her cümle için en iyi teki seç: takılma/"ııı" yok, cümle tam, enerji ve tonlama canlı, kameraya bakıyor, göz kapalı değil, kadraj/netlik iyi.
 4. **Seçim tablosunu Aysun'a göster** (cümle → seçilen tek → neden). İtiraz ederse değiştir.
-5. Sessizlikleri kes + sesi toklaştır (giriş hareketi hariç, bkz. madde 7): `scripts/cut_silence.py` (silencedetect -36 dB / 0.4 sn, baş 0.12 sn – son 0.22 sn pay; ses zinciri: highpass 75 Hz, afftdn, +3 dB @160 Hz tokluk, −2 dB @320 Hz çamur, +3 dB @3.5 kHz netlik, −2 dB @7.5 kHz sert "s", kompresör, loudnorm −14 LUFS).
+5. Sessizlikleri kes (giriş hareketi hariç, bkz. madde 7): `scripts/cut_silence.py` (silencedetect -36 dB / 0.4 sn, baş 0.12 sn – son 0.22 sn pay).
+   **Ses: DOĞAL kalır (Aysun'un seçimi).** Yalnızca `highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=8`. EQ/tokluk/netlik/exciter/oda havası ekleme; 9 farklı ayar denendi, hepsi ya buğulu, ya çıplak, ya tiz bulundu. Yedek: betikteki "1. ayar" yorumu (yalnızca Aysun isterse).
+   Ses kalitesini artırmanın asıl yolu çekim: yaka mikrofonu ya da telefonu yakına koymak.
 6. Doğal nefes ve ritim korunur; samimiyet bozulacak kadar sıkı kesme.
 7. **Giriş hareketi KESİLMEZ (Aysun'un kuralı):** Video, konuşmadan önceki doğal bir hareketle açılır: koltuğa oturma, saçla oynama, kameraya eğilip elini çekme gibi. Bu sessiz ama hareketli anlar sessizlik kesmede ATILMAZ; ham çekimlerdeki bu tür anları ara (kare kare bak + kare farkı ile hareket ölçümü), en iyisini seç ve videonun başına koy (~1–2.5 sn), ardından ilk cümle gelir. Kamera ayarlarken çekilmiş kareler (lense çok yakın, bulanık, kadraj dışı) giriş hareketi sayılmaz.
    Daktilo yazısı konuşma başladığında yazılmaya başlar; hareket sırasında ekran yazısız ya da yalnızca yanıp sönen "_" ile kalır.

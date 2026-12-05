@@ -17,11 +17,9 @@ for a,b in speech:
     if segs and a<=segs[-1][1]+0.05: segs[-1][1]=b
     else: segs.append([a,b])
 print("segments:",[(round(a,2),round(b,2)) for a,b in segs], "total",round(sum(b-a for a,b in segs),2),"of",round(dur,2))
-voice=("highpass=f=75,afftdn=nf=-28:tn=1,"
-       "equalizer=f=160:t=q:w=1.0:g=3,equalizer=f=320:t=q:w=1.2:g=-2,"
-       "equalizer=f=3500:t=q:w=1.0:g=3,equalizer=f=7500:t=q:w=2:g=-2,"
-       "acompressor=threshold=-21dB:ratio=3:attack=8:release=120:makeup=2,"
-       "loudnorm=I=-14:TP=-1.5:LRA=7")
+# Standart (Aysun onayı): doğal ses, renk katan işlem yok. Yalnızca alt uğultu + seviye.
+voice="highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=8"
+# Yedek "1. ayar": highpass=f=75,afftdn=nf=-28:tn=1,equalizer=f=160:t=q:w=1.0:g=3,equalizer=f=320:t=q:w=1.2:g=-2,equalizer=f=3500:t=q:w=1.0:g=3,equalizer=f=7500:t=q:w=2:g=-2,acompressor=threshold=-21dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7
 import os, tempfile
 tmp=tempfile.mkdtemp(prefix="segs_", dir=os.path.dirname(out))
 parts=[]
