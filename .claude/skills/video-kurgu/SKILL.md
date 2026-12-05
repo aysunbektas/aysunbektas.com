@@ -39,6 +39,26 @@ Seçim tablosunda her seçimin gerekçesini bu ölçütlerle yaz.
 - Seri adı görsele etiket olarak YAZILMAZ. Sabit kalanlar: yazı karakteri, #E85D2A, başlığın ekrandaki yeri, ışık, kadraj.
 - Eski işveren markalarının adı geçmez: kayıtta geçerse Aysun'a bildir.
 
+## Bilgilendiricilik ilkeleri (Grace Andrews, Nazlıcan Yöney, Jade referanslarından)
+1. **Kanca = izleyicinin gerçek sorusu ya da cesur bir iddia.** ("Bir hook seni kurtarmaz", "Grace, neden beni izleyenler rakipten alıyor?", "OpenAI'ın son blogunu okudunuz mu? Tahmin ediyorum okumadınız, gelin anlatayım.")
+2. **Güven erken kurulur:** kim olduğunu/neden bildiğini ya da önyargısını ilk 10 sn'de açıkça söyler (şeffaflık). Kurguda bu cümle KESİLMEZ.
+3. **Kavrama bir isim verilir** ("retention", "attention funnel") ve **gündelik bir benzetmeyle** açılır ("stajyer ajanlar", "bankanın hırsız işe alması").
+4. **Numaralı yapı:** "üç ipucu / üç görev / dört sebep". Kurguda her madde başında yeni bir altyazı vurgusu (turuncu) ve gerekirse kısa bir kesme.
+5. **Kanıt ekranda gösterilir:** makale/rapor ekran görüntüsü, belgesel afişi, gerçek gönderi. Gerçek kaynak görseli = tasarım değildir, kullanılır.
+6. **İnsanlık anı:** küçük bir itiraf/esprili hata ("variety diyemiyorum") güveni artırır, kesilmez.
+7. **Kapanış = tek cümlelik akılda kalan özet** ("biraz mecburiyet, biraz güven, biraz regülasyon, biraz caka") + yumuşak çağrı.
+
+## Format kütüphanesi (Aysun her video için hangisi olduğunu söyler)
+| Kod | Referans | Kurgu |
+|---|---|---|
+| **F1 – Tek çekim anlatım** | Nazlıcan Yöney (OpenAI blog videosu) | Neredeyse kesintisiz konuşma; altyazı her cümlede; 1–2 kanıt görseli (afiş/ekran görüntüsü); efekt yok. Aysun'a en yakın varsayılan format. |
+| **F2 – Soru → bağlam → kavram → kanıt → özet** | Grace Andrews | Açılışta izleyici sorusu (gerekirse kamera arkasından/ekran yazısıyla); konuşma arasında Aysun'un çalışırken çekilmiş ara görüntüleri (laptop, kahve), makale/gönderi ekran görüntüleri; "uzun cevabın kısası" kapanışı. |
+| **F3 – Numaralı ipuçları** | Jade (retention videosu) | Her madde başında kısa bir kesme (ara görüntü ya da sade bir başlık anı); maddeler altyazıda turuncu vurgulu; sonda takip çağrısı. Jade'deki renkli tam ekran kartlar YALNIZCA Aysun isterse ve site paletiyle (krem zemin + turuncu yazı). |
+Grace'in el çizimi şema stickerları (funnel) da yalnızca Aysun isterse; varsayılan değil.
+
+### Video başına brief (Aysun'dan istenecek)
+`Format: F1/F2/F3 · Referans an(lar): [video + saniye] · Kanıt görselleri: [...] · Özellikle istemediğim: [...]`
+
 ## Akış
 
 ### 1. Kaynak
