@@ -16,9 +16,9 @@ Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İntern
 
 ### 1. Kaynak
 - Ham videolar Google Drive'da: `claude` klasörü → proje alt klasörü (ör. `Spotify`). Klasörü Drive `search_files` ile adından bul (link bu dosyaya yazılmaz; site herkese açık).
-- Drive bağlayıcısı büyük dosyayı aktaramaz. Aysun klasörü geçici olarak "Bağlantıya sahip olan herkes – Görüntüleyen" yapar; indir:
+- Drive bağlayıcısı büyük dosyayı aktaramaz. Aysun `claude` klasörünün paylaşımını SÜREKLİ "Bağlantıya sahip olan herkes – Görüntüleyen" bıraktı; açıp kapatmasını isteme, doğrudan indir:
   `curl -sL -o DOSYA "https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t"`
-  (dosya ID'leri: Drive `search_files` ile `parentId = '<klasör id>'`). İndirme bitince Aysun'a paylaşımı "Kısıtlı" yapmasını söyle.
+  (dosya ID'leri: Drive `search_files` ile `parentId = '<klasör id>'`).
 - Sohbet yükleme sınırı 30 MB; referans videolar/fotoğraflar/ses kayıtları doğrudan yüklenebilir.
 - Aysun'dan metnin akışını (senaryo) iste; birebir okunmaz, akış içindir.
 - Ham dosyaları scratchpad'de ayrı bir `raw/` klasörüne koy (ortam geçicidir).
@@ -43,6 +43,7 @@ Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İntern
 Zaman çizelgesi tablosu: saniye aralığı → söylenen → altyazı (turuncu vurgulanacak kelime) → ekrana gelen görsel/kesit/sticker. Onaysız render alma.
 
 ### 5. CapCut teslimi
+CapCut'ın konnektörü/API'si yok. Ara görüntüleri (B-roll), altyazıyı, girişi, sticker'ı BEN yerleştiririm; Aysun CapCut'ta YALNIZCA efekt seslerini ekler. Listeyi şu biçimde ver: `0:01.8 → "keyboard typing" (neden)`. Videoda en fazla 3–4 sakin efekt.
 Aysun'un CapCut'ta ince ayar yapabilmesi için ayrı katmanlar teslim et:
 - `temiz_kurgu.mp4` – kesilmiş, sesi işlenmiş, yazısız video (1080x1920, 30 fps)
 - `altyazi.srt` – cümle parçaları, zaman kodlu
