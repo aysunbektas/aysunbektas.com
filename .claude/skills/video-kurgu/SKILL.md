@@ -152,6 +152,11 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 | Kişi sticker'ı | Siyah-beyaz, ~16 px beyaz sticker kenarı, ekran kenarından yumuşak girip çıkar, zıplama/gölge yok (`scripts/sticker.py`, düz arka planlı fotoğraflar için) |
 | Fontların yeri | Site deposu `fonts/` (woff2: latin + latin-ext birlikte kullan, Türkçe karakterler latin-ext'te). ASS/ffmpeg için TTF'e çevir ve iki alt kümeyi birleştir (fontTools; Bricolage değişken font → önce `instancer` ile wght=800). Caladea: `/usr/share/fonts/truetype/crosextra/`. |
 
+## Renk (color) ve tek geçişleri
+- **Renk (VARSAYILAN, Aysun'un referansları: merveyilmaz.edit + evincebioglu karelerinden ölçüldü):** düşük kontrast, siyahlar kaldırılmış, hafif soft, doygunluk düşük, sıcaklık biraz azaltılmış. Ölçüm hedefi (luma 1. yüzdelik ≈0.10–0.13, ort. doygunluk ≈0.20–0.22). Filtre ("3. ayar"): `curves=all='0/0.08 0.25/0.30 0.5/0.53 0.75/0.76 1/0.92',eq=saturation=0.65,colorbalance=rm=-0.03:bm=0.025,split[a][b];[b]gblur=sigma=16[bb];[a][bb]blend=all_mode=screen:all_opacity=0.16`. Yedek daha hafif "1. ayar": `curves=all='0/0.04 0.25/0.26 0.5/0.51 0.75/0.75 1/0.95',eq=saturation=0.8,colorbalance=rm=-0.02:bm=0.015`. Her yeni çekim ışığında ölçüp ayarla. Renk, görsel/ekran kaydı katmanlarına UYGULANMAZ (yalnızca Aysun'un görüntüsüne).
+- **Tekler arası geçiş: neredeyse görünmez.** "Hiç durmamışım gibi akıcı" olmalı. Kesme noktası, iki tekte baş/beden konumunun en yakın olduğu kareden seçilir (kare farkı ölçülerek); görüntüde 3 karelik (0.1 sn) yumuşak geçiş, seste 30 ms çapraz geçiş. Zoom/whoosh/flash YOK. Aynı kadrajda zıplama kaçınılmazsa o noktaya bir görsel (G3/G10) ya da tek kelime anı denk getirilir.
+- **Altyazı her zaman açık:** videonun tamamında, daktilo giriş cümlesinden sonra kelime kümesi stiliyle.
+
 ## Referans dünyası
 - Kameraya konuşan, sabit kadraj, doğal ışık, samimi.
 - Görseller seyrek ve yalnızca anlatılanla birebir ilgili anlarda.
