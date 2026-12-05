@@ -79,6 +79,7 @@ Referanslar: **FC** = "Fight Club / Gölge arketipi" 3 dk videosu (Aysun'un favo
 | G13 | **Kavram başlığı** ⚑ | Bir kavram adı büyük yazıyla ekranda belirir ("gölge arketipi") – bizde Inter Display + turuncu | FC 0:25–0:27, 2:49 |
 | G14 | **Karartma + tek kelime** ⚑ | Görüntü kararır, ortada turuncu tek kelime (dramatik an) | FC 2:37–2:39 ("NEVROZ") |
 | G15 | **Işık geçişi** | Bir görsele/sahneye geçerken kısa ışık parlaması (film yanığı) | FC 1:17–1:19 |
+**Geliş şekli (VARSAYILAN, Aysun'un isteği): fare tıklaması.** Görsel içeren efektlerde (G1–G7, G10, G11) ekranın sağ altından bir fare imleci (`assets/cursor.png`, siyah kenarlı beyaz ok) ~0.38 sn'de hedefe kayar (ease-out), ~0.45 sn'de "tıklar" (imleç 0.1 sn %86'ya küçülür), görsel o anda %90→%100 boyuta 0.12 sn'de açılır; imleç 1.0 sn'de silinir. Tık sesi CapCut'tan Aysun ekler (SFX listesine "mouse click" + saniye yaz); önizleme için earshot `click/mouse`. Yazı efektleri (G8 yazısı, G12–G14) tıkla gelmez.
 Ses eşlikleri: **S1 Radyo** (FC 0:11–0:13'teki soru cümlesi gibi), **S2 Hayal** (net versiyon). Kod: `scripts/g_katalog_demo.sh` (G1–G15 ffmpeg tarifleri; G1 maskesi rembg ile önceden üretilir). Görsel kaynağı seçerken ekran kaydının GEÇİŞ animasyonu anını değil, oturmuş/sabit anını al.
 
 ## Akış
