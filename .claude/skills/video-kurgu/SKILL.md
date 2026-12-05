@@ -1,0 +1,83 @@
+---
+name: video-kurgu
+description: Aysun Bektaş'ın Instagram Reels videolarını kurgular. Ham çekimlerden (tekrarlı, uzun kayıtlar) en iyi tekleri seçer, sessizlikleri keser, sesi toklaştırır, marka kitine göre altyazı/daktilo girişi/sticker ekler; kanca seçenekleri, storyboard, CapCut teslimi, kapak ve caption üretir. "Video editle", "reels kurgula", "ham çekimleri kes", "altyazı ekle", "kapak yap", "caption yaz" gibi isteklerde kullan.
+---
+
+# Video Kurgu (Aysun – Instagram Reels)
+
+Her adımda Türkçe konuş, sade ve kısa anlat. ★ işaretli adımlar **onay noktasıdır**: Aysun onaylamadan bir sonraki adıma geçme.
+
+## 1 numaralı kural – TASARIM YOK
+Kart, grafik, ikon, şablon/"AI" görünümlü ekran, animasyonlu başlık, zoom/sarsıntı/parlama efekti, sert geçiş YAPILMAZ.
+Rakamlar ve marka adları da normal altyazı olarak geçer. Ekranda yalnızca: Aysun + altyazı + seyrek gerçek görsel/ekran kaydı kesiti + (gerekirse) kişi sticker'ı + girişte daktilo yazısı.
+Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İnternetten görsel bulunmaz; kişi fotoğraflarını Aysun verir.
+
+## Akış
+
+### 1. Kaynak
+- Ham videolar Google Drive'da: `claude` klasörü → proje alt klasörü (ör. `Spotify`). Klasör: https://drive.google.com/drive/folders/1ww1WPQI-ApEqlGoDjjBk_zthSK-FDORG
+- Drive bağlayıcısı büyük dosyayı aktaramaz. Aysun klasörü geçici olarak "Bağlantıya sahip olan herkes – Görüntüleyen" yapar; indir:
+  `curl -sL -o DOSYA "https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t"`
+  (dosya ID'leri: Drive `search_files` ile `parentId = '<klasör id>'`). İndirme bitince Aysun'a paylaşımı "Kısıtlı" yapmasını söyle.
+- Sohbet yükleme sınırı 30 MB; referans videolar/fotoğraflar/ses kayıtları doğrudan yüklenebilir.
+- Aysun'dan metnin akışını (senaryo) iste; birebir okunmaz, akış içindir.
+- Ham dosyaları scratchpad'de ayrı bir `raw/` klasörüne koy (ortam geçicidir).
+
+### 2. Kurgu
+1. Sesi çıkar: `ffmpeg -i X.MOV -vn -ac 1 -ar 16000 X.wav`
+2. Yazıya dök: `scripts/transcribe.py` (faster-whisper, model `mobiuslabsgmbh/faster-whisper-large-v3-turbo`, Türkçe, kelime zamanlı). Gerekirse `pip install faster-whisper` ve `HF_HUB_DISABLE_XET=1` ile modeli indir.
+3. Tekrarları senaryo cümleleriyle eşleştir; her cümle için en iyi teki seç: takılma/"ııı" yok, cümle tam, enerji ve tonlama canlı, kameraya bakıyor, göz kapalı değil, kadraj/netlik iyi.
+4. **Seçim tablosunu Aysun'a göster** (cümle → seçilen tek → neden). İtiraz ederse değiştir.
+5. Sessizlikleri kes + sesi toklaştır: `scripts/cut_silence.py` (silencedetect -36 dB / 0.4 sn, baş 0.12 sn – son 0.22 sn pay; ses zinciri: highpass 75 Hz, afftdn, +3 dB @160 Hz tokluk, −2 dB @320 Hz çamur, +3 dB @3.5 kHz netlik, −2 dB @7.5 kHz sert "s", kompresör, loudnorm −14 LUFS).
+6. Doğal nefes ve ritim korunur; samimiyet bozulacak kadar sıkı kesme.
+7. Yanlış söylenen isim/rakam varsa: Aysun dış ses kaydeder, o anda ekrana kişinin görüntüsü gelir.
+
+### 3. ★ Kanca: 3 seçenek
+İlk 1–3 saniye için 3 farklı açılış öner (ham çekimdeki farklı cümle/tek ya da cümle sırası). Her biri için: söylenen cümle, daktilo girişte yazılacak metin, neden işe yarar. Aysun birini seçer.
+
+### 4. ★ Storyboard
+Zaman çizelgesi tablosu: saniye aralığı → söylenen → altyazı (turuncu vurgulanacak kelime) → ekrana gelen görsel/kesit/sticker. Onaysız render alma.
+
+### 5. CapCut teslimi
+Aysun'un CapCut'ta ince ayar yapabilmesi için ayrı katmanlar teslim et:
+- `temiz_kurgu.mp4` – kesilmiş, sesi işlenmiş, yazısız video (1080x1920, 30 fps)
+- `altyazi.srt` – cümle parçaları, zaman kodlu
+- `gorseller/` – kullanılan kesitler, sticker PNG'leri (şeffaf)
+- `sesler/` – klavye efekti vb.
+- Kısa not: hangi görsel hangi saniyede.
+
+### 6. Final
+Tam render (marka kiti ile): 1080x1920, 30 fps, H.264 CRF ~18, AAC 192k, `+faststart`. Müzik gömülmez (Instagram içinden eklenir). Yazılar güvenli alanda (altta ~420 px ve sağdaki buton sütunu boş). Önce düşük çözünürlüklü önizleme gönder, onaydan sonra final.
+
+### 7. ★ Kapak
+Videonun içinden en iyi 3 kare (göz açık, ifade canlı) + kısa kapak başlığı önerisi (altyazı stiliyle aynı: beyaz serif + turuncu vurgu). 1080x1920, ortadaki 1080x1350 alanı profil ızgarasında görünecek şekilde. Aysun seçer.
+
+### 8. Caption
+Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa paragraflar; sonda soru (yorum tetikleyici); 3–5 alakalı hashtag. Rakam/isim kaynaklarını kontrol etmesini hatırlat.
+
+## Marka kiti
+
+| Öğe | Değer |
+|---|---|
+| Ana turuncu | `#E85D2A` (koyu ton `#C9481A`) |
+| Mor (site) | `#4B1B35` · Krem `#F5EFE6` |
+| Altyazı – normal kelimeler | Beyaz, serif: **Caladea** Regular (~96 px @1080x1920) |
+| Altyazı – vurgu kelime | Turuncu, **Bricolage Grotesque** ExtraBold 800 (~118 px) |
+| Gölge | Yumuşak, bulanık koyu gölge (alfa ~%70, blur ~10), kontur YOK |
+| Altyazı düzeni | Küçük harf, cümle parçaları, en fazla 2 satır, yatayda ortalı, göğüs hizası (y ≈ 1210–1320); her altyazıda en fazla bir turuncu vurgu |
+| Görsel/kesit penceresi | Göğüs hizası, kenarları yumuşak (buğulu); açıkken altyazı pencerenin hemen üstüne kayar |
+| Giriş (kanca) | Daktilo efekti, **IBM Plex Mono** 500, turuncu, ~72 px, SOLA YASLI (x≈80, y≈300), sonda yanıp sönen "_"; harfler konuşmayla eşzamanlı |
+| Klavye sesi | Gerçek kayıt: Mixkit #2532 "Typing on a laptop keyboard" (https://assets.mixkit.co/active_storage/sfx/2532/2532-preview.mp3, Mixkit ücretsiz SFX lisansı). `scripts/keys_real.py` tek tek tuş seslerini ayırıp her harfe yerleştirir. Sentetik ses KULLANMA (beğenilmedi). |
+| Kişi sticker'ı | Siyah-beyaz, ~16 px beyaz sticker kenarı, ekran kenarından yumuşak girip çıkar, zıplama/gölge yok (`scripts/sticker.py`, düz arka planlı fotoğraflar için) |
+| Fontların yeri | Site deposu `fonts/` (woff2: latin + latin-ext birlikte kullan, Türkçe karakterler latin-ext'te). ASS/ffmpeg için TTF'e çevir ve iki alt kümeyi birleştir (fontTools; Bricolage değişken font → önce `instancer` ile wght=800). Caladea: `/usr/share/fonts/truetype/crosextra/`. |
+
+## Referans dünyası
+- Kameraya konuşan, sabit kadraj, doğal ışık, samimi.
+- Görseller seyrek ve yalnızca anlatılanla birebir ilgili anlarda.
+- Referans alınan altyazı: "uyurken dünya / **çalkalandı.**" (beyaz serif üst satır + turuncu kalın vurgu, yumuşak gölge).
+- Referans alınan giriş: daktilo ile harf harf yazılan cümle + klavye sesi (vizör çerçevesi / REC ikonu / büyük renkli rakam kartı ALINMAZ).
+
+## Araçlar
+- ffmpeg/ffprobe (kurulu), libass (altyazı render), Python: faster-whisper, numpy, scipy, Pillow, fontTools.
+- HyperFrames (HTML → video, `npx hyperframes`) opsiyonel; kullanılırsa gsap'i yerel `vendor/` klasöründen yükle (CDN erişimi olmayabilir).
+- 4K HEVC çözme yavaştır: uzun işleri arka planda çalıştır.
