@@ -79,7 +79,7 @@ Referanslar: **FC** = "Fight Club / Gölge arketipi" 3 dk videosu (Aysun'un favo
 | G13 | **Kavram başlığı** ⚑ | Bir kavram adı büyük yazıyla ekranda belirir ("gölge arketipi") – bizde Inter Display + turuncu | FC 0:25–0:27, 2:49 |
 | G14 | **Karartma + tek kelime** ⚑ | Görüntü kararır, ortada turuncu tek kelime (dramatik an) | FC 2:37–2:39 ("NEVROZ") |
 | G15 | **Işık geçişi** | Bir görsele/sahneye geçerken kısa ışık parlaması (film yanığı) | FC 1:17–1:19 |
-Ses eşlikleri: **S1 Radyo** (FC 0:11–0:13'teki soru cümlesi gibi), **S2 Hayal** (net versiyon). Kod: demo `scratchpad/matte` (G1–G3, G6), ilk gerçek videoda `scripts/yerlesim.py` olarak kalıcılaştır.
+Ses eşlikleri: **S1 Radyo** (FC 0:11–0:13'teki soru cümlesi gibi), **S2 Hayal** (net versiyon). Kod: `scripts/g_katalog_demo.sh` (G1–G15 ffmpeg tarifleri; G1 maskesi rembg ile önceden üretilir). Görsel kaynağı seçerken ekran kaydının GEÇİŞ animasyonu anını değil, oturmuş/sabit anını al.
 
 ## Akış
 
