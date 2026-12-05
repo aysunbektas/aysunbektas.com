@@ -43,7 +43,7 @@ Aysun'un CapCut'ta ince ayar yapabilmesi için ayrı katmanlar teslim et:
 - `temiz_kurgu.mp4` – kesilmiş, sesi işlenmiş, yazısız video (1080x1920, 30 fps)
 - `altyazi.srt` – cümle parçaları, zaman kodlu
 - `gorseller/` – kullanılan kesitler, sticker PNG'leri (şeffaf)
-- `sesler/` – klavye efekti vb.
+- **Efekt sesleri CapCut'tan eklenir (Aysun'un kuralı):** videoya hiçbir efekt sesi gömülmez. Bunun yerine bir **efekt sesi listesi** ver: saniye → önerilen CapCut efekti (arama kelimesiyle, ör. "keyboard typing", "pop", "whoosh") → neden. Efektler seyrek ve sade olur.
 - Kısa not: hangi görsel hangi saniyede.
 
 ### 6. Final
@@ -67,7 +67,7 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 | Altyazı düzeni | Küçük harf, cümle parçaları, en fazla 2 satır, yatayda ortalı, göğüs hizası (y ≈ 1210–1320); her altyazıda en fazla bir turuncu vurgu |
 | Görsel/kesit penceresi | Göğüs hizası, kenarları yumuşak (buğulu); açıkken altyazı pencerenin hemen üstüne kayar |
 | Giriş (kanca) | Daktilo efekti, **IBM Plex Mono** 500, turuncu, ~72 px, SOLA YASLI (x≈80, y≈300), sonda yanıp sönen "_"; harfler konuşmayla eşzamanlı |
-| Klavye sesi | Gerçek kayıt: Mixkit #2532 "Typing on a laptop keyboard" (https://assets.mixkit.co/active_storage/sfx/2532/2532-preview.mp3, Mixkit ücretsiz SFX lisansı). `scripts/keys_real.py` tek tek tuş seslerini ayırıp her harfe yerleştirir. Sentetik ses KULLANMA (beğenilmedi). |
+| Klavye sesi | **CapCut'tan** (Aysun'un tercihi): CapCut teslimindeki videoda giriş klavye sesi OLMADAN verilir; Aysun CapCut'ta Ses → Ses efektleri → "keyboard / typing" efektini girişin başlangıç saniyesine ekler. Teslim notunda girişin başlangıç–bitiş saniyesini yaz. Yedek: Mixkit #2532 (`scripts/keys_real.py`). Sentetik ses KULLANMA (beğenilmedi). |
 | Kişi sticker'ı | Siyah-beyaz, ~16 px beyaz sticker kenarı, ekran kenarından yumuşak girip çıkar, zıplama/gölge yok (`scripts/sticker.py`, düz arka planlı fotoğraflar için) |
 | Fontların yeri | Site deposu `fonts/` (woff2: latin + latin-ext birlikte kullan, Türkçe karakterler latin-ext'te). ASS/ffmpeg için TTF'e çevir ve iki alt kümeyi birleştir (fontTools; Bricolage değişken font → önce `instancer` ile wght=800). Caladea: `/usr/share/fonts/truetype/crosextra/`. |
 
