@@ -157,6 +157,21 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 - **Tekler arası geçiş: neredeyse görünmez.** "Hiç durmamışım gibi akıcı" olmalı. Kesme noktası, iki tekte baş/beden konumunun en yakın olduğu kareden seçilir (kare farkı ölçülerek); görüntüde 3 karelik (0.1 sn) yumuşak geçiş, seste 30 ms çapraz geçiş. Zoom/whoosh/flash YOK. Aynı kadrajda zıplama kaçınılmazsa o noktaya bir görsel (G3/G10) ya da tek kelime anı denk getirilir.
 - **Altyazı her zaman açık:** videonun tamamında, daktilo giriş cümlesinden sonra kelime kümesi stiliyle.
 
+## Spotify videosundan çıkan kurgu dersleri (Aysun'un geri bildirimleri)
+- **Süre:** en fazla 1,5–2 dk. Hedef ~1:35.
+- **A/V senkron:** her parça video ve ses AYNI uzunlukta olmalı (kesimler 1/30 sn'ye yuvarlanır; ses `apad,atrim=duration=d`, video `trim=duration=d`). Yoksa 40+ parçada kayma birikir ("ses görüntüyle oturmuyor").
+- **Kesme:** cümle içini doğrama; yalnızca 0,4 sn'den uzun duraksamaları ~0,25 sn'ye indir, parça baş/son sessizliğini kırp. Kelime sonlarına ≥0,15 sn pay.
+- **Tekrar/takılma kontrolü (ZORUNLU):** final videoyu whisper ile yazıya dök; tekrar eden cümle, olasılığı <0,6 kelime (takılma/yutma), 0,45 sn+ boşluk listesini çıkar ve düzelt. Takılan cümle için başka tekin olasılık skoru en yüksek olanı al.
+- **Tek seçimi:** canlılık için perde (f0) oynaklığı + seviye ölç; mikrofonun zayıf/arka plan gürültülü tekleri (konuşma p90 ve gürültü p10 farkı < ~28 dB) ele.
+- **Açılış:** konuşma, kameraya uzanıp geri çekildiği anda başlar.
+- **Radyo efekti:** yalnızca alıntı/iç ses kelimelerine ("niye paylaşayım"), kenarlarda 0,12 sn yumuşak geçişle; Aysun isterse kendi cümlesine.
+- **Canlılık:** fare tıklaması sesli (her görselde), seyrek "pop" (turuncu anahtar kelimelerde, ≥6,5 sn arayla), G8/G14'e "whoosh", "cevap veriyor"a mesaj sesi, "paylaştım"a deklanşör; bazı cümle başlarında %8–10 hafif yakınlaşma (kesmeleri de gizler). Sesler earshot ile üretilir (`scripts/sfx_mix.py`).
+- **Klavye:** her harfe değil; ≥0,17 sn arayla tek tek duyulan temiz tıklar, yumuşak laptop klavyesi (`scripts/place_clean.py`).
+- **Rötuş:** hafif (`scripts/retouch.py`: yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma); saça dokunma.
+- **G8/G14 arka planı:** Aysun karartılmış+bulanık hafifçe görünür.
+- **Logo:** gerçek logo dosyası Aysun'dan alınır (beyaz zemin şeffaflaştırılır), tek yerde, tıkla gelir. Logo çizme.
+- **Pipeline:** `pieces_spot.py` (parçalar+renk+ses) → `retouch.py` → `build_spot.py` (altyazı/daktilo/olay zamanları) → `render_spot.py` (G efektleri, tık, SFX, loudnorm).
+
 ## Referans dünyası
 - Kameraya konuşan, sabit kadraj, doğal ışık, samimi.
 - Görseller seyrek ve yalnızca anlatılanla birebir ilgili anlarda.
