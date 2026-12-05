@@ -59,6 +59,18 @@ Grace'in el çizimi şema stickerları (funnel) da yalnızca Aysun isterse; vars
 ### Video başına brief (Aysun'dan istenecek)
 `Format: F1/F2/F3 · Referans an(lar): [video + saniye] · Kanıt görselleri: [...] · Özellikle istemediğim: [...]`
 
+
+### Görsel yerleşim dili (Aysun'un favorisi: "Fight Club / Gölge arketipi" 3 dk'lık video)
+Aysun bu videonun tarzını istiyor: görsel bazen ARKADA, bazen yanda/sağ üstte, bazen ÖNDE, bazen ekran ikiye bölünmüş; ara sıra bir cümlede radyo sesi (referansta 0:11–0:13 soru cümlesi). Ama izleyiciyi yormadan: bir anda tek yerleşim, aynı yerleşim art arda 3'ten fazla değil, görsel yalnızca anlatılan şeyle birebir ilgiliyken.
+| Yerleşim | Ne zaman | Nasıl |
+|---|---|---|
+| **Arkada** | Konunun "dünyası"nı kurarken (poster, ana ekran) | Kişi `rembg` (`u2net_human_seg`, only_mask, 540x960'ta üret → 1080'e büyüt, gblur 2) ile ayrılır; görsel başın arkasında üst-ortada (~600 px genişlik, y≈150); kişi üstte kalır |
+| **Yanda / sağ üst** | Bir isim, kişi, küçük kanıt söylenirken | ~330 px kutu, başın yanında (x≈700, y≈230), yüzü kapatmaz |
+| **Önde** | Liste, araştırma, ekran kaydı gösterilirken | ~470 px kutu, göğüs hizası (y≈1190), yüzün altında kalır |
+| **Ekran ikiye bölünmüş** | Görselin kendisi anlatıyı taşırken (scroll, film/ekran kaydı) | Üstte Aysun (yüz kırpılı, 1080x960), altta görsel (1080x960) |
+| **Tam ekran** (seyrek) | Güçlü tek an / alıntı | Görsel tam ekran, ses devam |
+Kutular: köşeler hafif yuvarlak (~18 px), kenarlık/çerçeve yok, 0.25–0.3 sn fade ile gelir; zıplama/büyüme yok. Görsel malzeme: Aysun'un ekran kayıtları, makale/araştırma ekranları (scroll'lu), gerçek fotoğraflar. Kod örneği: demo `scratchpad/matte` (render komutları SKILL'e taşınacak script: `scripts/yerlesim.sh`, ilk gerçek videoda yazılacak).
+
 ## Akış
 
 ### 1. Kaynak
