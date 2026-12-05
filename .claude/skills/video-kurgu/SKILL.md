@@ -60,16 +60,26 @@ Grace'in el çizimi şema stickerları (funnel) da yalnızca Aysun isterse; vars
 `Format: F1/F2/F3 · Referans an(lar): [video + saniye] · Kanıt görselleri: [...] · Özellikle istemediğim: [...]`
 
 
-### Görsel yerleşim dili (Aysun'un favorisi: "Fight Club / Gölge arketipi" 3 dk'lık video)
-Aysun bu videonun tarzını istiyor: görsel bazen ARKADA, bazen yanda/sağ üstte, bazen ÖNDE, bazen ekran ikiye bölünmüş; ara sıra bir cümlede radyo sesi (referansta 0:11–0:13 soru cümlesi). Ama izleyiciyi yormadan: bir anda tek yerleşim, aynı yerleşim art arda 3'ten fazla değil, görsel yalnızca anlatılan şeyle birebir ilgiliyken.
-| Yerleşim | Ne zaman | Nasıl |
-|---|---|---|
-| **Arkada** | Konunun "dünyası"nı kurarken (poster, ana ekran) | Kişi `rembg` (`u2net_human_seg`, only_mask, 540x960'ta üret → 1080'e büyüt, gblur 2) ile ayrılır; görsel başın arkasında üst-ortada (~600 px genişlik, y≈150); kişi üstte kalır |
-| **Yanda / sağ üst** | Bir isim, kişi, küçük kanıt söylenirken | ~330 px kutu, başın yanında (x≈700, y≈230), yüzü kapatmaz |
-| **Önde** | Liste, araştırma, ekran kaydı gösterilirken | ~470 px kutu, göğüs hizası (y≈1190), yüzün altında kalır |
-| **Ekran ikiye bölünmüş** | Görselin kendisi anlatıyı taşırken (scroll, film/ekran kaydı) | Üstte Aysun (yüz kırpılı, 1080x960), altta görsel (1080x960) |
-| **Tam ekran** (seyrek) | Güçlü tek an / alıntı | Görsel tam ekran, ses devam |
-Kutular: köşeler hafif yuvarlak (~18 px), kenarlık/çerçeve yok, 0.25–0.3 sn fade ile gelir; zıplama/büyüme yok. Görsel malzeme: Aysun'un ekran kayıtları, makale/araştırma ekranları (scroll'lu), gerçek fotoğraflar. Kod örneği: demo `scratchpad/matte` (render komutları SKILL'e taşınacak script: `scripts/yerlesim.sh`, ilk gerçek videoda yazılacak).
+### Görsel gelme efektleri – G-kataloğu (Aysun "G3 yap" der; numaralar SABİT, değiştirme)
+Referanslar: **FC** = "Fight Club / Gölge arketipi" 3 dk videosu (Aysun'un favorisi), **İN** = "İncinin aslında istiridyenin yarası" videosu. Kurallar: bir anda tek efekt; aynı efekt art arda en fazla 3 kez; görsel yalnızca anlatılanla birebir ilgiliyken; kutularda çerçeve yok, köşe ~18 px yuvarlak, 0.25–0.3 sn fade, zıplama/büyüme yok. ⚑ = yazı/tasarım ağırlıklı: yalnızca Aysun isterse ya da videoda en fazla 1 kez.
+| No | Ad | Ne | Referans an |
+|---|---|---|---|
+| G1 | **Arkamda** | Görsel başımın arkasında, ben önde (rembg `u2net_human_seg` ile ayrılır; görsel stabil anından seçilir, geçiş animasyonu sırasında değil) | FC 0:02, 0:21 (Jung) |
+| G2 | **Yanımda** | Küçük kutu başın yanında / sağ üstte | FC 0:04 civarı, İN 0:03 |
+| G3 | **Önümde** | Kutu göğüs hizasında, yüzün altında | FC 0:04–0:06 ("Tyler"), İN 0:03–0:05 |
+| G4 | **Slayt kutu** | Önümdeki kutuda görseller sırayla değişir (3–4 görsel, konuşma ritminde) | FC 0:42–0:45 |
+| G5 | **Alt bant** | Görsel ekranın alt üçte birinde tam genişlik, ben üstte; istenirse görselin üstünde "?" | FC 0:07–0:11 |
+| G6 | **Sinema bandı** | Ekran ikiye bölünür: üstte ben, altta sinemaskop kesit / ekran kaydı; bantın üstünde kısa başlık cümlesi | FC 1:00–1:03, 1:20–1:25 |
+| G7 | **Tam ekran** | Ben kaybolurum, görsel/klip tam ekran, ses devam eder | FC 1:35–1:39, İN 0:11 |
+| G8 | **Tam ekran + alıntı** ⚑ | Karartılmış tam ekran görüntü üstünde büyük beyaz alıntı cümlesi | FC 0:19, 0:36–0:38 |
+| G9 | **Galeri duvarı** ⚑ | Ben kaybolurum; düz renk/dokulu zemin (site paleti: mor #4B1B35 ya da krem) üstünde çerçeveli tek görsel; görseller sırayla değişir (hikâye anlatımı) | İN 0:06–0:32 |
+| G10 | **Kesik obje** | Arka planı silinmiş tek obje (ürün, ikon, el) önümde belirir | İN 0:38–0:42 |
+| G11 | **Dörtlü şerit** | 3–4 kare yan yana şerit (süreç/sıra anlatımı) | İN 0:43–0:45 |
+| G12 | **Alıntı kartı** ⚑ | Alt üçte birde turuncu tırnak işareti + kalın beyaz alıntı, arkasında ilgili görsel | FC 1:14–1:17 |
+| G13 | **Kavram başlığı** ⚑ | Bir kavram adı büyük yazıyla ekranda belirir ("gölge arketipi") – bizde Inter Display + turuncu | FC 0:25–0:27, 2:49 |
+| G14 | **Karartma + tek kelime** ⚑ | Görüntü kararır, ortada turuncu tek kelime (dramatik an) | FC 2:37–2:39 ("NEVROZ") |
+| G15 | **Işık geçişi** | Bir görsele/sahneye geçerken kısa ışık parlaması (film yanığı) | FC 1:17–1:19 |
+Ses eşlikleri: **S1 Radyo** (FC 0:11–0:13'teki soru cümlesi gibi), **S2 Hayal** (net versiyon). Kod: demo `scratchpad/matte` (G1–G3, G6), ilk gerçek videoda `scripts/yerlesim.py` olarak kalıcılaştır.
 
 ## Akış
 
