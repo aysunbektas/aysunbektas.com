@@ -93,10 +93,12 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 |---|---|
 | Ana turuncu | `#E85D2A` (koyu ton `#C9481A`) |
 | Mor (site) | `#4B1B35` · Krem `#F5EFE6` |
-| Altyazı – normal kelimeler | Beyaz, serif: **Caladea** Regular (~96 px @1080x1920) |
-| Altyazı – vurgu kelime | Turuncu, **Bricolage Grotesque** ExtraBold 800 (~118 px) |
-| Gölge | Yumuşak, bulanık koyu gölge (alfa ~%70, blur ~10), kontur YOK |
-| Altyazı düzeni | Küçük harf, cümle parçaları, en fazla 2 satır, yatayda ortalı, göğüs hizası (y ≈ 1210–1320); her altyazıda en fazla bir turuncu vurgu |
+| Altyazı – ana satır | Beyaz, "dergi" serifi: **Caladea** Regular, ~96 px @1080x1920 |
+| Altyazı – vurgu (ANA) | **Turuncu #E85D2A, Bricolage Grotesque ExtraBold 800**, ~112 px. Turuncu TÜM videolarda kullanılır; vurguların çoğu bu. |
+| Altyazı – vurgu (ara sıra) | ***Caladea Italic***, krem #F5EFE6, ~104 px: alıntı, düşünce, yumuşak anlar için; turuncu vurgular arasına serpiştir |
+| Gölge | Yumuşak, bulanık koyu gölge (alfa ~%70, blur ~10, 6–7 px kayma), kontur YOK |
+| Geliş animasyonu | Her satır 0.13 sn'de belirir + ~14 px aşağıdan yerine oturur (fade+rise); vurgu satırı, vurgulanan kelime söylendiği an gelir. Zıplama/büyüme/parlama YOK. |
+| Altyazı düzeni | Küçük harf, cümle parçaları, en fazla 2 satır, yatayda ortalı. **Konum: 1. satır y≈1390, 2. satır y≈1478 (satır aralığı ~88 px)** — yüzün altında, göğüs hizası; Instagram alt alanının (y>1580) ve sağ buton sütununun üstünde/dışında. Kadraja göre ±40 px ayarla. |
 | Görsel/kesit penceresi | Göğüs hizası, kenarları yumuşak (buğulu); açıkken altyazı pencerenin hemen üstüne kayar |
 | Giriş (kanca) | Daktilo efekti, **IBM Plex Mono** 500, turuncu, ~72 px, SOLA YASLI (x≈80, y≈300), sonda yanıp sönen "_"; harfler konuşmayla eşzamanlı |
 | Klavye sesi | **CapCut'tan** (Aysun'un tercihi): CapCut teslimindeki videoda giriş klavye sesi OLMADAN verilir; Aysun CapCut'ta Ses → Ses efektleri → "keyboard / typing" efektini girişin başlangıç saniyesine ekler. Teslim notunda girişin başlangıç–bitiş saniyesini yaz. Yedek: Mixkit #2532 (`scripts/keys_real.py`). Sentetik ses KULLANMA (beğenilmedi). |
