@@ -15,7 +15,7 @@ Yapay zekâ ile görsel ÜRETİLMEZ (Instagram "AI info" etiketi riski). İntern
 ## Akış
 
 ### 1. Kaynak
-- Ham videolar Google Drive'da: `claude` klasörü → proje alt klasörü (ör. `Spotify`). Klasör: https://drive.google.com/drive/folders/1ww1WPQI-ApEqlGoDjjBk_zthSK-FDORG
+- Ham videolar Google Drive'da: `claude` klasörü → proje alt klasörü (ör. `Spotify`). Klasörü Drive `search_files` ile adından bul (link bu dosyaya yazılmaz; site herkese açık).
 - Drive bağlayıcısı büyük dosyayı aktaramaz. Aysun klasörü geçici olarak "Bağlantıya sahip olan herkes – Görüntüleyen" yapar; indir:
   `curl -sL -o DOSYA "https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t"`
   (dosya ID'leri: Drive `search_files` ile `parentId = '<klasör id>'`). İndirme bitince Aysun'a paylaşımı "Kısıtlı" yapmasını söyle.
