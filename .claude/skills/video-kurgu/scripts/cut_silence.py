@@ -22,13 +22,19 @@ voice=("highpass=f=75,afftdn=nf=-28:tn=1,"
        "equalizer=f=3500:t=q:w=1.0:g=3,equalizer=f=7500:t=q:w=2:g=-2,"
        "acompressor=threshold=-21dB:ratio=3:attack=8:release=120:makeup=2,"
        "loudnorm=I=-14:TP=-1.5:LRA=7")
-fc=[]
+import os, tempfile
+tmp=tempfile.mkdtemp(prefix="segs_", dir=os.path.dirname(out))
+parts=[]
 for i,(a,b) in enumerate(segs):
-    fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=30[v{i}]")
-    fc.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b-a-0.03:.3f}:d=0.03[a{i}]")
-n=len(segs)
-fc.append("".join(f"[v{i}][a{i}]" for i in range(n))+f"concat=n={n}:v=1:a=1[v][araw]")
-fc.append(f"[araw]{voice}[a]")
-subprocess.run(["ffmpeg","-v","error","-y","-i",src,"-filter_complex",";".join(fc),"-map","[v]","-map","[a]",
-  "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",out],check=True)
+    f=f"{tmp}/s{i:03d}.mp4"; d=b-a
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{a:.3f}","-t",f"{d:.3f}","-i",src,
+      "-vf","scale=1080:1920:flags=lanczos,fps=30","-af",f"afade=t=in:d=0.02,afade=t=out:st={d-0.03:.3f}:d=0.03",
+      "-c:v","libx264","-preset","fast","-crf","14","-pix_fmt","yuv420p","-c:a","pcm_s16le","-ar","48000","-threads","2",f.replace(".mp4",".mov")],check=True)
+    parts.append(f.replace(".mp4",".mov"))
+n=len(parts); args=["ffmpeg","-v","error","-y"]
+for f in parts: args+=["-i",f]
+fc="".join(f"[{i}:v][{i}:a]" for i in range(n))+f"concat=n={n}:v=1:a=1[v][araw];[araw]{voice}[a]"
+subprocess.run(args+["-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
+  "-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",out],check=True)
+import shutil; shutil.rmtree(tmp)
 print("ok",out)
