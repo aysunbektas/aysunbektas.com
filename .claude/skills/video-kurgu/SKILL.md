@@ -102,7 +102,7 @@ Aysun'un CapCut'ta ince ayar yapabilmesi için ayrı katmanlar teslim et:
 Tam render (marka kiti ile): 1080x1920, 30 fps, H.264 CRF ~18, AAC 192k, `+faststart`. Müzik gömülmez (Instagram içinden eklenir). Yazılar güvenli alanda (altta ~420 px ve sağdaki buton sütunu boş). Önce düşük çözünürlüklü önizleme gönder, onaydan sonra final.
 
 ### 7. ★ Kapak
-Videonun içinden en iyi 3 kare (göz açık, ifade canlı) + kısa kapak başlığı önerisi (altyazı stiliyle aynı: beyaz serif + turuncu vurgu). 1080x1920, ortadaki 1080x1350 alanı profil ızgarasında görünecek şekilde. Aysun seçer.
+Videonun içinden en iyi 3 kare (göz açık, ifade canlı) + kısa kapak başlığı önerisi (altyazı stiliyle aynı: Inter Display beyaz + turuncu vurgu). 1080x1920, ortadaki 1080x1350 alanı profil ızgarasında görünecek şekilde. Aysun seçer.
 
 ### 8. Caption
 Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa paragraflar; sonda soru (yorum tetikleyici); 3–5 alakalı hashtag. Rakam/isim kaynaklarını kontrol etmesini hatırlat.
@@ -113,14 +113,17 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 |---|---|
 | Ana turuncu | `#E85D2A` (koyu ton `#C9481A`) |
 | Mor (site) | `#4B1B35` · Krem `#F5EFE6` |
-| Altyazı – ana satır | Beyaz, "dergi" serifi: **Caladea** Regular, ~96 px @1080x1920 |
-| Altyazı – vurgu (ANA) | **Turuncu #E85D2A, Bricolage Grotesque ExtraBold 800**, ~112 px. Turuncu TÜM videolarda kullanılır; vurguların çoğu bu. |
-| Altyazı – vurgu (ara sıra) | ***Caladea Italic***, krem #F5EFE6, ~104 px: alıntı, düşünce, yumuşak anlar için; turuncu vurgular arasına serpiştir |
-| Gölge | Yumuşak, bulanık koyu gölge (alfa ~%70, blur ~10, 6–7 px kayma), kontur YOK |
-| Geliş animasyonu | Her satır 0.13 sn'de belirir + ~14 px aşağıdan yerine oturur (fade+rise); vurgu satırı, vurgulanan kelime söylendiği an gelir. Zıplama/büyüme/parlama YOK. |
-| Altyazı düzeni | Küçük harf, cümle parçaları, en fazla 2 satır, yatayda ortalı. **Konum: 1. satır y≈1390, 2. satır y≈1478 (satır aralığı ~88 px)** — yüzün altında, göğüs hizası; Instagram alt alanının (y>1580) ve sağ buton sütununun üstünde/dışında. Kadraja göre ±40 px ayarla. |
+| Altyazı – stil (VARSAYILAN: "kelime kümesi") | Referans: Alice Benham (AB) videosu. Kelimeler Aysun söyledikçe TEK TEK gelir (whisper kelime zamanları), aynı cümlenin kelimeleri bir **küme** halinde alt alta, sıkı satır aralığıyla, satırlar hafif sağa/sola kaydırılmış durur; cümle bitince küme topluca kaybolur. Aysun'un onayladığı yerleşim: **başının üstünde küme** (demo v4, 1. yerleşim). `scripts/kinetic.py` |
+| Font | **Inter Display** (serifsiz, kalın, harf aralığı daraltılmış ≈ −%3.5). Serif KULLANILMAZ (Aysun sevmedi). Bold = normal kelimeler, ExtraBold = vurgu, Bold Italic = ara sıra. `/usr/share/fonts/opentype/inter/` |
+| Boyutlar (büyüklü küçüklü) | Dolgu/bağlaç kelimeleri küçük (~62), cümle gövdesi orta (~88), güçlü kelime büyük (~128), cümlenin ANA kelimesi kocaman (~190). Bir kümede en fazla bir kocaman kelime. (Boyutlar libass "font size" = satır yüksekliği; gerçek em ≈ ×0.83.) |
+| Renk | Beyaz; ANA kelime **turuncu #E85D2A** ExtraBold (turuncu TÜM videolarda). Ara sıra krem #F5EFE6 **küçük italik** satır: iç ses, "…dediğinizi duyar gibiyim" gibi yan cümleler. |
+| Konum | Varsayılan: başın ÜSTÜ (küme üst kenarı y≈250–300; Instagram üst arayüzü için y<200 boş). Değişkenlik için ara sıra: göğüs hizası (y≈1250–1450) ya da tek kelime modu (her kelime bir öncekinin yerine, tek başına). Sağ buton sütunu (x>930, y 1000–1580) ve alt alan (y>1580) boş kalır. |
+| Gölge | Yumuşak, bulanık koyu gölge (alfa ~%70, blur ~9, 5–6 px kayma), kontur YOK |
+| Geliş animasyonu | Her kelime 0.11 sn'de belirir + ~10 px aşağıdan yerine oturur; küme 0.09 sn'de kaybolur. Zıplama/büyüme/parlama YOK. |
+| Opsiyonel (yalnızca Aysun isterse) | Üstü çizili kelime ("bunu değil, şunu" anları); beyaz sayfa + ortada gerçek fotoğraf + etrafında kelimeler (kişisel geçmiş anları). |
+| Eski stil (yedek) | İki satır sabit altyazı göğüs hizasında (y≈1390/1478): yalnızca çok sakin, uzun anlatım bölümlerinde ve Aysun isterse; font yine Inter Display. |
 | Görsel/kesit penceresi | Göğüs hizası, kenarları yumuşak (buğulu); açıkken altyazı pencerenin hemen üstüne kayar |
-| Giriş (kanca) | Daktilo efekti, **IBM Plex Mono** 500, turuncu, ~72 px, SOLA YASLI (x≈80, y≈300), sonda yanıp sönen "_"; harfler konuşmayla eşzamanlı |
+| Giriş (kanca) | Videonun İLK cümlesi kelime kümesiyle DEĞİL daktiloyla yazılır (imza açılış, sessizde de okunur); daktilo bitince kelime kümelerine geçilir. Daktilo da başın üstünde durduğu için geçiş doğal. Daktilo efekti, **IBM Plex Mono** 500, turuncu, ~72 px, SOLA YASLI (x≈80, y≈300), sonda yanıp sönen "_"; harfler konuşmayla eşzamanlı |
 | Klavye sesi | **CapCut'tan** (Aysun'un tercihi): CapCut teslimindeki videoda giriş klavye sesi OLMADAN verilir; Aysun CapCut'ta Ses → Ses efektleri → "keyboard / typing" efektini girişin başlangıç saniyesine ekler. Teslim notunda girişin başlangıç–bitiş saniyesini yaz. Yedek: Mixkit #2532 (`scripts/keys_real.py`). Sentetik ses KULLANMA (beğenilmedi). |
 | Kişi sticker'ı | Siyah-beyaz, ~16 px beyaz sticker kenarı, ekran kenarından yumuşak girip çıkar, zıplama/gölge yok (`scripts/sticker.py`, düz arka planlı fotoğraflar için) |
 | Fontların yeri | Site deposu `fonts/` (woff2: latin + latin-ext birlikte kullan, Türkçe karakterler latin-ext'te). ASS/ffmpeg için TTF'e çevir ve iki alt kümeyi birleştir (fontTools; Bricolage değişken font → önce `instancer` ile wght=800). Caladea: `/usr/share/fonts/truetype/crosextra/`. |
@@ -128,7 +131,7 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 ## Referans dünyası
 - Kameraya konuşan, sabit kadraj, doğal ışık, samimi.
 - Görseller seyrek ve yalnızca anlatılanla birebir ilgili anlarda.
-- Referans alınan altyazı: "uyurken dünya / **çalkalandı.**" (beyaz serif üst satır + turuncu kalın vurgu, yumuşak gölge).
+- Referans alınan altyazı: Alice Benham (AB) "6 weeks off the internet" videosu: kelime kelime gelen, büyüklü küçüklü, kümelenen serifsiz yazı (Aysun'da kırmızı yerine turuncu).
 - Referans alınan giriş: daktilo ile harf harf yazılan cümle + klavye sesi (vizör çerçevesi / REC ikonu / büyük renkli rakam kartı ALINMAZ).
 
 ## Araçlar
