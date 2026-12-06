@@ -37,19 +37,27 @@ Videoda **en fazla 1–2 kez**, yalnızca iç ses, alıntı ya da vurgu cümlesi
 | No | Ad | Nasıl duyulur | Ne zaman |
 |---|---|---|---|
 | **S1** | Radyo ✅ | Dar, cızırtılı eski radyo, **en belirgin ve onaylı** | İç ses, başkasının ağzından cümle ("niye paylaşayım?") |
-| **S2** | Telefon | Telefon hattından konuşma (v2: daha dar ve belirgin) | Birinin söylediğini aktarırken |
-| **S3** | Megafon + hafif yankı | Sert anons sesi, arkasında kısa yankı | Abartılı vurgu, duyuru havası |
+| **S3** | Megafon + hafif yankı ✅ | Sert anons sesi, arkasında kısa yankı | Abartılı vurgu, duyuru havası |
 | **S4** | İç ses / hayal | Sesin hafif ikilenip yayılması, net | Kendi içinden geçirdiğin düşünce |
-| **S5** | Eski kaset | Dalgalanan, boğuk, hafif hışırtılı (v2: daha belirgin) | Nostalji, "eskiden…" |
+| **S5** | Eski kaset ✅ | Dalgalanan, boğuk, hafif hışırtılı | Nostalji, "eskiden…" |
 | **S6** | Kulağına yakın | Mikrofona çok yakın, tok ve sıcak (v2: daha belirgin) | Sır verir gibi anlar |
 | **S8** | Kalın ses | Perde alçaltılmış, ağır | Dramatik / ironik an |
 | **S9** | Telsiz | Radyodan daha sert ve cızırtılı, sonunda telsiz bip sesi | "Merkez, merkez…" havası, rapor verir gibi |
-| **S10** | Sesli mesaj | Telefon hoparlöründen çalan WhatsApp sesli mesajı gibi | Birinin mesajını aktarırken |
+| **S10** | Sesli mesaj ✅ | Telefon hoparlöründen çalan WhatsApp sesli mesajı gibi | Birinin mesajını aktarırken |
 | **S11** | Uzaktan | Başka odadan / uzaktan gelen ses | Hatırlama, "biri şöyle diyordu…" |
 
-~~S7 İnce ses~~ — kaldırıldı (tarzına uymuyor). Komik taklit kullanılmaz.
+~~S2 Telefon~~ (anlaşılmadı) ve ~~S7 İnce ses~~ (tarzına uymuyor) kaldırıldı. Komik taklit kullanılmaz.
 
 Eko/yankı tek başına kullanılmaz; yalnızca S3 megafon ve S11 uzaktan efektinin içinde hafif olarak var.
+
+## S – Teknik ayarlar (ffmpeg, onaylı seviyeler)
+- **S1 radyo:** `highpass=550 ×2, lowpass=2900 ×2, eq 1300 Hz +9, acompressor −26 dB 8:1, +6 dB, asoftclip hard 0.6, acrusher bits 9 mix 0.25`
+- **S3 megafon:** `highpass=700 ×2, lowpass=4200 ×2, eq 2000 Hz +12 (w0.6), asoftclip hard 0.35, +3 dB, aecho 0.8:0.55:90|170|260:0.32|0.2|0.1`
+- **S5 eski kaset:** `highpass=200, lowpass=3800 ×2, vibrato f=1.2 d=0.22, eq 900 Hz +4, acrusher bits 10 mix 0.3, +2 dB` + kaset hışırtısı (%12)
+- **S6 kulağına yakın (güçlendirilmiş):** `highpass=80, eq 140 Hz +11, 350 Hz −3, 5 kHz +7, acompressor −38 dB 14:1 att 1 rel 70 makeup 9, asoftclip tanh 0.75`
+- **S9 telsiz (güçlendirilmiş):** `highpass=650 ×3, lowpass=2300 ×3, eq 1200 Hz +13 (w0.6), asoftclip hard 0.2, acrusher bits 7 mix 0.5` + cümle sonunda bip (%40)
+- **S10 sesli mesaj:** `highpass=320 ×2, lowpass=6500, eq 2500 Hz +5, 800 Hz −3, acompressor −24 dB 6:1 makeup 3`
+- **S11 uzaktan (güçlendirilmiş):** `lowpass=1800 ×2, highpass=250, aecho 0.8:0.8:55|110|180|260:0.5|0.4|0.3|0.2, −6 dB`
 
 ## Ortam sesleri (videoya eklenen)
 - **click:** her görsel/kart tıklamasında
