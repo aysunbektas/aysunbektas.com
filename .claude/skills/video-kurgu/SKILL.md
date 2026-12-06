@@ -7,6 +7,8 @@ description: Aysun Bektaş'ın Instagram Reels videolarını kurgular. Ham çeki
 
 Her adımda Türkçe konuş, sade ve kısa anlat. ★ işaretli adımlar **onay noktasıdır**: Aysun onaylamadan bir sonraki adıma geçme.
 
+> **Yeni video için önce `KURGU_KILAVUZU.md` dosyasını oku: Aysun'un onayladığı bütün teknik kararlar orada.**
+
 ## 1 numaralı kural – TASARIM YOK
 Kart, grafik, ikon, şablon/"AI" görünümlü ekran, animasyonlu başlık, zoom/sarsıntı/parlama efekti, sert geçiş YAPILMAZ.
 Rakamlar ve marka adları da normal altyazı olarak geçer. Ekranda yalnızca: Aysun + altyazı + seyrek gerçek görsel/ekran kaydı kesiti + (gerekirse) kişi sticker'ı + girişte daktilo yazısı.
