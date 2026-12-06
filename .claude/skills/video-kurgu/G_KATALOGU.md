@@ -36,16 +36,20 @@ Videoda **en fazla 1–2 kez**, yalnızca iç ses, alıntı ya da vurgu cümlesi
 
 | No | Ad | Nasıl duyulur | Ne zaman |
 |---|---|---|---|
-| **S1** | Radyo | Dar, cızırtılı eski radyo | Başkasının ağzından cümle, iç ses ("niye paylaşayım?") |
-| **S2** | Telefon | Telefon hattından konuşma, radyodan daha temiz | Birinin söylediği / mesaj okuma |
-| **S3** | Megafon | Sert, yüksek, anons gibi | Abartılı, esprili vurgu |
-| **S4** | İç ses / hayal | Sesin hafif ikilenip yayılması, net ve anlaşılır | Kendi içinden geçirdiğin düşünce |
-| **S5** | Eski kaset | Hafif dalgalanan, yumuşak lo-fi | Nostalji, "eskiden…" anları |
-| **S6** | Fısıltı / yakın | Mikrofona çok yakın, sıcak ve samimi | Sır verir gibi, "aramızda kalsın" anları |
-| **S7** | İnce ses | Perde yükseltilmiş, çizgi film gibi | Komik bir taklit |
-| **S8** | Kalın ses | Perde alçaltılmış, ağır | Dramatik / ironik bir taklit |
+| **S1** | Radyo ✅ | Dar, cızırtılı eski radyo, **en belirgin ve onaylı** | İç ses, başkasının ağzından cümle ("niye paylaşayım?") |
+| **S2** | Telefon | Telefon hattından konuşma (v2: daha dar ve belirgin) | Birinin söylediğini aktarırken |
+| **S3** | Megafon + hafif yankı | Sert anons sesi, arkasında kısa yankı | Abartılı vurgu, duyuru havası |
+| **S4** | İç ses / hayal | Sesin hafif ikilenip yayılması, net | Kendi içinden geçirdiğin düşünce |
+| **S5** | Eski kaset | Dalgalanan, boğuk, hafif hışırtılı (v2: daha belirgin) | Nostalji, "eskiden…" |
+| **S6** | Kulağına yakın | Mikrofona çok yakın, tok ve sıcak (v2: daha belirgin) | Sır verir gibi anlar |
+| **S8** | Kalın ses | Perde alçaltılmış, ağır | Dramatik / ironik an |
+| **S9** | Telsiz | Radyodan daha sert ve cızırtılı, sonunda telsiz bip sesi | "Merkez, merkez…" havası, rapor verir gibi |
+| **S10** | Sesli mesaj | Telefon hoparlöründen çalan WhatsApp sesli mesajı gibi | Birinin mesajını aktarırken |
+| **S11** | Uzaktan | Başka odadan / uzaktan gelen ses | Hatırlama, "biri şöyle diyordu…" |
 
-Eko ve yankı kullanılmaz.
+~~S7 İnce ses~~ — kaldırıldı (tarzına uymuyor). Komik taklit kullanılmaz.
+
+Eko/yankı tek başına kullanılmaz; yalnızca S3 megafon ve S11 uzaktan efektinin içinde hafif olarak var.
 
 ## Ortam sesleri (videoya eklenen)
 - **click:** her görsel/kart tıklamasında
