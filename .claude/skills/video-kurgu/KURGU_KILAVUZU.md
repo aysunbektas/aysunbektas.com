@@ -69,7 +69,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - Hafif ten rötuşu (`scripts/retouch.py`): yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma. Saç, göz, gözlük keskin kalır.
 - Renk ve rötuş yalnızca Aysun'un görüntüsüne; ekran kaydı/görsel katmanlarına uygulanmaz.
 
-- **Arka plan derinliği (duvara yakın çekimlerde):** `scripts/bokeh.py` – kişi maskesi (rembg u2net_human_seg) + zamansal yumuşatma + kişinin rengi sızmasın diye arka plan önce doldurulur, sonra bulanıklaştırılır; saç kenarı 2 px yumuşak geçiş. Varsayılan "hafif" (sigma 6), duvar çok yakınsa "belirgin" (sigma 12). Kontrol: saçın etrafındaki arka plan parçası maskeye girip net kalıyor mu (bitki dalı gibi) – kalıyorsa maske düzeltilir. Renk ve rötuştan önce uygulanır.
+- **Arka plan derinliği (duvara yakın çekimlerde):** Kişiyi kesip arkayı bulanıklaştırma (`scripts/bokeh.py`) Aysun'un saçında YAPAY duruyor – **kullanma** (çok hafif seviyede bile saç kenarında iz kalıyor). Yalnızca **kesimsiz derinlik** kullanılabilir: kişinin bulunduğu geniş elips tamamen net, kadraj kenarlarına doğru yavaşça artan hafif yumuşama (sigma ≤5) + %12 kenar karartma; saç kenarına hiç dokunmaz. Gerçek derinlik için çekim önerisi: kamerayı biraz uzağa koyup 2x lens, arka plan ışığı açık.
 
 ## 6. Yazılar
 - **Altyazı (her zaman açık):** kelime kelime gelen "kelime kümesi" stili, Inter Display; dolgu kelimeler küçük (62), gövde orta (88), güçlü kelime büyük (120), ana kelime kocaman (170, turuncu #E85D2A ExtraBold). Küme başın üstünde (y≈230); tam ekran görsel varken alta (y≈1250) iner. Yumuşak gölge, kontur yok. Altyazı metninde marka adları düzeltilir (whisper "rap/red/Rept" → "wrapped", "Matlux" → "Matt Luhks").
