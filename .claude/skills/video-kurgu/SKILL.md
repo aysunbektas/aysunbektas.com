@@ -1,6 +1,6 @@
 ---
 name: video-kurgu
-description: Aysun Bektaş'ın Instagram Reels videolarını kurgular. Ham çekimlerden (tekrarlı, uzun kayıtlar) en iyi tekleri seçer, sessizlikleri keser, sesi toklaştırır, marka kitine göre altyazı/daktilo girişi/sticker ekler; kanca seçenekleri, storyboard, CapCut teslimi, kapak ve caption üretir. "Video editle", "reels kurgula", "ham çekimleri kes", "altyazı ekle", "kapak yap", "caption yaz" gibi isteklerde kullan.
+description: Aysun Bektaş'ın Instagram Reels videolarını kurgular. Ham çekimlerden (tekrarlı, uzun kayıtlar) en iyi take'leri seçer, sessizlikleri keser, sesi toklaştırır, marka kitine göre altyazı/daktilo girişi/sticker ekler; kanca seçenekleri, storyboard, CapCut teslimi, kapak ve caption üretir. "Video editle", "reels kurgula", "ham çekimleri kes", "altyazı ekle", "kapak yap", "caption yaz" gibi isteklerde kullan.
 ---
 
 # Video Kurgu (Aysun – Instagram Reels)
@@ -22,7 +22,7 @@ Tam doküman Drive'da: `claude` → `ozel (paylasim kapali)` → "Aysun Bektas -
 - Video iskeleti: Soru → İlke → Mesela (marka hikâyesi) → Sahada gördüğüm → Sana ne. Süre çoğunlukla 45–90 sn, araştırma/vaka 90–150 sn.
 
 ### Tekrar seçerken öncelik sırası (Aysun'un kuralı: kameraya verdiği samimiyet en önemlisi)
-1. **Kameraya samimiyet ve güven:** gözü lenste, rahat, arkadaşına anlatır gibi; ezberden okuyor/metne bakıyor görünen, aceleyle söylenen, "rol yapan" tekleri ele.
+1. **Kameraya samimiyet ve güven:** gözü lenste, rahat, arkadaşına anlatır gibi; ezberden okuyor/metne bakıyor görünen, aceleyle söylenen, "rol yapan" take'leri ele.
 2. **Netlik:** cümle tam ve akıcı, takılma yok.
 3. **Canlılık:** gerçek merak, hayranlık, şaşırma, gülümseme anları ödüllendirilir; bir detayı beğendiğinde heyecanı görünmeli.
 4. **Teknik:** göz kapalı değil, kadraj/ışık iyi.
@@ -156,15 +156,15 @@ Instagram açıklaması: Aysun'un sesiyle, samimi; ilk satır kanca; kısa parag
 
 ## Renk (color) ve tek geçişleri
 - **Renk (Aysun'un tarifi):** tonu DEĞİŞTİRME; pus, glow, siyah kaldırma, sarı/beyaz film YOK. Hedef "gün ışığında çekilmiş, aydınlık, içi açan" his: birkaç çok küçük ayarın toplamı. (1) Beyaz dengesi: ev lambalarının sarı/turuncu kayması yarı yarıya nötrlenir (beyaz yüzeyleri ölç: R>G>B farkını ~yarıya indir) → duvarlar temiz görünür; (2) orta tonlar hafif aydınlanır, siyah 0'da ve beyaz 1'de kalır; (3) dengeli hafif keskinlik. Bugünkü çekim için 'gün ışığı 1': `colorchannelmixer=rr=0.975:bb=1.03,curves=all='0/0 0.25/0.27 0.5/0.54 0.75/0.79 1/1',unsharp=5:5:0.3` · 'gün ışığı 2': `colorchannelmixer=rr=0.96:bb=1.05,curves=all='0/0 0.25/0.275 0.5/0.55 0.75/0.8 1/1',unsharp=5:5:0.4`. Her çekimde beyaz yüzeylerden yeniden ölç. Renk, görsel/ekran kaydı katmanlarına UYGULANMAZ.
-- **Tekler arası geçiş: neredeyse görünmez.** "Hiç durmamışım gibi akıcı" olmalı. Kesme noktası, iki tekte baş/beden konumunun en yakın olduğu kareden seçilir (kare farkı ölçülerek); görüntüde 3 karelik (0.1 sn) yumuşak geçiş, seste 30 ms çapraz geçiş. Zoom/whoosh/flash YOK. Aynı kadrajda zıplama kaçınılmazsa o noktaya bir görsel (G3/G10) ya da tek kelime anı denk getirilir.
+- **Take'ler arası geçiş: neredeyse görünmez.** "Hiç durmamışım gibi akıcı" olmalı. Kesme noktası, iki tekte baş/beden konumunun en yakın olduğu kareden seçilir (kare farkı ölçülerek); görüntüde 3 karelik (0.1 sn) yumuşak geçiş, seste 30 ms çapraz geçiş. Zoom/whoosh/flash YOK. Aynı kadrajda zıplama kaçınılmazsa o noktaya bir görsel (G3/G10) ya da tek kelime anı denk getirilir.
 - **Altyazı her zaman açık:** videonun tamamında, daktilo giriş cümlesinden sonra kelime kümesi stiliyle.
 
 ## Spotify videosundan çıkan kurgu dersleri (Aysun'un geri bildirimleri)
 - **Süre:** en fazla 1,5–2 dk. Hedef ~1:35.
 - **A/V senkron:** her parça video ve ses AYNI uzunlukta olmalı (kesimler 1/30 sn'ye yuvarlanır; ses `apad,atrim=duration=d`, video `trim=duration=d`). Yoksa 40+ parçada kayma birikir ("ses görüntüyle oturmuyor").
 - **Kesme:** cümle içini doğrama; yalnızca 0,4 sn'den uzun duraksamaları ~0,25 sn'ye indir, parça baş/son sessizliğini kırp. Kelime sonlarına ≥0,15 sn pay.
-- **Tekrar/takılma kontrolü (ZORUNLU):** final videoyu whisper ile yazıya dök; tekrar eden cümle, olasılığı <0,6 kelime (takılma/yutma), 0,45 sn+ boşluk listesini çıkar ve düzelt. Takılan cümle için başka tekin olasılık skoru en yüksek olanı al.
-- **Tek seçimi:** canlılık için perde (f0) oynaklığı + seviye ölç; mikrofonun zayıf/arka plan gürültülü tekleri (konuşma p90 ve gürültü p10 farkı < ~28 dB) ele.
+- **Tekrar/takılma kontrolü (ZORUNLU):** final videoyu whisper ile yazıya dök; tekrar eden cümle, olasılığı <0,6 kelime (takılma/yutma), 0,45 sn+ boşluk listesini çıkar ve düzelt. Takılan cümle için başka take'in olasılık skoru en yüksek olanı al.
+- **Take seçimi:** canlılık için perde (f0) oynaklığı + seviye ölç; mikrofonun zayıf/arka plan gürültülü take'leri (konuşma p90 ve gürültü p10 farkı < ~28 dB) ele.
 - **Açılış:** konuşma, kameraya uzanıp geri çekildiği anda başlar.
 - **Radyo efekti:** yalnızca alıntı/iç ses kelimelerine ("niye paylaşayım"), kenarlarda 0,12 sn yumuşak geçişle; Aysun isterse kendi cümlesine.
 - **Canlılık:** fare tıklaması sesli (her görselde), seyrek "pop" (turuncu anahtar kelimelerde, ≥6,5 sn arayla), G8/G14'e "whoosh", "cevap veriyor"a mesaj sesi, "paylaştım"a deklanşör; bazı cümle başlarında %8–10 hafif yakınlaşma (kesmeleri de gizler). Sesler earshot ile üretilir (`scripts/sfx_mix.py`).

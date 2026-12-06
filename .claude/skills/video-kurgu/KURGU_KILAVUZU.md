@@ -19,13 +19,13 @@
 - Her dosya önce **1080x1920 30 fps** ara kopyaya çevrilir (`libx264 crf17`, ses pcm 48k) ve sesi 16 kHz mono wav olarak çıkarılır. İşlemler arka planda, dosya dosya.
 - Ekran kayıtları / araştırma görselleri: Aysun gönderir. **İnternetten görsel bulunmaz, yapay zekâ ile görsel üretilmez.** Logo gerekiyorsa gerçek dosyayı Aysun verir (beyaz zemin şeffaflaştırılır).
 
-## 2. Yazıya döküm ve tek seçimi
+## 2. Yazıya döküm ve take seçimi
 - faster-whisper large-v3-turbo, Türkçe, kelime zaman damgalı (`scripts/tr_one.py`). Sessizlikteki "Altyazı M.K.", "İzlediğiniz için teşekkürler" gibi halüsinasyonları yok say.
 - Metin akışı **sırayla** korunur; her cümle için tüm tekrarlar bulunur.
-- **Tek seçme ölçütleri (sırayla):**
+- **Take seçme ölçütleri (sırayla):**
   1. Kameraya samimiyet, doğal bakış, enerji (perde oynaklığı f0 std ve seviye ölçülür; canlı olan seçilir).
   2. Netlik: whisper kelime olasılığı yüksek, takılma/yutma yok.
-  3. Ses temizliği: konuşma p90 ile gürültü p10 farkı ≥ ~28 dB; arka plan gürültülü / mikrofonu zayıf tekler elenir.
+  3. Ses temizliği: konuşma p90 ile gürültü p10 farkı ≥ ~28 dB; arka plan gürültülü / mikrofonu zayıf take'ler elenir.
   4. Akıcılık: hece/sn yüksek, iç duraksama az.
 - **Doğaçlamalar korunur** (samimiyet katar). Akışı bozan / anlaşılmayan doğaçlama çıkarılır (ör. kısık "al sana reklam").
 - Aynı cümleyi iki kez söylediği tekrarlar ASLA ikisi birden konmaz. Art arda aynı dolgu kelime ("mesela… mesela") çıkarılır.
@@ -41,10 +41,10 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **Hız:** Ağır/donuk parçalar fark edilmeden hızlandırılır (atempo + setpts, perde korunur). Hece/sn < ~6 ise hızlandır.
   - Genel: %5–15. Açılış sorusu: **%4–5 (fazlası "fazla hızlı" bulundu).** İsim/kişi tanıtan cümle (ör. "Pazarlama direktörü Matt Luhks…"): **%3–4.**
 - **Ses-görüntü senkronu:** Her parçanın video ve ses süresi birebir eşit olmalı (1/30 sn'ye yuvarla; ses `apad,atrim=duration=d`, video `trim=duration=d`). Yoksa 40+ parçada kayma birikir.
-- Parçalar arası geçiş: 0,1 sn video çapraz geçiş + 0,1 sn ses çapraz geçiş (`xfade` + `acrossfade`), görünmez olmalı. Tekler arası kafa/beden konumu çok farklıysa oraya görsel ya da yakınlaşma denk getirilir.
+- Parçalar arası geçiş: 0,1 sn video çapraz geçiş + 0,1 sn ses çapraz geçiş (`xfade` + `acrossfade`), görünmez olmalı. Take'ler arası kafa/beden konumu çok farklıysa oraya görsel ya da yakınlaşma denk getirilir.
 - **Hafif yakınlaşma (punch-in):** bazı cümle başlarında %8–10, kesmeleri gizler ve tempo verir.
-- **Açılış:** Konuşma, Aysun'un doğal giriş hareketiyle (saçını düzeltme / kameraya eğilip geri çekilme) birlikte başlar; hareket kesilmez ama konuşmadan önce 1 sn'den uzun bekleme olmaz. Açılış sorusu **tek nefeste, merakla** sorulmalı; kelimeler arası duraksama kabul edilmez. En akıcı ve görüntüsü en güzel tek seçilir; gerekirse 2–3 alternatif sadece giriş için hazırlanıp Aysun'a sorulur.
-- Kapanış: cümle "alıyorlar"da bitip video hemen kesilmez; ~0,5 sn görüntü kalır, ses yumuşak kapanır. Kameraya en içten bakan tek seçilir.
+- **Açılış:** Konuşma, Aysun'un doğal giriş hareketiyle (saçını düzeltme / kameraya eğilip geri çekilme) birlikte başlar; hareket kesilmez ama konuşmadan önce 1 sn'den uzun bekleme olmaz. Açılış sorusu **tek nefeste, merakla** sorulmalı; kelimeler arası duraksama kabul edilmez. En akıcı ve görüntüsü en güzel take seçilir; gerekirse 2–3 alternatif sadece giriş için hazırlanıp Aysun'a sorulur.
+- Kapanış: cümle "alıyorlar"da bitip video hemen kesilmez; ~0,5 sn görüntü kalır, ses yumuşak kapanır. Kameraya en içten bakan take seçilir.
 
 ## 4. Ses
 - Seviye: her parça konuşma p90 ≈ −22 dB'ye eşitlenir (+9/−6 dB sınır), sonra `loudnorm I=-14 TP=-1.5 LRA=8`.
