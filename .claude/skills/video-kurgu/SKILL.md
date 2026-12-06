@@ -50,7 +50,7 @@ Seçim tablosunda her seçimin gerekçesini bu ölçütlerle yaz.
 6. **İnsanlık anı:** küçük bir itiraf/esprili hata ("variety diyemiyorum") güveni artırır, kesilmez.
 7. **Kapanış = tek cümlelik akılda kalan özet** ("biraz mecburiyet, biraz güven, biraz regülasyon, biraz caka") + yumuşak çağrı.
 
-## Format kütüphanesi (Aysun her video için hangisi olduğunu söyler)
+## Format kütüphanesi (ESKİ – yerine KURGU_KILAVUZU §0.1 "anlatım iskeleti" geçerli) (Aysun her video için hangisi olduğunu söyler)
 | Kod | Referans | Kurgu |
 |---|---|---|
 | **F1 – Tek çekim anlatım** | Nazlıcan Yöney (OpenAI blog videosu) | Neredeyse kesintisiz konuşma; altyazı her cümlede; 1–2 kanıt görseli (afiş/ekran görüntüsü); efekt yok. Aysun'a en yakın varsayılan format. |

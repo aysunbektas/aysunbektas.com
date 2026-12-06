@@ -13,6 +13,14 @@
 - **"Edit kokmayan" ama durağan da olmayan.** Hareket; seyrek ama yerinde görsel, tık sesleri ve bölüm geçişleriyle gelir.
 - **Süre: 1,5–2 dk'yı geçmez.** Spotify videosu 1:17'de bitti; hedef 1:10–1:30.
 
+## 0.1 Tarz sabit, anlatım değişir
+- **Aysun'un video tarzı her videoda aynıdır** (bu kılavuzdaki altyazı, giriş, ses, renk, kesme, G efektleri, SFX). Görsel yoğunluğunu format değil **eldeki malzeme** belirler: araştırma/ekran kaydı/rakam varsa konur.
+- Eski F1/F2/F3 ayrımı yerine yalnızca **anlatım iskeleti** seçilir (brief'te yazılmazsa metinden çıkarılır):
+  - **Açıklama:** soru → arka plan → asıl mesele → kanıt → tek cümle özet (Spotify videosu).
+  - **Liste:** kanca → 1, 2, 3… madde → özet.
+  - **Görüş / hikâye:** kişisel an ya da iddia → neden → kanıt → ders.
+- **Referans videodan teknik alma:** Aysun bir video + saniye verirse ("şu saniyedeki görsel geliş şeklini benim dünyama oturt") → kareleri incele, **tekniği** (geliş, konum, hareket, zamanlama, ses eşliği) çıkar, Aysun'un marka kitine (turuncu, Inter Display, tasarım kokmayan sadelik) uyarla, kısa bir demo göster, onaylanınca `G_KATALOGU.md`'ye yeni numarayla (G16, G17…) ekle. Başkasının görselleri, logosu, yazı tasarımı ya da özgün grafikleri birebir kopyalanmaz; yalnızca teknik uyarlanır.
+
 ## 1. Malzeme ve hazırlık
 - Ham çekimler Drive'da (`Claude video/<konu>` klasörü, bağlantıyla paylaşımı açık). Büyük dosya indirme: `curl -sL -o DOSYA "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
 - Çekim ayarı önerisi (Aysun'a): **4K 30 fps** çek, Mac'te Finder → sağ tık → "Seçili video dosyalarını kodla" → **HEVC 1080p** ile küçültüp yükle (yükleme 6–7 kat hızlanır, kalite kaybı Instagram'da görünmez).
