@@ -38,13 +38,13 @@ Videoda **en fazla 1–2 kez**, yalnızca iç ses, alıntı ya da vurgu cümlesi
 |---|---|---|---|
 | **S1** | Radyo ✅ | Dar, cızırtılı eski radyo, **en belirgin ve onaylı** | İç ses, başkasının ağzından cümle ("niye paylaşayım?") |
 | **S3** | Megafon + hafif yankı ✅ | Sert anons sesi, arkasında kısa yankı | Abartılı vurgu, duyuru havası |
-| **S4** | İç ses / hayal | Sesin hafif ikilenip yayılması, net | Kendi içinden geçirdiğin düşünce |
+| **S4** | İç ses / hayal ✅ | Sesin hafif ikilenip yayılması, net | Kendi içinden geçirdiğin düşünce |
 | **S5** | Eski kaset ✅ | Dalgalanan, boğuk, hafif hışırtılı | Nostalji, "eskiden…" |
-| **S6** | Kulağına yakın | Mikrofona çok yakın, tok ve sıcak (v2: daha belirgin) | Sır verir gibi anlar |
-| **S8** | Kalın ses | Perde alçaltılmış, ağır | Dramatik / ironik an |
-| **S9** | Telsiz | Radyodan daha sert ve cızırtılı, sonunda telsiz bip sesi | "Merkez, merkez…" havası, rapor verir gibi |
+| **S6** | Kulağına yakın ✅ | Mikrofona çok yakın, tok ve sıcak (v2: daha belirgin) | Sır verir gibi anlar |
+| **S8** | Kalın ses ✅ | Perde alçaltılmış, ağır | Dramatik / ironik an |
+| **S9** | Telsiz ✅ | Radyodan daha sert ve cızırtılı, sonunda telsiz bip sesi | "Merkez, merkez…" havası, rapor verir gibi |
 | **S10** | Sesli mesaj ✅ | Telefon hoparlöründen çalan WhatsApp sesli mesajı gibi | Birinin mesajını aktarırken |
-| **S11** | Uzaktan | Başka odadan / uzaktan gelen ses | Hatırlama, "biri şöyle diyordu…" |
+| **S11** | Uzaktan ✅ | Başka odadan / uzaktan gelen ses | Hatırlama, "biri şöyle diyordu…" |
 
 ~~S2 Telefon~~ (anlaşılmadı) ve ~~S7 İnce ses~~ (tarzına uymuyor) kaldırıldı. Komik taklit kullanılmaz.
 
