@@ -52,6 +52,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
   `highpass=f=80, afftdn=nr=6:nf=-55, equalizer=f=115:g=6:w=1.2, equalizer=f=400:g=-4:w=1.2, equalizer=f=3000:g=2.5:w=1.5, acrossover=split=160 → düşük bant acompressor(threshold=-32dB, ratio=12, attack=0.3, release=40) [p/f/b patlamaları] + yüksek bant → amix, acompressor(threshold=-24dB, ratio=4, attack=5, release=100, makeup=2.5), deesser=i=0.5, asoftclip=tanh:0.9`
   - Kaçınılacaklar: fazla tok = "boğuk"; fazla tiz = "kulak tırmalıyor"; eşitlemesiz = "çıplak".
 - Açılış sorusuna ek netlik: `highpass 110, 250 Hz −3, 3,2 kHz +4, 6 kHz +2, hafif kompresör`.
+- Tüm ses efektleri (S1–S8) ve görsel efektler (G1–G15): ayrı doküman `G_KATALOGU.md`.
 - **Radyo efekti (S1):** yalnızca iç ses / alıntı kelimelerinde, videoda 1–2 kez. Spotify'da: "niye paylaşayım" (sonra 0,08 sn es, radyo yumuşak söner) ve "ben bu şarkıyı ne ara 150 kere dinledim" (radyo, "oluyorsunuz" normal sese yumuşak geçiş). Radyo zinciri SKILL.md'de.
 - Eko/yankı yok. Hayal efekti (S2) yalnızca istenirse, "net" versiyon.
 
