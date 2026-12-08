@@ -1,0 +1,56 @@
+import json
+# (etiket, a, b, metin, zoom, j)   j>0: ses görüntüden önce gelir
+P=[
+('S1',121.55,127.25,"Coca-Cola'nın bu yılki Amerika reklamında insanlar bir sofranın etrafında toplanıyor.",1.0,0),
+('S2',108.60,111.08,"Evet, buraya kadar bildiğimiz bir görüntü.",1.12,0.25),
+('S3',197.46,202.93,"Ama gelin, bu kampanyanın en ilginç yerine, yani filmin arkasındaki hikâyeye bakalım.",1.0,0.30),
+('S4',258.18,261.25,"Dünyadan Marka Haberleri'ne hoş geldiniz.",1.0,0),
+('S5a',269.66,271.74,"Hani Coca-Cola'nın kırmızı ışıklı kamyonları",1.12,0.30),
+('S5b',275.74,276.22,"var ya?",1.12,0),
+('S6',295.02,298.33,"İşte onlarla 30 yıldır bir tur düzenliyor Coca-Cola.",1.0,0),
+('S7a',327.92,329.23,"Bu yıl da o turu",1.12,0),
+('S7b',347.38,350.30,"yeni reklamla aynı kampanyaya dahil etmişler.",1.0,0),
+('S8a',378.26,379.50,"Hatta sıraya bakın.",1.12,0.20),
+('S8b1',452.28,454.22,"6 kamyon, 5 Kasım'da",1.0,0),
+('S8b2',467.60,469.45,"Nashville'de buluşup tura başlıyor.",1.12,0),
+('S9',474.58,478.28,"Coca-Cola yeni filmi Enjoy Joy'u 19 Kasım'da duyuruyor.",1.0,0),
+('S10',504.72,508.05,"Yani biz filmi daha görmeden kamyonlar çoktan yoldaymış.",1.12,0),
+('S11',519.46,522.28,"Tur için 270'ten fazla durak planlamışlar.",1.0,0.30),
+('S12a',532.20,533.72,"Az önce gördüğünüz görüntü,",1.12,0),
+('S12b',552.25,555.83,"24 Kasım'da New York'un Times Meydanı'nda çekilmiş.",1.0,0),
+('S13',570.38,572.62,"Kamyon gerçekten meydana park ediyor.",1.12,0),
+('S14',599.70,602.01,"Bazı duraklarda aileler çocuklarıyla gelip",1.0,0),
+('S14b',607.22,609.22,"Noel Baba'yla fotoğraf çektirebiliyorlar.",1.12,0),
+('S15',617.64,620.05,"Bir de kampanyanın sosyal medya tarafı var.",1.0,0.30),
+('S16a',636.28,638.24,"Orada büyükanneler ve torunlar,",1.12,0),
+('S16b',653.62,658.74,"aile sofralarında yıllardır yapılan yemekleri ve o yemeklerin hikâyelerini anlatıyorlar.",1.0,0),
+('S17',663.95,666.05,"Filmde bir ailenin sofrasını görüyoruz.",1.12,0.25),
+('S18',674.18,678.08,"Sosyal medyada bir tarifin kimden kime geçtiğini dinliyoruz.",1.0,0),
+('S19a',682.90,684.59,"Kamyon şehre gelince de",1.12,0),
+('S19b',695.72,698.25,"ailece gidip kendi fotoğrafımızı çektirebiliyoruz.",1.0,0),
+('S20',876.38,878.95,"Benim bu kampanyada en sevdiğim şey o fotoğraf.",1.12,0),
+('S21a',881.74,884.55,"Bir aile yıllar sonra o kareyi açtığında,",1.0,0),
+('S21b',886.36,888.01,"Coca-Cola'nın reklamını değil,",1.12,0),
+('S21c',893.74,896.07,"çocuğunun o günkü heyecanını hatırlayacak.",1.0,0),
+('S22',905.62,908.10,"Ama Coca-Cola da o anın bir parçası olacak.",1.12,0),
+('S23a',938.06,940.10,"Bence 30 yıldır bu kamyonları",1.0,0),
+('S23b',945.00,948.35,"yollara çıkarmalarının arkasındaki strateji de tam olarak bu.",1.0,0),
+('S24a',968.24,971.49,"İnsanlara markayı hatırlatacak bir reklam yapmak başka,",1.12,0.30),
+('S24b',1017.00,1021.17,"insanların hatırlamak isteyeceği bir anının parçası olmak bambaşka.",1.0,0),
+]
+ORANGE=["Nashville'de","Enjoy","Joy'u","New","York'un","Times","Meydanı'nda","Noel","Baba'yla","sofranın","kamyonları","fotoğraf.","bambaşka.","Amerika"]
+cut={'tail':1.0,'pieces':[dict(label=l,a=a,b=b,text=t,zoom=z,j=j) for l,a,b,t,z,j in P],
+ 'orange':ORANGE,
+ 'nosub':['S4'],
+ 'globe':{'label':'S4','off':-0.05,'ext':0.25},
+ 'ribbon':{'label':'S4','title':'DÜNYADAN MARKA HABERLERİ','sub':'başlıyor','off':-0.05,'ext':0.25},
+ # rakamlar: g8 = ortada büyük (arkada sen hafif bulanık), side = başının yanında
+ 'numbers':[
+   {'type':'side','label':'S6','word':'30','big':'~30 yıl','small':'aynı kamyon turu','dur':2.2},
+   {'type':'g8','label':'S8b1','word':'6','pre':0.35,'big':'6 kamyon','small':'5 Kasım · Nashville','to':'S8b2'},
+   {'type':'side','label':'S9','word':'19','big':'19 Kasım','small':'Enjoy Joy duyurusu','dur':2.0},
+   {'type':'g8','label':'S11','word':"270'ten",'big':'270+','small':'planlanan durak','dur':2.3},
+   {'type':'side','label':'S12b','word':'24','big':'24 Kasım','small':'Times Meydanı','dur':2.4},
+ ]}
+json.dump(cut,open('/home/user/work/cut_v2.json','w'),ensure_ascii=False,indent=1)
+print(len(P),'parça')

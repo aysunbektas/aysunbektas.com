@@ -1,0 +1,368 @@
+{
+ "tail": 1.0,
+ "pieces": [
+  {
+   "label": "S1",
+   "a": 121.55,
+   "b": 127.25,
+   "text": "Coca-Cola'nın bu yılki Amerika reklamında insanlar bir sofranın etrafında toplanıyor.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S2",
+   "a": 108.6,
+   "b": 111.08,
+   "text": "Evet, buraya kadar bildiğimiz bir görüntü.",
+   "zoom": 1.12,
+   "j": 0.25
+  },
+  {
+   "label": "S3",
+   "a": 197.46,
+   "b": 202.93,
+   "text": "Ama gelin, bu kampanyanın en ilginç yerine, yani filmin arkasındaki hikâyeye bakalım.",
+   "zoom": 1.0,
+   "j": 0.3
+  },
+  {
+   "label": "S4",
+   "a": 258.18,
+   "b": 261.25,
+   "text": "Dünyadan Marka Haberleri'ne hoş geldiniz.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S5a",
+   "a": 269.66,
+   "b": 271.74,
+   "text": "Hani Coca-Cola'nın kırmızı ışıklı kamyonları",
+   "zoom": 1.12,
+   "j": 0.3
+  },
+  {
+   "label": "S5b",
+   "a": 275.74,
+   "b": 276.22,
+   "text": "var ya?",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S6",
+   "a": 295.02,
+   "b": 298.33,
+   "text": "İşte onlarla 30 yıldır bir tur düzenliyor Coca-Cola.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S7a",
+   "a": 327.92,
+   "b": 329.23,
+   "text": "Bu yıl da o turu",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S7b",
+   "a": 347.38,
+   "b": 350.3,
+   "text": "yeni reklamla aynı kampanyaya dahil etmişler.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S8a",
+   "a": 378.26,
+   "b": 379.5,
+   "text": "Hatta sıraya bakın.",
+   "zoom": 1.12,
+   "j": 0.2
+  },
+  {
+   "label": "S8b1",
+   "a": 452.28,
+   "b": 454.22,
+   "text": "6 kamyon, 5 Kasım'da",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S8b2",
+   "a": 467.6,
+   "b": 469.45,
+   "text": "Nashville'de buluşup tura başlıyor.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S9",
+   "a": 474.58,
+   "b": 478.28,
+   "text": "Coca-Cola yeni filmi Enjoy Joy'u 19 Kasım'da duyuruyor.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S10",
+   "a": 504.72,
+   "b": 508.05,
+   "text": "Yani biz filmi daha görmeden kamyonlar çoktan yoldaymış.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S11",
+   "a": 519.46,
+   "b": 522.28,
+   "text": "Tur için 270'ten fazla durak planlamışlar.",
+   "zoom": 1.0,
+   "j": 0.3
+  },
+  {
+   "label": "S12a",
+   "a": 532.2,
+   "b": 533.72,
+   "text": "Az önce gördüğünüz görüntü,",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S12b",
+   "a": 552.25,
+   "b": 555.83,
+   "text": "24 Kasım'da New York'un Times Meydanı'nda çekilmiş.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S13",
+   "a": 570.38,
+   "b": 572.62,
+   "text": "Kamyon gerçekten meydana park ediyor.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S14",
+   "a": 599.7,
+   "b": 602.01,
+   "text": "Bazı duraklarda aileler çocuklarıyla gelip",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S14b",
+   "a": 607.22,
+   "b": 609.22,
+   "text": "Noel Baba'yla fotoğraf çektirebiliyorlar.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S15",
+   "a": 617.64,
+   "b": 620.05,
+   "text": "Bir de kampanyanın sosyal medya tarafı var.",
+   "zoom": 1.0,
+   "j": 0.3
+  },
+  {
+   "label": "S16a",
+   "a": 636.28,
+   "b": 638.24,
+   "text": "Orada büyükanneler ve torunlar,",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S16b",
+   "a": 653.62,
+   "b": 658.74,
+   "text": "aile sofralarında yıllardır yapılan yemekleri ve o yemeklerin hikâyelerini anlatıyorlar.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S17",
+   "a": 663.95,
+   "b": 666.05,
+   "text": "Filmde bir ailenin sofrasını görüyoruz.",
+   "zoom": 1.12,
+   "j": 0.25
+  },
+  {
+   "label": "S18",
+   "a": 674.18,
+   "b": 678.08,
+   "text": "Sosyal medyada bir tarifin kimden kime geçtiğini dinliyoruz.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S19a",
+   "a": 682.9,
+   "b": 684.59,
+   "text": "Kamyon şehre gelince de",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S19b",
+   "a": 695.72,
+   "b": 698.25,
+   "text": "ailece gidip kendi fotoğrafımızı çektirebiliyoruz.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S20",
+   "a": 876.38,
+   "b": 878.95,
+   "text": "Benim bu kampanyada en sevdiğim şey o fotoğraf.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S21a",
+   "a": 881.74,
+   "b": 884.55,
+   "text": "Bir aile yıllar sonra o kareyi açtığında,",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S21b",
+   "a": 886.36,
+   "b": 888.01,
+   "text": "Coca-Cola'nın reklamını değil,",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S21c",
+   "a": 893.74,
+   "b": 896.07,
+   "text": "çocuğunun o günkü heyecanını hatırlayacak.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S22",
+   "a": 905.62,
+   "b": 908.1,
+   "text": "Ama Coca-Cola da o anın bir parçası olacak.",
+   "zoom": 1.12,
+   "j": 0
+  },
+  {
+   "label": "S23a",
+   "a": 938.06,
+   "b": 940.1,
+   "text": "Bence 30 yıldır bu kamyonları",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S23b",
+   "a": 945.0,
+   "b": 948.35,
+   "text": "yollara çıkarmalarının arkasındaki strateji de tam olarak bu.",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S24a",
+   "a": 968.24,
+   "b": 971.49,
+   "text": "İnsanlara markayı hatırlatacak bir reklam yapmak başka,",
+   "zoom": 1.12,
+   "j": 0.3
+  },
+  {
+   "label": "S24b",
+   "a": 1017.0,
+   "b": 1021.17,
+   "text": "insanların hatırlamak isteyeceği bir anının parçası olmak bambaşka.",
+   "zoom": 1.0,
+   "j": 0
+  }
+ ],
+ "orange": [
+  "Nashville'de",
+  "Enjoy",
+  "Joy'u",
+  "New",
+  "York'un",
+  "Times",
+  "Meydanı'nda",
+  "Noel",
+  "Baba'yla",
+  "sofranın",
+  "kamyonları",
+  "fotoğraf.",
+  "bambaşka.",
+  "Amerika"
+ ],
+ "nosub": [
+  "S4"
+ ],
+ "globe": {
+  "label": "S4",
+  "off": -0.05,
+  "ext": 0.25
+ },
+ "ribbon": {
+  "label": "S4",
+  "title": "DÜNYADAN MARKA HABERLERİ",
+  "sub": "BAŞLIYOR",
+  "off": -0.05,
+  "ext": 0.25
+ },
+ "numbers": [
+  {
+   "type": "side",
+   "label": "S6",
+   "word": "30",
+   "big": "30 yıldır",
+   "small": "aynı kamyon turu",
+   "dur": 2.2
+  },
+  {
+   "type": "g8",
+   "label": "S8b1",
+   "word": "6",
+   "pre": 0.35,
+   "big": "6 kamyon",
+   "small": "5 Kasım · Nashville",
+   "to": "S8b2",
+   "bgfrom": "S8a"
+  },
+  {
+   "type": "side",
+   "label": "S9",
+   "word": "19",
+   "big": "19 Kasım",
+   "small": "Enjoy Joy duyurusu",
+   "dur": 2.0
+  },
+  {
+   "type": "g8",
+   "label": "S11",
+   "word": "270'ten",
+   "big": "270+",
+   "small": "planlanan durak",
+   "dur": 2.3
+  },
+  {
+   "type": "side",
+   "label": "S12b",
+   "word": "24",
+   "big": "24 Kasım",
+   "small": "Times Meydanı",
+   "dur": 2.4
+  }
+ ]
+}
