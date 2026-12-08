@@ -136,7 +136,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open(OUT+'/alt2.ass','w').write(ass)
 # ---------- video katmanları
 cmd=['ffmpeg','-nostdin','-v','error','-y','-i',VSRC,'-i',OUT+'/ses_ham.wav']
-fc=[];base='0:v';ins=2;k=0
+GR=open(OUT+'/grade.txt').read().strip()
+fc=[f"[0:v]{GR}[gr]"];base='gr';ins=2;k=0
 for kind,a,b in VF:   # G8: arkada sen, bulanık ve karartılmış
     fc.append(f"[{base}]split[gs{k}][gd{k}];[gd{k}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,gblur=sigma=14,eq=brightness=-0.30:saturation=0.75,format=yuva420p,fade=in:st=0:d=0.2:alpha=1,fade=out:st={b-a-0.2:.3f}:d=0.2:alpha=1,setpts=PTS+{a:.3f}/TB[g8{k}];[gs{k}][g8{k}]overlay=enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[b{k}]")
     base=f'b{k}';k+=1
