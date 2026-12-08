@@ -191,12 +191,12 @@ for nm,t in SFX:
 sf.write(OUT+'/sfx.wav',sx,sr)
 cmd+=['-i',OUT+'/sfx.wav']
 # ---------- ses: "yayın" tonu – yakın mikrofon tokluğu, oda sesini azalt, kulak tırmalamasın
-CH=("highpass=f=72,afftdn=nr=9:nf=-50,"
-    "equalizer=f=105:t=q:w=0.9:g=5,equalizer=f=180:t=q:w=1.0:g=3.5,"
-    "equalizer=f=380:t=q:w=1.2:g=-3.5,equalizer=f=900:t=q:w=1.4:g=-1,"
-    "equalizer=f=3200:t=q:w=1.4:g=1.5,equalizer=f=7500:t=q:w=1.2:g=-2,"
-    "acrossover=split=160:order=4th[lo][hi];[lo]acompressor=threshold=-30dB:ratio=6:attack=1:release=60:knee=3[loc];[loc][hi]amix=inputs=2:normalize=0,"
-    "acompressor=threshold=-27dB:ratio=3.5:attack=6:release=140:makeup=3.5:knee=4,deesser=i=0.55,asoftclip=type=tanh:threshold=0.92")
+CH=("highpass=f=65,afftdn=nr=6:nf=-50,"
+    "equalizer=f=130:t=q:w=0.8:g=5,equalizer=f=220:t=q:w=1.0:g=2.5,equalizer=f=420:t=q:w=1.2:g=-2.5,"
+    "equalizer=f=1400:t=q:w=1.0:g=-2,equalizer=f=2600:t=q:w=1.4:g=-1.5,equalizer=f=4500:t=q:w=1.2:g=1,"
+    "equalizer=f=7500:t=q:w=1.2:g=-2.5,highshelf=f=11000:g=1.5,"
+    "acompressor=threshold=-28dB:ratio=3:attack=8:release=160:makeup=2:knee=6,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=3:release=90:makeup=2:knee=4,deesser=i=0.5,asoftclip=type=atan:threshold=0.9")
 DK=''.join(f",volume='1-{1-10**(g/20):.3f}*clip((t-{a:.2f})/0.08,0,1)*clip(({b:.2f}-t)/0.08,0,1)':eval=frame" for a,b,g in C.get('duck',[]))
 AG=f"aformat=sample_rates=48000:channel_layouts=stereo,{CH}{DK}[vo];[FX]aformat=sample_rates=48000:channel_layouts=stereo[fx];[vo][fx]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOT-0.35:.2f}:d=0.35"
 # 1. geçiş: ölç (sabit kazanç için)
