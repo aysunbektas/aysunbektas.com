@@ -1,8 +1,8 @@
 # Aysun Bektaş – Reels Kurgu Kılavuzu (v1, Spotify Wrapped videosundan çıkarıldı)
 
 > **Bu dokümanı yeni bir sohbete ver ve şunu yaz:**
-> "Bu kılavuzdaki kurallarla `VIDEO_BRIEF.md`'ye göre videomu kurgula. Revize vermek zorunda kalmayayım."
-> (Doldurulmuş `VIDEO_BRIEF.md` + bu kılavuz + `G_KATALOGU.md` birlikte verilir.)
+> "Bu kılavuzdaki kurallarla videomu kurgula. Revize vermek zorunda kalmayayım. Ham videolar: [Drive klasör adı]. Metin akışı: [metin]."
+> (Bu kılavuz + `G_KATALOGU.md` birlikte verilir.)
 >
 > Claude için: Bu doküman, Aysun'la 14 revizyon turunda netleşmiş kararların tamamıdır. Varsayılan olarak hepsini uygula; Aysun'a yalnızca gerçekten onun karar vermesi gereken şeyleri sor (format, görsel seçimi). Teknik ayarlar için soru sorma. Referans uygulama: `aysunbektas/aysunbektas.com` deposu, `claude/nice-bell-m1mj89` dalı, `.claude/skills/video-kurgu/` (SKILL.md + scripts/). Dal ana dala birleştirilmediyse önce o dalı çek.
 
