@@ -355,7 +355,8 @@
    "word": "24",
    "big": "24 Kasım",
    "small": "Times Meydanı",
-   "dur": 2.4
+   "dur": 2.4,
+   "white": true
   }
  ],
  "title": {
@@ -364,24 +365,99 @@
   "ext": 0.3,
   "y": 40
  },
- "stills": [
+ "stills": [],
+ "duck": [
+  [
+   -0.1,
+   5.65,
+   2.0
+  ],
+  [
+   -0.1,
+   2.5,
+   3.0
+  ]
+ ],
+ "clips": [
   {
-   "type": "full",
-   "src": "/home/user/work/dl/cc_Tamales-6-Still.png",
-   "label": "S1",
-   "word": "insanlar",
-   "to": "S1",
-   "post": 0.15,
-   "credit": "Görsel: The Coca-Cola Company · 2026 tatil kampanyası"
-  },
-  {
-   "type": "card",
-   "src": "/home/user/work/dl/cc_9.jpg",
    "label": "S5a",
    "word": "kırmızı",
    "to": "S5b",
    "post": 0.35,
-   "credit": "Görsel: The Coca-Cola Company"
+   "src": "/home/user/work/dl/yt/times.mp4",
+   "ss": 12.6,
+   "mode": "card",
+   "crop": [
+    0,
+    1040,
+    1080,
+    660
+   ],
+   "width": 820,
+   "credit": "Video: @marina.newyorkcity · TikTok"
+  },
+  {
+   "label": "S10",
+   "src": "/home/user/work/dl/yt/times.mp4",
+   "ss": 2.6,
+   "credit": "Video: @marina.newyorkcity · TikTok"
+  },
+  {
+   "label": "S12a",
+   "to": "S13",
+   "src": "/home/user/work/dl/yt/times.mp4",
+   "ss": 7.0,
+   "credit": "Video: @marina.newyorkcity · TikTok"
   }
+ ],
+ "post_gain": [
+  [
+   0,
+   2.1
+  ],
+  [
+   2.42,
+   2.1
+  ],
+  [
+   2.5,
+   1.6
+  ],
+  [
+   5.55,
+   1.0
+  ],
+  [
+   5.65,
+   2.8
+  ],
+  [
+   8.0,
+   2.1
+  ],
+  [
+   13.0,
+   1.3
+  ],
+  [
+   17.0,
+   0.9
+  ],
+  [
+   25.0,
+   0.4
+  ],
+  [
+   35.0,
+   0.1
+  ],
+  [
+   40.0,
+   0.0
+  ],
+  [
+   999,
+   0.0
+  ]
  ]
 }

@@ -2,7 +2,7 @@
 import json, subprocess, sys, re, difflib, numpy as np, soundfile as sf
 from PIL import ImageFont, Image, ImageDraw, ImageFilter
 W='/home/user/work/coca'; OUT=W+'/out'; SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets'
-C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; VSRC=OUT+'/video_bt2.mp4'
+C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; VSRC=OUT+'/video_bt.mp4'
 TL=json.load(open(OUT+'/timeline.json')); L={p['label']:p for p in TL}
 TOT=TL[-1]['T1']+C.get('tail',0.0)
 FD='/usr/share/fonts/opentype/inter/'
@@ -96,6 +96,7 @@ def wt(lab,word):
     for i,(w,l) in enumerate(SW):
         if l==lab and w.startswith(word): return T[i]
     return L[lab]['T0']
+WC='\\1c&HFFFFFF&'
 for n in C.get('numbers',[]):
     a=wt(n['label'],n['word'])-n.get('pre',0.1)
     b=(L[n['to']]['T1']-0.1) if 'to' in n else a+n['dur']
@@ -105,7 +106,7 @@ for n in C.get('numbers',[]):
         ev.append(f"Dialogue: 2,{ts(a+0.05)},{ts(b-0.05)},Big,,0,0,0,,{{\\an5\\pos(540,820)\\fad(150,180)\\fscx85\\fscy85\\t(0,180,\\fscx100\\fscy100)}}{n['big']}")
         ev.append(f"Dialogue: 2,{ts(a+0.18)},{ts(b-0.05)},BigS,,0,0,0,,{{\\an5\\pos(540,1000)\\fad(150,180)}}{n['small']}")
     else:
-        ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Side,,0,0,0,,{{\\an5\\pos(540,250)\\fad(140,180)\\fscx88\\fscy88\\t(0,160,\\fscx100\\fscy100)}}{n['big']}")
+        ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Side,,0,0,0,,{{\\an5\\pos(540,250)\\fad(140,180){WC if n.get('white') else ''}\\fscx88\\fscy88\\t(0,160,\\fscx100\\fscy100)}}{n['big']}")
         ev.append(f"Dialogue: 2,{ts(a+0.12)},{ts(b)},SideS,,0,0,0,,{{\\an5\\pos(540,352)\\fad(140,180)}}{n['small']}")
 # ---------- efektli seri başlığı + Coca-Cola görselleri (RGBA klipler)
 import broll
@@ -121,6 +122,18 @@ for st in C.get('stills',[]):
     else:
         f,(w,h)=broll.card(st['src'],OUT+f"/st_{st['label']}.mov",b-a,width=st.get('width',820),credit=st.get('credit'))
         OV.append((f,a,(1080-w)//2,st.get('bottom',1478)-h)); SFX.append(['pop',a-0.02])
+CL=[]
+for cl in C.get('clips',[]):
+    if 'word' in cl: a=wt(cl['label'],cl['word'])-0.08; b=L[cl['to']]['T1']+cl.get('post',0.1)
+    else: a=L[cl['label']]['T0']-0.05; b=L[cl.get('to',cl['label'])]['T1']+0.1
+    CL.append((cl,a,b))
+    if cl.get('mode')=='card':
+        w=cl['width']; h=int(cl['crop'][3]*w/cl['crop'][2])//2*2; cl['wh']=(w,h); cl['xy']=((1080-w)//2,cl.get('bottom',1470)-h)
+        m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),32,fill=255); m.save(OUT+'/cardmask.png')
+        fr=Image.new('RGBA',(w+80,h+80),(0,0,0,0)); sh=Image.new('RGBA',fr.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((40,52,40+w,52+h),32,fill=(0,0,0,140)); sh=sh.filter(ImageFilter.GaussianBlur(16))
+        fr.alpha_composite(sh); Image.new('RGBA',(w,h)); ImageDraw.Draw(fr).rounded_rectangle((40,40,40+w-1,40+h-1),32,outline=(255,255,255,235),width=5); fr.save(OUT+'/cardframe.png')
+        if cl.get('credit'): ev.append(f"Dialogue: 1,{ts(a+0.1)},{ts(b)},Cred,,0,0,0,,{{\\an3\\pos({cl['xy'][0]+w-20},{cl['xy'][1]+h-14})\\fs26\\fad(150,150)}}{cl['credit']}")
+    elif cl.get('credit'): ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cred,,0,0,0,,{{\\an8\\pos(540,120)\\fad(150,150)}}{cl['credit']}")
 ass=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -133,7 +146,7 @@ Style: Big,Inter Display ExtraBold,230,&H002A5DE8,&H00FFFFFF,&H50000000,&H640000
 Style: BigS,Inter Display Bold,70,&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,0,0,0,0,100,100,-1.5,0,1,0,3,5,0,0,0,1
 Style: Side,Inter Display ExtraBold,124,&H002A5DE8,&H00FFFFFF,&H5A000000,&H50000000,0,0,0,0,100,100,-4.5,0,1,3,4,5,0,0,0,1
 Style: SideS,Inter Display Bold,58,&H00FFFFFF,&H00FFFFFF,&H5A000000,&H50000000,0,0,0,0,100,100,-1,0,1,2.5,3,5,0,0,0,1
-Style: Rib,Inter Display ExtraBold,10,&H002A5DE8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Cred,Inter Display SemiBold,32,&H00FFFFFF,&H00FFFFFF,&H64000000,&H50000000,0,0,0,0,100,100,0,0,1,2,1,8,0,0,0,1\nStyle: Rib,Inter Display ExtraBold,10,&H002A5DE8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: RibT,Inter Display Black,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,-2.5,0,1,0,2,5,0,0,0,1
 Style: RibS,Inter Display SemiBold,58,&H00DDF0FF,&H00FFFFFF,&H5A000000,&H50000000,0,0,0,0,100,100,6,0,1,0,0,5,0,0,0,1
 [Events]
@@ -156,6 +169,13 @@ if gl:
     fc.append(f"[{ins}:v]format=rgba,fade=in:st=0:d=0.3:alpha=1,fade=out:st={b-a-0.25:.2f}:d=0.25:alpha=1,setpts=PTS+{a:.3f}/TB[gsh];[{base}][gsh]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[bg1]")
     fc.append(f"[{ins+1}:v]fps=30,format=rgba,fade=in:st=0:d=0.25:alpha=1,fade=out:st={b-a-0.25:.2f}:d=0.25:alpha=1,setpts=PTS+{a:.3f}/TB,scale=w='{D}*(0.82+0.18*min(1,(t-{a:.3f})/0.3))':h=-1:eval=frame[glb];[bg1][glb]overlay=x='{cx}-w/2':y='{by}-h':enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[bg2]")
     base='bg2'; ins+=2
+for j,(cl,a,b) in enumerate(CL):
+    cmd+=['-ss',f"{cl['ss']:.2f}",'-t',f'{b-a:.2f}','-i',cl['src']]
+    if cl.get('mode')=='card':
+        (w,h),(x,y)=cl['wh'],cl['xy']; cx,cy,cw,ch=cl['crop']
+        cmd+=['-loop','1','-t',f'{b-a:.2f}','-i',OUT+'/cardmask.png','-loop','1','-t',f'{b-a:.2f}','-i',OUT+'/cardframe.png']
+        fc.append(f"[{ins}:v]crop={cw}:{ch}:{cx}:{cy},scale={w}:{h},fps=30,format=rgba[cv{j}];[{ins+1}:v]format=gray,scale={w}:{h}[cm{j}];[cv{j}][cm{j}]alphamerge[ca{j}];[{ins+2}:v]format=rgba[cf{j}];[cf{j}][ca{j}]overlay=40:40:shortest=1,format=rgba,fade=in:st=0:d=0.18:alpha=1,fade=out:st={b-a-0.2:.2f}:d=0.2:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[cc{j}];[{base}][cc{j}]overlay={x-40}:{y-40}:eof_action=pass[cb{j}]"); base=f'cb{j}'; ins+=3; SFX.append(['pop',a-0.02]); continue
+    fc.append(f"[{ins}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuva420p,fade=in:st=0:d=0.15:alpha=1,fade=out:st={b-a-0.15:.2f}:d=0.15:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[cl{j}];[{base}][cl{j}]overlay=0:0:eof_action=pass[cb{j}]"); base=f'cb{j}'; ins+=1
 for j,(f,a,x,y) in enumerate(OV):
     cmd+=['-i',f]
     fc.append(f"[{ins}:v]setpts=PTS+{a:.3f}/TB[ov{j}];[{base}][ov{j}]overlay={x}:{y}:eof_action=pass[ob{j}]"); base=f'ob{j}'; ins+=1
@@ -177,7 +197,18 @@ CH=("highpass=f=72,afftdn=nr=9:nf=-50,"
     "equalizer=f=3200:t=q:w=1.4:g=1.5,equalizer=f=7500:t=q:w=1.2:g=-2,"
     "acrossover=split=160:order=4th[lo][hi];[lo]acompressor=threshold=-30dB:ratio=6:attack=1:release=60:knee=3[loc];[loc][hi]amix=inputs=2:normalize=0,"
     "acompressor=threshold=-27dB:ratio=3.5:attack=6:release=140:makeup=3.5:knee=4,deesser=i=0.55,asoftclip=type=tanh:threshold=0.92")
-fc.append(f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,{CH}[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[fx];[vo][fx]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOT-0.35:.2f}:d=0.35,loudnorm=I=-14:TP=-1.5:LRA=7[a]")
+DK=''.join(f",volume='1-{1-10**(g/20):.3f}*clip((t-{a:.2f})/0.08,0,1)*clip(({b:.2f}-t)/0.08,0,1)':eval=frame" for a,b,g in C.get('duck',[]))
+AG=f"aformat=sample_rates=48000:channel_layouts=stereo,{CH}{DK}[vo];[FX]aformat=sample_rates=48000:channel_layouts=stereo[fx];[vo][fx]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOT-0.35:.2f}:d=0.35"
+# 1. geçiş: ölç (sabit kazanç için)
+import re as _re
+r=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',OUT+'/ses_ham.wav','-i',OUT+'/sfx.wav','-filter_complex','[0:a]'+AG.replace('[FX]','[1:a]')+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+M=json.loads(r[r.rindex('{'):r.rindex('}')+1])
+LN=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={M['input_i']}:measured_TP={M['input_tp']}:measured_LRA={M['input_lra']}:measured_thresh={M['input_thresh']}:offset={M['target_offset']}:linear=true"
+PG=C.get('post_gain',[])
+if PG:
+    seg='+'.join(f"between(t,{a:.2f},{b:.2f}-0.0001)*({ga}+({gb}-({ga}))*(t-{a:.2f})/{max(b-a,1e-3):.3f})" for (a,ga),(b,gb) in zip(PG,PG[1:]))
+    LN+=f",volume='pow(10,({seg})/20)':eval=frame,alimiter=limit=0.84:attack=2:release=60:level=false"
+fc.append("[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
 q=['-crf','24','-preset','veryfast'] if PREV else ['-crf','18','-preset','medium']
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-t',f'{TOT:.3f}','-c:v','libx264',*q,'-r','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',f'{OUT}/{TAG}.mp4']
 subprocess.run(cmd,check=True)
