@@ -1,1 +1,0 @@
-lut3d=file=/home/user/work/coca/out/grade.cube:interp=tetrahedral

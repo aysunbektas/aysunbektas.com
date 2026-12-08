@@ -314,13 +314,6 @@
   "off": -0.05,
   "ext": 0.25
  },
- "ribbon": {
-  "label": "S4",
-  "title": "DÜNYADAN MARKA HABERLERİ",
-  "sub": "BAŞLIYOR",
-  "off": -0.05,
-  "ext": 0.25
- },
  "numbers": [
   {
    "type": "side",
@@ -363,6 +356,32 @@
    "big": "24 Kasım",
    "small": "Times Meydanı",
    "dur": 2.4
+  }
+ ],
+ "title": {
+  "label": "S4",
+  "off": -0.05,
+  "ext": 0.3,
+  "y": 40
+ },
+ "stills": [
+  {
+   "type": "full",
+   "src": "/home/user/work/dl/cc_Tamales-6-Still.png",
+   "label": "S1",
+   "word": "insanlar",
+   "to": "S1",
+   "post": 0.15,
+   "credit": "Görsel: The Coca-Cola Company · 2026 tatil kampanyası"
+  },
+  {
+   "type": "card",
+   "src": "/home/user/work/dl/cc_9.jpg",
+   "label": "S5a",
+   "word": "kırmızı",
+   "to": "S5b",
+   "post": 0.35,
+   "credit": "Görsel: The Coca-Cola Company"
   }
  ]
 }

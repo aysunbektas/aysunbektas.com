@@ -2,7 +2,7 @@
 import json, subprocess, sys, re, difflib, numpy as np, soundfile as sf
 from PIL import ImageFont, Image, ImageDraw, ImageFilter
 W='/home/user/work/coca'; OUT=W+'/out'; SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets'
-C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; VSRC=OUT+'/video_bt.mp4'
+C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; VSRC=OUT+'/video_bt2.mp4'
 TL=json.load(open(OUT+'/timeline.json')); L={p['label']:p for p in TL}
 TOT=TL[-1]['T1']+C.get('tail',0.0)
 FD='/usr/share/fonts/opentype/inter/'
@@ -107,14 +107,20 @@ for n in C.get('numbers',[]):
     else:
         ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Side,,0,0,0,,{{\\an5\\pos(540,250)\\fad(140,180)\\fscx88\\fscy88\\t(0,160,\\fscx100\\fscy100)}}{n['big']}")
         ev.append(f"Dialogue: 2,{ts(a+0.12)},{ts(b)},SideS,,0,0,0,,{{\\an5\\pos(540,352)\\fad(140,180)}}{n['small']}")
-# ---------- şeritli seri başlığı
-rb=C.get('ribbon')
-if rb:
-    a=L[rb['label']]['T0']+rb['off']; b=L[rb['label']]['T1']+rb['ext']; d=int((b-a)*1000)
-    ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Rib,,0,0,0,,{{\\an7\\pos(0,150)\\p1\\1c{ORANGE}\\bord0\\shad0\\clip(0,0,0,1920)\\t(0,260,\\clip(0,0,1080,1920))\\fad(0,200)}}m 0 0 l 1080 0 l 1080 250 l 0 250{{\\p0}}")
-    ev.append(f"Dialogue: 4,{ts(a+0.12)},{ts(b)},RibT,,0,0,0,,{{\\an5\\move(560,232,540,232,120,380)\\fad(150,200)}}{rb['title']}")
-    ev.append(f"Dialogue: 4,{ts(a+0.45)},{ts(b)},RibS,,0,0,0,,{{\\an5\\pos(540,330)\\fad(200,200)}}{rb['sub']}")
-    SFX.append(['whoosh',a-0.12])
+# ---------- efektli seri başlığı + Coca-Cola görselleri (RGBA klipler)
+import broll
+OV=[]   # (dosya, başlangıç, x, y)
+tt=C.get('title')
+if tt:
+    a=L[tt['label']]['T0']+tt['off']; b=L[tt['label']]['T1']+tt['ext']
+    f,_=broll.title(OUT+'/title.mov',b-a); OV.append((f,a,0,tt.get('y',40))); SFX.append(['whoosh',a-0.1])
+for st in C.get('stills',[]):
+    a=wt(st['label'],st['word'])-st.get('pre',0.08); b=(L[st['to']]['T1']+st.get('post',0.1)) if 'to' in st else a+st['dur']
+    if st['type']=='full':
+        f=broll.fullscreen_still(st['src'],OUT+f"/st_{st['label']}.mov",b-a,credit=st.get('credit')); OV.append((f,a,0,0))
+    else:
+        f,(w,h)=broll.card(st['src'],OUT+f"/st_{st['label']}.mov",b-a,width=st.get('width',820),credit=st.get('credit'))
+        OV.append((f,a,(1080-w)//2,st.get('bottom',1478)-h)); SFX.append(['pop',a-0.02])
 ass=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -136,7 +142,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open(OUT+'/alt2.ass','w').write(ass)
 # ---------- video katmanları
 cmd=['ffmpeg','-nostdin','-v','error','-y','-i',VSRC,'-i',OUT+'/ses_ham.wav']
-GR=open(OUT+'/grade.txt').read().strip()
+GR=open(OUT+'/grade.txt').read().strip() or 'null'
 fc=[f"[0:v]{GR}[gr]"];base='gr';ins=2;k=0
 for kind,a,b in VF:   # G8: arkada sen, bulanık ve karartılmış
     fc.append(f"[{base}]split[gs{k}][gd{k}];[gd{k}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,gblur=sigma=14,eq=brightness=-0.30:saturation=0.75,format=yuva420p,fade=in:st=0:d=0.2:alpha=1,fade=out:st={b-a-0.2:.3f}:d=0.2:alpha=1,setpts=PTS+{a:.3f}/TB[g8{k}];[gs{k}][g8{k}]overlay=enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[b{k}]")
@@ -150,6 +156,9 @@ if gl:
     fc.append(f"[{ins}:v]format=rgba,fade=in:st=0:d=0.3:alpha=1,fade=out:st={b-a-0.25:.2f}:d=0.25:alpha=1,setpts=PTS+{a:.3f}/TB[gsh];[{base}][gsh]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[bg1]")
     fc.append(f"[{ins+1}:v]fps=30,format=rgba,fade=in:st=0:d=0.25:alpha=1,fade=out:st={b-a-0.25:.2f}:d=0.25:alpha=1,setpts=PTS+{a:.3f}/TB,scale=w='{D}*(0.82+0.18*min(1,(t-{a:.3f})/0.3))':h=-1:eval=frame[glb];[bg1][glb]overlay=x='{cx}-w/2':y='{by}-h':enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[bg2]")
     base='bg2'; ins+=2
+for j,(f,a,x,y) in enumerate(OV):
+    cmd+=['-i',f]
+    fc.append(f"[{ins}:v]setpts=PTS+{a:.3f}/TB[ov{j}];[{base}][ov{j}]overlay={x}:{y}:eof_action=pass[ob{j}]"); base=f'ob{j}'; ins+=1
 fc.append(f"[{base}]subtitles={OUT}/alt2.ass:fontsdir={FD},format=yuv420p[v]")
 # ---------- SFX
 sr=48000; VOL={'click':0.55,'pop':0.40,'whoosh':0.22}
