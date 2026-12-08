@@ -1,6 +1,6 @@
 # Görsel ve Ses Efektleri Kataloğu (G ve S numaraları)
 
-> Brief'te sadece numara yazman yeterli: "Bu videoda G3, G7 ve S2 kullan" ya da "şu cümlede G10 olsun". Numaralar sabit, hiç değişmez.
+> Brief'te sadece numara yazman yeterli: "Bu videoda G3, G7 ve S1 kullan", "şu cümlede G10 olsun", "kapak K2". Numaralar sabit, hiç değişmez.
 > Referanslar: **FC** = "Fight Club / Gölge arketipi" videosu, **İN** = "İncinin aslında istiridyenin yarası" videosu.
 > ⚑ = yazı/tasarım ağırlıklı; yalnızca istersen ya da videoda en fazla 1 kez.
 
@@ -58,6 +58,34 @@ Eko/yankı tek başına kullanılmaz; yalnızca S3 megafon ve S11 uzaktan efekti
 - **S9 telsiz (güçlendirilmiş):** `highpass=650 ×3, lowpass=2300 ×3, eq 1200 Hz +13 (w0.6), asoftclip hard 0.2, acrusher bits 7 mix 0.5` + cümle sonunda bip (%40)
 - **S10 sesli mesaj:** `highpass=320 ×2, lowpass=6500, eq 2500 Hz +5, 800 Hz −3, acompressor −24 dB 6:1 makeup 3`
 - **S11 uzaktan (güçlendirilmiş):** `lowpass=1800 ×2, highpass=250, aecho 0.8:0.8:55|110|180|260:0.5|0.4|0.3|0.2, −6 dB`
+
+## K – Kapak
+Kapak, tüm ham çekimlerden seçilen gerçek bir kare üzerine yazı ve logodan oluşur (yapay zekâ görseli yok). Kod: `scripts/kapak.py`, kare tarayıcı: `scripts/kapak_kare_tara.py`.
+
+| No | Ad | Ne yapar | Ne zaman |
+|---|---|---|---|
+| **K1** | Ortalı | Logo ve 3 satır başlık ortada. | Klasik, güvenli görünüm |
+| **K2** | Sola yaslı ⭐ | Logo ve başlık sol kenara yaslı (72 px boşluk). | Editoryal, akışta ayrışan görünüm (Claude'un önerisi) |
+
+**Kare seçimi**
+- Videoya giren karelerle sınırlı kalınmaz, tüm ham çekimler taranır.
+- Yüz kameraya dönük, ağız düz (yamuk değil), gözler kamerada, görüntü net olmalı. Geçiş (crossfade) karesi kullanılmaz; ±0,2 sn içindeki net kare alınır.
+- Yaslanmış, enerjik, "cool" duran anlar tercih edilir. Aysun'a 5–7 aday sunulur, seçimi o yapar.
+- Videodaki renk ayarı ve hafif rötuş uygulanır. Pozlama ×0.9 kısılır, yalnızca yazının arkası yumuşakça karartılır.
+
+**Yazı**
+- Inter Display Bold, **küçük harf** (büyük harf istenmiyor), sıkı harf aralığı (−0.045) ve sıkı satır aralığı (0.92). Referans: Grace Andrews kapakları.
+- Serif, el yazısı, Montserrat ve italik **reddedildi**.
+- Yazı beyaz. Turuncu (#E85D2A) yalnızca tek kelime grubunda (ör. "Bir reklamı"). Turuncu çizgi ya da süs yok.
+- Başlığı Aysun verir. Örnek: "Bir reklamı / 630 milyon kişi, / gönüllü paylaştı."
+
+**Logo:** Gerçek logo dosyası, beyaz tek renk, küçük (≈250 px), yazının hemen üstünde etiket gibi.
+
+**Yerleşim**
+- Yazı yüze binmez: yaslanmış karelerde çenenin altına, yakın çekimlerde başın üstüne yerleşir (yüz algılamayla otomatik).
+- Profil ızgarasındaki 3:4 kırpımda (y 240–1680) hiçbir şey kesilmez.
+
+**Teslim:** Her aday kare için K1 ve K2, 1080x1920 JPG (kalite 95). Ayrıca karşılaştırma önizlemesi ve 3:4 ızgara önizlemesi.
 
 ## Ortam sesleri (videoya eklenen)
 - **click:** her görsel/kart tıklamasında
