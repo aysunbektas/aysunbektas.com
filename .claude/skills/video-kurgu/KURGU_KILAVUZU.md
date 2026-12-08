@@ -1,7 +1,8 @@
 # Aysun Bektaş – Reels Kurgu Kılavuzu (v1, Spotify Wrapped videosundan çıkarıldı)
 
 > **Bu dokümanı yeni bir sohbete ver ve şunu yaz:**
-> "Bu kılavuzdaki kurallarla videomu kurgula. Revize vermek zorunda kalmayayım. Ham videolar ve görseller: [Drive klasörü / ekler]. Metin akışı: [metin]. Format: [F1/F2/F3]. Görsel efektler: [G numaraları ya da 'sen seç']."
+> "Bu kılavuzdaki kurallarla `VIDEO_BRIEF.md`'ye göre videomu kurgula. Revize vermek zorunda kalmayayım."
+> (Doldurulmuş `VIDEO_BRIEF.md` + bu kılavuz + `G_KATALOGU.md` birlikte verilir.)
 >
 > Claude için: Bu doküman, Aysun'la 14 revizyon turunda netleşmiş kararların tamamıdır. Varsayılan olarak hepsini uygula; Aysun'a yalnızca gerçekten onun karar vermesi gereken şeyleri sor (format, görsel seçimi). Teknik ayarlar için soru sorma. Referans uygulama: `aysunbektas/aysunbektas.com` deposu, `claude/nice-bell-m1mj89` dalı, `.claude/skills/video-kurgu/` (SKILL.md + scripts/). Dal ana dala birleştirilmediyse önce o dalı çek.
 
@@ -104,5 +105,15 @@ Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktala
 - İstenirse efektsiz kopya (yalnız ses) + efekt saniye listesi (CapCut için).
 - Render uzun sürer: arka planda çalıştır, Aysun beklerken yazışmaya devam et; toplu revize isterse render'ı durdur, ayarları işle, tek seferde çıkar.
 
-## 11. Pipeline (referans scriptler, `.claude/skills/video-kurgu/scripts/`)
+## 11. Kapak (Spotify videosunda 4 turda netleşti)
+- **Kare:** Videodaki karelerden değil, **tüm ham çekimlerden** seçilir. `scripts/kapak_kare_tara.py` (YuNet yüz algılama) ile yüzü kameraya dönük, ağzı düz (yamuk değil), net (bulanık/geçiş karesi değil) anlar elenir. Yaslanmış, enerjik, "cool" duran anlar tercih edilir. Aysun'a 5–7 aday kare sunulur ve seçimi ona bırakılır. Kreskendo/geçiş (crossfade) anına denk gelen kare kullanılmaz; ±0,2 sn içindeki net kare alınır.
+- **Yazı:** Inter Display Bold, **küçük harf** (BÜYÜK HARF İSTEMİYOR), sıkı harf aralığı (−0.045) ve sıkı satır aralığı (0.92). Grace Andrews kapakları referans. Serif, el yazısı, Montserrat ve italik **reddedildi**.
+- **Renk:** Yazı beyaz. Turuncu (#E85D2A) yalnızca tek kelime grubunda (ör. "Bir reklamı"). Turuncu çizgi ya da süs eklenmez.
+- **Başlık:** Aysun verir. Kısa, merak uyandıran, rakam varsa rakamlı (ör. "Bir reklamı / 630 milyon kişi, / gönüllü paylaştı.").
+- **Logo:** Gerçek logo dosyası **beyaz tek renk**, küçük (≈250 px), yazının hemen üstünde etiket gibi.
+- **Yerleşim:** Yazı yüze binmez. Yaslanmış karelerde çenenin altına, yakın çekimlerde başın üstüne yerleşir. Profil ızgarasındaki 3:4 kırpımda (y 240–1680) kesilmez. Her kare için ortalı ve sola yaslı versiyon verilir; Claude'un önerisi sola yaslı.
+- **Görüntü:** Pozlama hafif kısılır (×0.9). Yalnızca yazının arkası yumuşakça karartılır. Videodaki renk ayarı ve rötuş uygulanmış kare kullanılır.
+- **Teslim:** 1080x1920 JPG (kalite 95). Ayrıca karşılaştırma önizlemesi ve 3:4 ızgara önizlemesi. Kod: `scripts/kapak.py`.
+
+## 12. Pipeline (referans scriptler, `.claude/skills/video-kurgu/scripts/`)
 `tr_one.py` (yazıya döküm) → parça listesi `pieces.json` [dosya, başlangıç, bitiş, etiket(hook/radioA/radioQ/end/o1), kazanç dB, hız, mikro-kesimler] → `pieces_spot.py` (parça render: renk, ses, hız, yakınlaşma, senkron, birleştirme) → `retouch.py` → `build_spot.py` (altyazı ASS, daktilo, olay zamanları, SFX listesi) → `render_spot.py` (G efektleri, tık imleci, SFX karışımı, ses zinciri, loudnorm) → QA.

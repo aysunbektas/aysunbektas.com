@@ -59,7 +59,7 @@ Seçim tablosunda her seçimin gerekçesini bu ölçütlerle yaz.
 Grace'in el çizimi şema stickerları (funnel) da yalnızca Aysun isterse; varsayılan değil.
 
 ### Video başına brief (Aysun'dan istenecek)
-`Format: F1/F2/F3 · Referans an(lar): [video + saniye] · Kanıt görselleri: [...] · Özellikle istemediğim: [...]`
+Şablon: `VIDEO_BRIEF.md` (doldurulmuş hali KURGU_KILAVUZU.md ve G_KATALOGU.md ile birlikte verilir). Eski F1/F2/F3 alanı yerine anlatım iskeleti (açıklama/liste/görüş) yazılır.
 
 
 ### Görsel gelme efektleri – G-kataloğu (Aysun "G3 yap" der; numaralar SABİT, değiştirme)
