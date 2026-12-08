@@ -1,0 +1,125 @@
+# Aysun Bektaş – Reels Kurgu Kılavuzu (v1, Spotify Wrapped videosundan çıkarıldı)
+
+> **Bu dokümanı yeni bir sohbete ver ve şunu yaz:**
+> "Bu kılavuzdaki kurallarla videomu kurgula. Revize vermek zorunda kalmayayım. Ham videolar: [Drive klasör adı]. Metin akışı: [metin]."
+> (Bu kılavuz + `G_KATALOGU.md` birlikte verilir.)
+>
+> Claude için: Bu doküman, Aysun'la 14 revizyon turunda netleşmiş kararların tamamıdır. Varsayılan olarak hepsini uygula; Aysun'a yalnızca gerçekten onun karar vermesi gereken şeyleri sor (format, görsel seçimi). Teknik ayarlar için soru sorma. Referans uygulama: `aysunbektas/aysunbektas.com` deposu, `claude/nice-bell-m1mj89` dalı, `.claude/skills/video-kurgu/` (SKILL.md + scripts/). Dal ana dala birleştirilmediyse önce o dalı çek.
+
+---
+
+## 0. Aysun'un istediği his (her kararın ölçütü)
+- **Güvenilir, samimi, şeffaf, uzman.** Kameraya konuşan, sıcak, doğal.
+- **Akıcı ve diri.** Gece çekimi ağırlığı, donukluk, duraksama olmamalı; ama cümleler doğal kalmalı.
+- **"Edit kokmayan" ama durağan da olmayan.** Hareket; seyrek ama yerinde görsel, tık sesleri ve bölüm geçişleriyle gelir.
+- **Süre: 1,5–2 dk'yı geçmez.** Spotify videosu 1:17'de bitti; hedef 1:10–1:30.
+
+## 0.1 Tarz sabit, anlatım değişir
+- **Aysun'un video tarzı her videoda aynıdır** (bu kılavuzdaki altyazı, giriş, ses, renk, kesme, G efektleri, SFX). Görsel yoğunluğunu format değil **eldeki malzeme** belirler: araştırma/ekran kaydı/rakam varsa konur.
+- Eski F1/F2/F3 ayrımı yerine yalnızca **anlatım iskeleti** seçilir (brief'te yazılmazsa metinden çıkarılır):
+  - **Açıklama:** soru → arka plan → asıl mesele → kanıt → tek cümle özet (Spotify videosu).
+  - **Liste:** kanca → 1, 2, 3… madde → özet.
+  - **Görüş / hikâye:** kişisel an ya da iddia → neden → kanıt → ders.
+- **Referans videodan teknik alma:** Aysun bir video + saniye verirse ("şu saniyedeki görsel geliş şeklini benim dünyama oturt") → kareleri incele, **tekniği** (geliş, konum, hareket, zamanlama, ses eşliği) çıkar, Aysun'un marka kitine (turuncu, Inter Display, tasarım kokmayan sadelik) uyarla, kısa bir demo göster, onaylanınca `G_KATALOGU.md`'ye yeni numarayla (G16, G17…) ekle. Başkasının görselleri, logosu, yazı tasarımı ya da özgün grafikleri birebir kopyalanmaz; yalnızca teknik uyarlanır.
+
+## 1. Malzeme ve hazırlık
+- Ham çekimler Drive'da (`Claude video/<konu>` klasörü, bağlantıyla paylaşımı açık). Büyük dosya indirme: `curl -sL -o DOSYA "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
+- Çekim ayarı önerisi (Aysun'a): **4K 30 fps** çek, Mac'te Finder → sağ tık → "Seçili video dosyalarını kodla" → **HEVC 1080p** ile küçültüp yükle (yükleme 6–7 kat hızlanır, kalite kaybı Instagram'da görünmez).
+- Her dosya önce **1080x1920 30 fps** ara kopyaya çevrilir (`libx264 crf17`, ses pcm 48k) ve sesi 16 kHz mono wav olarak çıkarılır. İşlemler arka planda, dosya dosya.
+- Ekran kayıtları / araştırma görselleri: Aysun gönderir. **İnternetten görsel bulunmaz, yapay zekâ ile görsel üretilmez.** Logo gerekiyorsa gerçek dosyayı Aysun verir (beyaz zemin şeffaflaştırılır).
+
+## 2. Yazıya döküm ve take seçimi
+- faster-whisper large-v3-turbo, Türkçe, kelime zaman damgalı (`scripts/tr_one.py`). Sessizlikteki "Altyazı M.K.", "İzlediğiniz için teşekkürler" gibi halüsinasyonları yok say.
+- Metin akışı **sırayla** korunur; her cümle için tüm tekrarlar bulunur.
+- **Take seçme ölçütleri (sırayla):**
+  1. Kameraya samimiyet, doğal bakış, enerji (perde oynaklığı f0 std ve seviye ölçülür; canlı olan seçilir).
+  2. Netlik: whisper kelime olasılığı yüksek, takılma/yutma yok.
+  3. Ses temizliği: konuşma p90 ile gürültü p10 farkı ≥ ~28 dB; arka plan gürültülü / mikrofonu zayıf take'ler elenir.
+  4. Akıcılık: hece/sn yüksek, iç duraksama az.
+- **Doğaçlamalar korunur** (samimiyet katar). Akışı bozan / anlaşılmayan doğaçlama çıkarılır (ör. kısık "al sana reklam").
+- Aynı cümleyi iki kez söylediği tekrarlar ASLA ikisi birden konmaz. Art arda aynı dolgu kelime ("mesela… mesela") çıkarılır.
+- Yanlış telaffuz edilen isim olursa: Aysun'dan doğru telaffuzlu ses kaydı istenir, o an kişinin görseli ağız/boyun hizasına konur. (Spotify'da "Matt Luhks" → "Matt Laks" doğru söylenmişti, gerekmedi.)
+
+## 3. Kesme ve tempo (EN ÖNEMLİ BÖLÜM)
+Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı ama doğal.** Varsayılan bu; ara ara daha nefes alan kısımlar serpiştirilir.
+- **Kesme noktaları ses dalgasından bulunur** (sessizlik algılama + 20 ms enerji haritası), kelime zaman damgalarına körü körüne güvenilmez.
+- Cümle içi duraksamalar: **≥0,22–0,4 sn olanlar ~0,15–0,25 sn'ye indirilir.** Cümle aralarında da uzun es bırakılmaz.
+- Parça başı/sonu: konuşma başlangıcından 0,1 sn önce, bitişinden 0,15 sn sonra. **Kelime sonları asla kırpılmaz** (Spotify'da "-ken", "mı" kırpılmıştı; spektrumdan hece bitişi doğrulanır).
+- Önceki/sonraki kelimenin kuyruğu parçaya taşmamalı ("…yıla" + "Mesela", "veriyor" + "benimkisi" hataları yaşandı) → parça başında başka kelimenin bitişi varsa kırp.
+- **Kelime içi mikro-kesim ("hole")**: istenmeyen sesler (ör. "story'nizden"deki fazla "n", "Wrapped"teki "w", "İn…stagram"daki uzama) 50–120 ms'lik kesimlerle alınabilir. **Ünsüz kapanmalarını (p/t/d/k sessizliği) kesme** — kelimeyi bozar. Her mikro-kesimden sonra whisper ile o cümleyi test et; kelime olasılığı düşüyorsa geri al.
+- **Hız:** Ağır/donuk parçalar fark edilmeden hızlandırılır (atempo + setpts, perde korunur). Hece/sn < ~6 ise hızlandır.
+  - Genel: %5–15. Açılış sorusu: **%4–5 (fazlası "fazla hızlı" bulundu).** İsim/kişi tanıtan cümle (ör. "Pazarlama direktörü Matt Luhks…"): **%3–4.**
+- **Ses-görüntü senkronu:** Her parçanın video ve ses süresi birebir eşit olmalı (1/30 sn'ye yuvarla; ses `apad,atrim=duration=d`, video `trim=duration=d`). Yoksa 40+ parçada kayma birikir.
+- Parçalar arası geçiş: 0,1 sn video çapraz geçiş + 0,1 sn ses çapraz geçiş (`xfade` + `acrossfade`), görünmez olmalı. Take'ler arası kafa/beden konumu çok farklıysa oraya görsel ya da yakınlaşma denk getirilir.
+- **Hafif yakınlaşma (punch-in):** bazı cümle başlarında %8–10, kesmeleri gizler ve tempo verir.
+- **Açılış:** Konuşma, Aysun'un doğal giriş hareketiyle (saçını düzeltme / kameraya eğilip geri çekilme) birlikte başlar; hareket kesilmez ama konuşmadan önce 1 sn'den uzun bekleme olmaz. Açılış sorusu **tek nefeste, merakla** sorulmalı; kelimeler arası duraksama kabul edilmez. En akıcı ve görüntüsü en güzel take seçilir; gerekirse 2–3 alternatif sadece giriş için hazırlanıp Aysun'a sorulur.
+- Kapanış: cümle "alıyorlar"da bitip video hemen kesilmez; ~0,5 sn görüntü kalır, ses yumuşak kapanır. Kameraya en içten bakan take seçilir.
+
+## 4. Ses
+- Seviye: her parça konuşma p90 ≈ −22 dB'ye eşitlenir (+9/−6 dB sınır), sonra `loudnorm I=-14 TP=-1.5 LRA=8`.
+- **Ses tonu: "podcast 3" (Aysun onayı).** Zincir:
+  `highpass=f=80, afftdn=nr=6:nf=-55, equalizer=f=115:g=6:w=1.2, equalizer=f=400:g=-4:w=1.2, equalizer=f=3000:g=2.5:w=1.5, acrossover=split=160 → düşük bant acompressor(threshold=-32dB, ratio=12, attack=0.3, release=40) [p/f/b patlamaları] + yüksek bant → amix, acompressor(threshold=-24dB, ratio=4, attack=5, release=100, makeup=2.5), deesser=i=0.5, asoftclip=tanh:0.9`
+  - Kaçınılacaklar: fazla tok = "boğuk"; fazla tiz = "kulak tırmalıyor"; eşitlemesiz = "çıplak".
+- Açılış sorusuna ek netlik: `highpass 110, 250 Hz −3, 3,2 kHz +4, 6 kHz +2, hafif kompresör`.
+- Tüm ses efektleri (S1–S8) ve görsel efektler (G1–G15): ayrı doküman `G_KATALOGU.md`.
+- **Radyo efekti (S1):** yalnızca iç ses / alıntı kelimelerinde, videoda 1–2 kez. Spotify'da: "niye paylaşayım" (sonra 0,08 sn es, radyo yumuşak söner) ve "ben bu şarkıyı ne ara 150 kere dinledim" (radyo, "oluyorsunuz" normal sese yumuşak geçiş). Radyo zinciri SKILL.md'de.
+- Eko/yankı yok. Hayal efekti (S2) yalnızca istenirse, "net" versiyon.
+
+- **Take'ler arası mikrofon farkı (Spotify'da yayından önce fark edildi, ZORUNLU kontrol):** Bir çekim farklı bir mikrofonla (ör. telefon görüşmesi modundaki Bluetooth mikrofon) kaydedilmiş olabilir. Sonuç "ahize sesi, net değil, uzaktan geliyor" diye duyulur. Spotify'da 7187'de 4–8 kHz yaklaşık 17 dB eksikti, 200–500 Hz yaklaşık 5 dB fazlaydı, sol ve sağ kanal farklıydı (korelasyon 0.91) ve sinyal-gürültü oranı düşüktü. **Bu bir yankı sorunu değildi; yankı giderme işe yaramadı.**
+  - **Tespit:** Take seçmeden önce her ham dosyanın konuşma karelerinden bant spektrumunu (80–200, 200–500, 500–1k, 1–2k, 2–4k, 4–8k, 8–14k, 500–1k'ya göre) ve L/R korelasyonunu çıkar. 4–8 kHz'te 6 dB'den büyük fark ya da korelasyon < 0.99 varsa o take sorunludur. Mümkünse aynı cümlenin iyi mikrofonlu take'ini seç.
+  - **Mecbur kalınırsa düzeltme:** `scripts/mikrofon_esitle.py 16 10`. Sırasıyla mono yapar, gürültüyü azaltır (`afftdn nr=14 nf=-52`), iyi take'in spektrumuna 1/3 oktav eşitleme uygular (en fazla +16/−10 dB, 150 Hz altı en fazla +4 dB). Ardından `aexciter=amount=3:drive=6:freq=5500:ceil=16000` ve 2.5 kHz'de −2 dB uygulanır. Sonra normal parça ve ses zinciri gelir. Hedef: final miksin bant dengesi gövdeyle 3 dB içinde.
+- **Uzayan ünsüz (ör. "Ssspotify"):** Yüksek frekans zarfıyla süresini ölç (normal /s/ ≈ 80–110 ms). Uzunsa ortasından 50–70 ms at ve senkron bozulmasın diye bu süreyi sonraki kelime sınırına kadarki bölgeye `rubberband` (formant korumalı, tempo ≈ 0.95) ile yay. Görüntüye dokunulmaz.
+- **CapCut sonrası kontrol:** CapCut'ta efekt eklenip dışa aktarılan videoda seste 10–15 ms'lik dijital sessizlik oluşabiliyor (Spotify'da 0:10.33; bizim teslim ettiğimiz dosyada yoktu, sebebi kesin bilinmiyor). Aysun'un CapCut çıktısında sıfır örnek aralıklarını tara ve bizim sesimizle yamala. Aysun CapCut'ta sesi yükseltirse (Spotify'da +4.7 dB) kırpılma oluşur; ses seviyesini değiştirmemesini hatırlat.
+
+## 5. Görüntü
+- Renk ("gün ışığı", Aysun onayı): `colorchannelmixer=rr=0.955:gg=0.995:bb=1.055, curves=all='0/0 0.2/0.23 0.5/0.57 0.8/0.86 1/1', eq=saturation=1.06, unsharp=5:5:0.45`. Pus, glow, siyah kaldırma YOK. Her yeni çekimde beyaz yüzeylerden sarı kaymayı ölç, yarı yarıya nötrle.
+- Hafif ten rötuşu (`scripts/retouch.py`): yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma. Saç, göz, gözlük keskin kalır.
+- Renk ve rötuş yalnızca Aysun'un görüntüsüne; ekran kaydı/görsel katmanlarına uygulanmaz.
+
+- **Arka plan derinliği (duvara yakın çekimlerde):** Kişiyi kesip arkayı bulanıklaştırma (`scripts/bokeh.py`) Aysun'un saçında YAPAY duruyor – **kullanma** (çok hafif seviyede bile saç kenarında iz kalıyor). Yalnızca **kesimsiz derinlik** kullanılabilir: kişinin bulunduğu geniş elips tamamen net, kadraj kenarlarına doğru yavaşça artan hafif yumuşama (sigma ≤5) + %12 kenar karartma; saç kenarına hiç dokunmaz. Gerçek derinlik için çekim önerisi: kamerayı biraz uzağa koyup 2x lens, arka plan ışığı açık.
+
+## 6. Yazılar
+- **Altyazı (her zaman açık):** kelime kelime gelen "kelime kümesi" stili, Inter Display; dolgu kelimeler küçük (62), gövde orta (88), güçlü kelime büyük (120), ana kelime kocaman (170, turuncu #E85D2A ExtraBold). Küme başın üstünde (y≈230); tam ekran görsel varken alta (y≈1250) iner. Yumuşak gölge, kontur yok. Altyazı metninde marka adları düzeltilir (whisper "rap/red/Rept" → "wrapped", "Matlux" → "Matt Luhks").
+- **Giriş yazısı:** ilk soru daktilo gibi harf harf, konuşmayla eşzamanlı; **Inter Display kalın, turuncu, koyu hale (bord 7, blur 9, %55 opak siyah)**, sola yaslı (x=80, y=300), sonda yanıp sönen "_". (Plex Mono ince kaldı, okunmadı.)
+- Tam ekran vurgu yazıları (G8, G13/14 türevi): "630 milyon+" gibi; ya da kelime kelime gelip **yüzü kapatan** büyük yazı ("çok / ilginç / değil mi?" – beyaz, turuncu, beyaz). Ekran karartılmaz; G8'de Aysun arkada hafif, bulanık görünür. Kararma bir sonraki cümle başlamadan kalkar.
+
+## 7. Görseller ve efektler (G-kataloğu, numaralar sabit)
+- Varsayılan kullanım: **G3 önümde** (göğüs hizası, 470 px kart, köşe 18 px), **G10 kesik obje** (kişi sticker'ı/logo), **G7 tam ekran** (duygusal ya da ana kanıt anı; Aysun'un yüz ifadesini gizlemek gerektiğinde de), **G8 tam ekran + büyük rakam**, kelime kelime yüz kapatan yazı.
+- **Geliş: fare tıklaması** (imleç sağ alttan kayar, tıklar, görsel %90→100 açılır). Ekran kayıtlarında **geçiş animasyonu anı değil, oturmuş sabit an** kullanılır; Aysun video verdiyse (ör. sayan rakam) kart içinde **video olarak** oynar.
+- Görseli anlatılanla birebir eşleştir; ironik eşleşmelerden kaçın (ör. "dinleme yaşım" derken yaşlı sanatçı görünmesin).
+- Logo: daha büyük (≈860 px), gölgeli, eli/imleci kapatmayacak yükseklikte, ~3 sn.
+- Kişi (ör. direktör): siyah-beyaz sticker, pop sesiyle; isim cümlesi bitene + 2 sn kalır.
+
+## 8. Ses efektleri (videoya ben eklerim)
+- **click:** her görsel/kart tıklamasında (orta-yüksek seviye).
+- **pop:** kişi sticker'ı geldiğinde (yalnız pop, click değil) ve büyük rakam ekranında.
+- **whoosh:** yalnızca gerçek bölüm geçişlerinde, en fazla 3 (ör. "Bir düşünün", tam ekran görsel, "Bakın bunun ölçeği"). Gereksiz whoosh koyma.
+- **mesaj sesi:** "arkadaşınız cevap veriyor / benimkisi…" gibi mesajlaşma anında.
+- **Klavye sesi: Aysun CapCut'tan ekler** (benim ürettiklerim beğenilmedi). Teslimde giriş yazısının başlangıç–bitiş saniyesini yaz.
+- Müzik gömülmez.
+
+## 9. Kalite kontrol (her render sonrası ZORUNLU, Aysun'a göndermeden önce)
+1. Finali whisper ile yazıya dök: **tekrar eden cümle, olasılığı < 0,6 kelime (takılma/yutma/bozuk kesim), anlamsız kelime** listesini çıkar ve düzelt.
+2. Sessizlik taraması: 0,4 sn'den uzun boşluk varsa (bilinçli giriş hareketi ve G8 durağı hariç) kes.
+3. Parça başlarında önceki kelimenin kuyruğu, sonlarında kırpık hece var mı kontrol et (enerji/spektrum).
+4. Kritik karelerden kontak sayfası: görsel yüzü kapatıyor mu, logo okunuyor mu, altyazı çakışıyor mu.
+5. Süre ≤ 2 dk.
+Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktalar (ör. whisper'ın emin olamadığı bir kelime) mesajda saniyesiyle belirtilir.
+
+## 10. Teslim
+- Önizleme: 1080x1920, crf 24 (~50 MB) → onay → **final: 1080x1920, 30 fps, H.264 crf 18, AAC 192k, faststart.**
+- İstenirse efektsiz kopya (yalnız ses) + efekt saniye listesi (CapCut için).
+- Render uzun sürer: arka planda çalıştır, Aysun beklerken yazışmaya devam et; toplu revize isterse render'ı durdur, ayarları işle, tek seferde çıkar.
+
+## 11. Kapak (Spotify videosunda 4 turda netleşti)
+- **Kare:** Videodaki karelerden değil, **tüm ham çekimlerden** seçilir. `scripts/kapak_kare_tara.py` (YuNet yüz algılama) ile yüzü kameraya dönük, ağzı düz (yamuk değil), net (bulanık/geçiş karesi değil) anlar elenir. Yaslanmış, enerjik, "cool" duran anlar tercih edilir. Aysun'a 5–7 aday kare sunulur ve seçimi ona bırakılır. Kreskendo/geçiş (crossfade) anına denk gelen kare kullanılmaz; ±0,2 sn içindeki net kare alınır.
+- **Yazı:** Inter Display Bold, **küçük harf** (BÜYÜK HARF İSTEMİYOR), sıkı harf aralığı (−0.045) ve sıkı satır aralığı (0.92). Grace Andrews kapakları referans. Serif, el yazısı, Montserrat ve italik **reddedildi**.
+- **Renk:** Yazı beyaz. Turuncu (#E85D2A) yalnızca tek kelime grubunda (ör. "Bir reklamı"). Turuncu çizgi ya da süs eklenmez.
+- **Başlık:** Aysun verir. Kısa, merak uyandıran, rakam varsa rakamlı (ör. "Bir reklamı / 630 milyon kişi, / gönüllü paylaştı.").
+- **Logo:** Gerçek logo dosyası **beyaz tek renk**, küçük (≈250 px), yazının hemen üstünde etiket gibi.
+- **Yerleşim:** Yazı yüze binmez. Yaslanmış karelerde çenenin altına, yakın çekimlerde başın üstüne yerleşir. Profil ızgarasındaki 3:4 kırpımda (y 240–1680) kesilmez. Her kare için ortalı ve sola yaslı versiyon verilir; Claude'un önerisi sola yaslı.
+- **Görüntü:** Pozlama hafif kısılır (×0.9). Yalnızca yazının arkası yumuşakça karartılır. Videodaki renk ayarı ve rötuş uygulanmış kare kullanılır.
+- **Teslim:** 1080x1920 JPG (kalite 95). Ayrıca karşılaştırma önizlemesi ve 3:4 ızgara önizlemesi. Kod: `scripts/kapak.py`.
+
+## 12. Pipeline (referans scriptler, `.claude/skills/video-kurgu/scripts/`)
+`tr_one.py` (yazıya döküm) → parça listesi `pieces.json` [dosya, başlangıç, bitiş, etiket(hook/radioA/radioQ/end/o1), kazanç dB, hız, mikro-kesimler] → `pieces_spot.py` (parça render: renk, ses, hız, yakınlaşma, senkron, birleştirme) → `retouch.py` → `build_spot.py` (altyazı ASS, daktilo, olay zamanları, SFX listesi) → `render_spot.py` (G efektleri, tık imleci, SFX karışımı, ses zinciri, loudnorm) → QA.
