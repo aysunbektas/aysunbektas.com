@@ -65,6 +65,8 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **Radyo efekti (S1):** yalnızca iç ses / alıntı kelimelerinde, videoda 1–2 kez. Spotify'da: "niye paylaşayım" (sonra 0,08 sn es, radyo yumuşak söner) ve "ben bu şarkıyı ne ara 150 kere dinledim" (radyo, "oluyorsunuz" normal sese yumuşak geçiş). Radyo zinciri SKILL.md'de.
 - Eko/yankı yok. Hayal efekti (S2) yalnızca istenirse, "net" versiyon.
 
+- **Oda yankısı farkı (Spotify'da sonradan fark edildi):** Farklı çekimlerin (ör. 7184 ve 7187) yankısı farklı olabilir. Kısık kaydedilmiş bir take'in sesi yükseltilince odanın yankısı da büyür ve "hayal efekti" gibi duyulur. Take seçerken kelime sonlarının sönme süresini karşılaştır. Fark varsa o take'in ham sesine **önce** yankı giderme (`scripts/yanki_gider.py`, WPE taps 16 delay 2), ardından yumuşak ses kapısı uygula (`agate=threshold=0.0126:ratio=2.5:attack=2:release=60:range=0.3:knee=2:detection=rms`). Sonra normal ses zincirinden geçir. Daha güçlü kapı (range 0.18) kelime netliğini düşürdü, kullanma.
+
 ## 5. Görüntü
 - Renk ("gün ışığı", Aysun onayı): `colorchannelmixer=rr=0.955:gg=0.995:bb=1.055, curves=all='0/0 0.2/0.23 0.5/0.57 0.8/0.86 1/1', eq=saturation=1.06, unsharp=5:5:0.45`. Pus, glow, siyah kaldırma YOK. Her yeni çekimde beyaz yüzeylerden sarı kaymayı ölç, yarı yarıya nötrle.
 - Hafif ten rötuşu (`scripts/retouch.py`): yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma. Saç, göz, gözlük keskin kalır.
