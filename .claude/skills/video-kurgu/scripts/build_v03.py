@@ -154,13 +154,25 @@ ev.append(f"Dialogue: 3,{ts(deg[0])},{ts(g14b)},Base,,0,0,0,,{{\\an5\\pos(540,11
 SEC_FIRST={1:'5',2:'11',3:'14',4:'22',5:'31',6:'38',7:'43',8:'49'}
 TT=[]
 for n_,uid in SEC_FIRST.items():
-    a=ustart(uid)+0.12; b=a+2.4
+    a=ustart(uid)+0.12; b=a+2.6
     num,title=TITLES[n_-1].split(' ',1)
     TT.append((n_,round(a,2),title))
-    shadowed(4,a,b,(540,985),"\\fnInter Display ExtraBold\\b0\\fs130\\fsp-6\\1c&H002A5DE8&",num)
-    lines=wrap(title,60,920,'b')
-    for j,l in enumerate(lines):
-        shadowed(4,a,b,(540,1090+j*68),"\\fnInter Display\\b1\\fs60\\fsp-2\\1c&H00FFFFFF&",l)
+    # üstte: turuncu yuvarlak içinde numara + yanında büyük başlık (2–3 satır), hepsi aynı anda
+    FS=92; LH=96; TX=252
+    L=wrap(title,FS,790,'x')
+    if len(L)==1:
+        ws=title.split(); h=len(ws)//2; L=[' '.join(ws[:h]),' '.join(ws[h:])]
+    top=104; mid=top+LH*1.5
+    R=108; k_=0.5523*R; CX=128
+    circ=f"m {R} 0 b {R+k_:.1f} 0 {2*R} {R-k_:.1f} {2*R} {R} b {2*R} {R+k_:.1f} {R+k_:.1f} {2*R} {R} {2*R} b {R-k_:.1f} {2*R} 0 {R+k_:.1f} 0 {R} b 0 {R-k_:.1f} {R-k_:.1f} 0 {R} 0"
+    POP="\\fscx112\\fscy112\\t(0,160,\\fscx100\\fscy100)\\fad(90,200)"
+    ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an5\\pos({CX+5},{mid+7:.0f})\\p1\\bord0\\shad0\\1c&H000000&\\1a&H60&\\blur12{POP}}}{circ}{{\\p0}}")
+    ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an5\\pos({CX},{mid:.0f})\\p1\\bord0\\shad0\\1c&H002A5DE8&{POP}}}{circ}{{\\p0}}")
+    ev.append(f"Dialogue: 8,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an5\\pos({CX},{mid+4:.0f})\\fnInter Display ExtraBold\\b0\\fs138\\fsp-6\\1c&H00FFFFFF&\\bord0\\shad0{POP}}}{num}")
+    for n2,l in enumerate(L):
+        yy=top+LH*n2+LH/2
+        ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\pos({TX+4},{yy+6:.0f})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H000000&\\1a&H48&\\blur10\\bord0\\shad0{POP}}}{l}")
+        ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\pos({TX},{yy:.0f})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H00FFFFFF&\\bord0\\shad0{POP}}}{l}")
 
 # ---- Veri yazıları (göğüs hizası)
 DATA=[]
