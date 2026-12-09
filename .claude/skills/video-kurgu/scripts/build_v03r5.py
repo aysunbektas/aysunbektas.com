@@ -419,7 +419,8 @@ subtitles()
 
 # ---- ses efektleri (konuşmaya gömülü): telefon, hayal, radyo
 def span(uid,pad=0.04): w=uw(uid); return [round(w[0][0]-pad,3),round(w[-1][1]+pad,3)]
-FX=[['radio',0.0,piece_end('1')-0.05],['dream']+span('13r'),['phone']+span('20'),['radio']+span('30')]
+FX=[['dream']+span('13r'),  # girişte radyo YOK (v9, Aysun)
+    ['phone']+span('20'),['radio']+span('30')]
 
 hdr="""[Script Info]
 ScriptType: v4.00+

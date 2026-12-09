@@ -80,7 +80,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **Göz işaretleri/bakış kaçırma:** cümle sonundaki göz kırpma-yana kayma da kesilir; aynı cümlenin gözü kamerada olan take parçalarıyla birleştir.
 
 - **Bakış kaçırma / aşağı bakma / yutkunma-kafa sallama (revize 5, Aysun'un en çok tekrarladığı düzeltme):** başka take yoksa **ses aynen kalır, yalnızca görüntü kapatılır**. Görüntüyü 1 sn kesmek sesi de keser (kelime kaybolur), o yüzden kesme. Kapatma yolları: (a) o cümle boyunca **bulanık + koyulaştırılmış arka plan (gblur 42, parlaklık −0,13) ve ortada büyük, kelime kelime gelen yazı** (anahtar kelime turuncu, girişte whoosh); (b) konuyla ilgili tam ekran b-roll (ör. Apple Music videosu). Her render sonrası tüm video `gkaba.py` ile taranır, işaretli anlar kare kare kontrol edilir. Aysun'un söylediği saniyeyi tam o kelimede değil, **cümle bazında** kapat (Bir düşünsenize… koyar mıydınız? bütün olarak).
-- **Giriş (revize 5–6):** ilk cümle + ana soru ("Peki bu markalar…") **radyo efektiyle** başlar. Hayal/yankı alternatifleri (ikisi hayal, sadece soru hayal, sadece son kelimede yankı) denendi, BEĞENİLMEDİ.
+- **Giriş (revize 5–6):** ilk cümle + ana soru ("Peki bu markalar…") radyo efektiyle denendi; **final: girişte ses efekti YOK** (radyo da kaldırıldı), yalnızca soruda whoosh. Hayal/yankı alternatifleri (ikisi hayal, sadece soru hayal, sadece son kelimede yankı) denendi, BEĞENİLMEDİ.
 - **Kayıttan kelime ekleme (ör. "yani"):** başka cümleden alınan kelime enerji zarfıyla sessizlikten sessizliğe kesilir, b-roll altında eklenir. Ek noktasının çevresindeki ağız şıklaması/çıtırtıyı yüksek frekans tepe analiziyle bul ve o sessiz aralığı tamamen kıs (Video 03'te "yani" öncesi çıtırtı duyuldu).
 - **Tam ekran b-roll üstünde alt altyazı gösterilmez** (videonun kendi yazısıyla çakışıyor).
 
@@ -142,6 +142,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktalar (ör. whisper'ın emin olamadığı bir kelime) mesajda saniyesiyle belirtilir.
 
 ## 10. Teslim
+- Son teslim ("yüksek hali"): CRF 12, 1080×1920, 30 fps, AAC 192k, −14 LUFS (Video 03: ≈650 MB, 2:59).
 - Önizleme: 1080x1920, crf 24 (~50 MB) → onay → **final: 1080x1920, 30 fps, H.264 crf 18, AAC 192k, faststart.**
 - İstenirse efektsiz kopya (yalnız ses) + efekt saniye listesi (CapCut için).
 - Render uzun sürer: arka planda çalıştır, Aysun beklerken yazışmaya devam et; toplu revize isterse render'ı durdur, ayarları işle, tek seferde çıkar.
