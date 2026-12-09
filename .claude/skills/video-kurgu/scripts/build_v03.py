@@ -155,11 +155,11 @@ SEC_FIRST={1:'5',2:'11',3:'14',4:'22',5:'31',6:'38',7:'43',8:'49'}
 TT=[]
 for n_,uid in SEC_FIRST.items():
     a=ustart(uid)+0.12; b=a+2.6
-    num,title=TITLES[n_-1].split(' ',1)
+    num,title=TITLES[n_-1].split(' ',1); num=num.lstrip('0') or '0'
     TT.append((n_,round(a,2),title))
     # üstte: dev turuncu numara + yanında sık satırlı büyük başlık, hepsi aynı anda
     FS=96; LH=82
-    NW=width(num,'x',340)+12
+    NW=width(num,'x',340)+30
     TX=int(30+NW+28); L=wrap(title,FS,1080-TX-26,'x')
     top=100; mid=top+LH*max(3,len(L))/2
     POP="\\fscx112\\fscy112\\t(0,160,\\fscx100\\fscy100)\\fad(90,200)"
