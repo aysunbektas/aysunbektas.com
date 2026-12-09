@@ -1,0 +1,62 @@
+import json,subprocess,sys,numpy as np,soundfile as sf
+from PIL import Image,ImageDraw
+A='/tmp/claude-0/s/797914534803/scratchpad/ai/'
+SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets/'
+E=json.load(open(A+'events.json'))
+OUT=sys.argv[1] if len(sys.argv)>1 else A+'out/v1.mp4'
+CRF=sys.argv[2] if len(sys.argv)>2 else '18'
+# SFX karışımı
+sr=48000; VOL={'click':0.8,'pop':0.45,'whoosh':0.28,'msg':0.3}
+mix=np.zeros(int((E['TOT']+2)*sr))
+for k,t in E['SFX']:
+    x,r=sf.read(SK+f'sfx/{k}.wav')
+    if x.ndim>1: x=x.mean(1)
+    if r!=sr: x=np.interp(np.arange(0,len(x),r/sr),np.arange(len(x)),x)
+    x=x/np.abs(x).max()*VOL[k]; i=int(max(0,t)*sr); mix[i:i+len(x)]+=x[:len(mix)-i]
+sf.write(A+'clicks.wav',mix,sr)
+# yuvarlak köşe maskesi (video kartları)
+def mask(w,h,r=18):
+    p=A+f'cards/mask_{w}x{h}.png'
+    m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),r,fill=255); m.save(p); return p
+cmd=['ffmpeg','-nostdin','-v','error','-y','-i',A+'kaba_rt.mov']
+fc=[]; ins=1; base='0:v'; k=0
+g8a,g8b=E['g8']
+fc.append(f"[{base}]split[gs][gd];[gd]trim=start={g8a}:end={g8b},setpts=PTS-STARTPTS,gblur=sigma=9,eq=brightness=-0.36:saturation=0.7,format=yuva420p,fade=in:st=0:d=0.3:alpha=1,fade=out:st={g8b-g8a-0.3}:d=0.3:alpha=1,setpts=PTS+{g8a}/TB[g8];[gs][g8]overlay=enable='between(t,{g8a},{g8b})':eof_action=pass[b0]")
+base='b0'
+def grow(lbl,a,b,w,C):
+    return f"fade=out:st={b-a-0.25}:d=0.25:alpha=1,setpts=PTS+{a}/TB,scale=w='{w}*(0.9+0.1*min(1,max(0,(t-{C})/0.12)))':h=-1:eval=frame[{lbl}]"
+for g in E['G']:
+    k+=1; a,b=g['a'],g['b']; C=a+0.45 if g['k']!='G10' else a
+    if g['k']=='G4':
+        imgs=g['imgs']; n=len(imgs); seg=(b-C)/n
+        for j,im in enumerate(imgs):
+            s0=C+j*seg; s1=b if j==n-1 else C+(j+1)*seg+0.12
+            cmd+=['-loop','1','-t',str(round(s1-a+0.3,3)),'-i',im]
+            if j==0:
+                fc.append(f"[{ins}:v]format=rgba,"+grow(f'im{k}_{j}',a,s1,g['w'],C)+f";[{base}][im{k}_{j}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{C},{s1})':eof_action=pass[b{k}_{j}]")
+            else:
+                fc.append(f"[{ins}:v]format=rgba,scale={g['w']}:-1,fade=in:st=0:d=0.12:alpha=1,"+(f"fade=out:st={s1-s0-0.25}:d=0.25:alpha=1," if j==n-1 else "")+f"setpts=PTS+{s0}/TB[im{k}_{j}];[{base}][im{k}_{j}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{s0},{s1})':eof_action=pass[b{k}_{j}]")
+            base=f'b{k}_{j}'; ins+=1
+    elif 'vid' in g:
+        w=g['w']; h=int(round(w/g['ar']/2)*2)
+        cmd+=['-ss',str(g['vss']),'-t',str(round(b-a+0.5,3)),'-i',g['vid'],'-loop','1','-t',str(round(b-a+0.5,3)),'-i',mask(w,h)]
+        fc.append(f"[{ins}:v]fps=30,scale={w}:-2,crop={w}:{h},format=rgba[vv{k}];[{ins+1}:v]format=gray,scale={w}:{h}[mm{k}];[vv{k}][mm{k}]alphamerge,"+grow(f'im{k}',a,b,w,C)+f";[{base}][im{k}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{C},{b})':eof_action=pass[b{k}]")
+        base=f'b{k}'; ins+=2
+    else:
+        cmd+=['-loop','1','-t',str(round(b-a+0.5,3)),'-i',g['img']]
+        if g['k']=='G10':
+            fc.append(f"[{ins}:v]format=rgba,fade=out:st={b-a-0.25}:d=0.25:alpha=1,setpts=PTS+{a}/TB,scale=w='{g['w']}*(0.85+0.15*min(1,max(0,(t-{a})/0.14)))':h=-1:eval=frame[im{k}];[{base}][im{k}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{a},{b})':eof_action=pass[b{k}]")
+        else:
+            fc.append(f"[{ins}:v]format=rgba,"+grow(f'im{k}',a,b,g['w'],C)+f";[{base}][im{k}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{C},{b})':eof_action=pass[b{k}]")
+        base=f'b{k}'; ins+=1
+    if g['k']=='G10': continue
+    # imleç: sağ alttan kayar, tıklar
+    cmd+=['-loop','1','-t','1.4','-i',SK+'cursor.png']
+    TX=g['cx']+g['w']*0.22; TY=g['cy']-60
+    fc.append(f"[{ins}:v]format=rgba,fade=out:st=1.0:d=0.25:alpha=1,setpts=PTS+{a}/TB,scale=w='iw*if(between(t,{C}-0.03,{C}+0.07),0.86,1)':h=-1:eval=frame[cu{k}];[{base}][cu{k}]overlay=x='{TX}+(1040-{TX})*pow(1-min(1,(t-{a})/0.38),3)-4':y='{TY}+(1880-{TY})*pow(1-min(1,(t-{a})/0.38),3)-4':enable='between(t,{a},{a+1.3})':eof_action=pass[c{k}]")
+    base=f'c{k}'; ins+=1
+fc.append(f"[{base}]ass={A}final.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p[v]")
+cmd+=['-i',A+'clicks.wav']
+fc.append(f"[0:a]"+open(A+"code/chain.txt").read().strip()+f"[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8[a]")
+cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf',CRF,'-r','30','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT]
+subprocess.run(cmd,check=True); print('ok',OUT)
