@@ -32,6 +32,12 @@ for k,t in E['SFX']:
         x=x/np.abs(x).max()*VOL[k]
     i=int(max(0,t)*sr); mix[i:i+len(x)]+=x[:len(mix)-i]
 sf.write(A+'clicks.wav',mix,sr)
+# başlık sesi (Aysun seçimi: 2 daktilo zili) – loudnorm SONRASI, demodaki seviyeyle
+tm=np.zeros(int((E['TOT']+2)*sr)); tx,_=sf.read(A+'sfx/opt/2_daktilo_zili_lv.wav')
+if tx.ndim>1: tx=tx.mean(1)
+for k,t in E['SFX']:
+    if k=='title': i=int(max(0,t)*sr); tm[i:i+len(tx)]+=tx[:len(tm)-i]
+sf.write(A+'titles.wav',tm,sr)
 # yuvarlak köşe maskesi (video kartları)
 def mask(w,h,r=18):
     if w>=1080: r=0
@@ -80,8 +86,9 @@ for g in E['G']:
     fc.append(f"[{ins}:v]format=rgba,fade=out:st=1.0:d=0.25:alpha=1,setpts=PTS+{a}/TB,scale=w='iw*if(between(t,{C}-0.03,{C}+0.07),0.86,1)':h=-1:eval=frame[cu{k}];[{base}][cu{k}]overlay=x='{TX}+(1040-{TX})*pow(1-min(1,(t-{a})/0.38),3)-4':y='{TY}+(1880-{TY})*pow(1-min(1,(t-{a})/0.38),3)-4':enable='between(t,{a},{a+1.3})':eof_action=pass[c{k}]")
     base=f'c{k}'; ins+=1
 fc.append(f"[{base}]ass={A}final.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p[v]")
-cmd+=['-i',A+'clicks.wav']
+cmd+=['-i',A+'clicks.wav','-i',A+'titles.wav']
 FXF=[]
+MUTE=''.join(f"volume=0:enable='between(t,{a},{b})'," for a,b in E.get('MUTE',[]))
 for kind,s0,s1 in E.get('FX',[]):
     en=f"enable='between(t,{s0},{s1})'"
     if kind=='phone': FXF+=[f"highpass=f=480:{en}",f"lowpass=f=3200:{en}",f"equalizer=f=1700:t=q:w=1.2:g=5:{en}",f"asoftclip=type=tanh:{en}",f"volume=2.0:{en}"]
@@ -91,10 +98,10 @@ fxs=(','+','.join(FXF)) if FXF else ''
 if DRM:
     gate='+'.join(f"between(t,{s0},{s1+0.9})" for s0,s1 in DRM)
     dry='+'.join(f"between(t,{s0},{s1})" for s0,s1 in DRM)
-    fc.append(f"[0:a]"+(open(A+"code/chain.txt").read().strip()+",rubberband=pitch=0.971:formant=preserved:pitchq=quality,equalizer=f=190:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,highshelf=f=9000:g=0.5,acompressor=threshold=-22dB:ratio=2.5:attack=12:release=140:makeup=1.5,asoftclip=type=tanh")+fxs+f",asplit[dr][wt];[wt]volume=0:enable='not({gate})',aecho=0.8:0.85:90|170|260:0.45|0.32|0.22,highpass=f=300,lowpass=f=6000,volume=0.9[wet];[dr]volume=0.82:enable='{dry}'[dry];[dry][wet]amix=inputs=2:normalize=0:duration=first[vx]")
+    fc.append(f"[0:a]"+MUTE+(open(A+"code/chain.txt").read().strip()+",rubberband=pitch=0.971:formant=preserved:pitchq=quality,equalizer=f=190:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,highshelf=f=9000:g=0.5,acompressor=threshold=-22dB:ratio=2.5:attack=12:release=140:makeup=1.5,asoftclip=type=tanh")+fxs+f",asplit[dr][wt];[wt]volume=0:enable='not({gate})',aecho=0.8:0.85:90|170|260:0.45|0.32|0.22,highpass=f=300,lowpass=f=6000,volume=0.9[wet];[dr]volume=0.82:enable='{dry}'[dry];[dry][wet]amix=inputs=2:normalize=0:duration=first[vx]")
     VX='vx'
 else:
-    fc.append(f"[0:a]"+(open(A+"code/chain.txt").read().strip()+",rubberband=pitch=0.971:formant=preserved:pitchq=quality,equalizer=f=190:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,highshelf=f=9000:g=0.5,acompressor=threshold=-22dB:ratio=2.5:attack=12:release=140:makeup=1.5,asoftclip=type=tanh")+fxs+"[vx]"); VX='vx'
-fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8,alimiter=limit=0.78:level=disabled[a]")
+    fc.append(f"[0:a]"+MUTE+(open(A+"code/chain.txt").read().strip()+",rubberband=pitch=0.971:formant=preserved:pitchq=quality,equalizer=f=190:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,highshelf=f=9000:g=0.5,acompressor=threshold=-22dB:ratio=2.5:attack=12:release=140:makeup=1.5,asoftclip=type=tanh")+fxs+"[vx]"); VX='vx'
+fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8[ln];[{ins+1}:a]aformat=sample_rates=48000:channel_layouts=stereo[tt];[ln][tt]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.78:level=disabled[a]")
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf',CRF,'-r','30','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT]
 subprocess.run(cmd,check=True); print('ok',OUT)

@@ -386,7 +386,7 @@ for a,b,keys in BLUR:
 
 # ---- altyazılar (göbek hizası, büyük)
 def subtitles():
-    NOSHOW=[EVT['q'],(g14a,g14b)]+[(a,b) for a,b,_ in BLUR]+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
+    NOSHOW=[EVT['q'],(g14a,g14b)]+[(a,b) for a,b,_ in BLUR]+[(g['a'],g['b']) for g in G if g['k']=='F']+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
     def hidden(t): return any(a-0.05<=t<b for a,b in NOSHOW)
     words=[m for m in M if not hidden(m[0]) and id(m) not in RZSET and id(m) not in BLURSET]
     cl=[];cur=[]
@@ -450,7 +450,7 @@ for g in G:
     if g.get('belly') or g.get('cx',540)<700: continue
     for a,b in RZ_SPANS:
         if g['a']<a<g['b']: g['b']=a-0.02
-json.dump(dict(BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
+json.dump(dict(MUTE=[(144.53,144.71)],BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
 print('TOT',round(TOT,2))
 for n,a,t in TT: print('başlık',n,a,t)
 print('FX',FX); print('SFX',ev_sfx)
