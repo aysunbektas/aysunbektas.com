@@ -85,9 +85,10 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 
 ## 6. Yazılar
 - **Altyazı (her zaman açık):** kelime kelime gelen "kelime kümesi" stili, Inter Display; dolgu kelimeler küçük (60), gövde orta (84), güçlü kelime büyük (112), ana kelime kocaman (150, turuncu #E85D2A ExtraBold). **Konum: göbek hizası (küme üstü y≈1330, alt sınır ≈1560; Aralık 2026'dan beri Aysun tercihi, eskiden başın üstündeydi).** Yumuşak gölge, kontur yok. Altyazı metni, birleştirilmiş kurgunun **kendi** whisper dökümünden üretilir (ham dosya zamanlarından eşleme yapma: komşu take'lerden kelime sızıyor). Marka adları düzeltilir (whisper "Vendis" → "Wendy's", "Catherine" → "Kathryn", "Vazil" → "Vaseline", "Dov" → "Dove", "Gio" → "GEO", "rap/red" → "wrapped", "Matlux" → "Matt Luhks"). Altyazı konuşulan kelimeyi yazar, senaryodakini değil (ör. söylenen "takip" ise "taklit" yazılmaz).
-- **Dikey yerleşim (1080×1920, Aysun oturur çekimde çene ≈ y 870):** daktilo giriş y=300 · numaralı başlıklar **en üstte** · veri yazıları ve G3 kartları **çenenin altı–göğüs** (merkez y≈1000–1100, kart ≤ 420×400 px) · altyazı göbek hizası · **kaynak satırı en altta** (y≈1615, Inter Display Bold 32, krem, hafif gölge). Her kart, klip, veri ve G8 rakamı için kaynak satırı yazılır ("Kaynak: Brandwatch, Digital Marketing Trends 2027", "Kaynak: @hesap · TikTok", "Görsel: Marka / Ajans" gibi). Ekranda aynı anda tek öğe; bir öğe bir sonrakinden 0,08 sn önce kalkar.
+- **Dikey yerleşim (1080×1920, Aysun oturur çekimde çene ≈ y 870):** daktilo giriş y=300 · numaralı başlıklar **en üstte** · veri yazıları ve G3 kartları **çenenin altı–göğüs** (merkez y≈1000–1100, kart ≤ 420×400 px) · altyazı göbek hizası · **kaynak satırı ekranın en altında** (y≈1872, **Inter Display ExtraLight 38**, beyaz, hafif gölge; Aysun ince/en light font istedi). Her kart, klip, veri ve G8 rakamı için kaynak satırı yazılır ("Kaynak: Brandwatch, Digital Marketing Trends 2027", "Kaynak: @hesap · TikTok", "Görsel: Marka / Ajans" gibi). Ekranda aynı anda tek öğe; bir öğe bir sonrakinden 0,08 sn önce kalkar.
 - **Numaralı başlıklar (liste formatı):** ekranın **en üstünde**, "bam diye": solda **dev turuncu numara, başında sıfır yok ("1", "2"…)** (Inter Display ExtraBold 340, 5 px beyaz kontur + yumuşak koyu gölge; arka plan turuncu/altın olduğu için kontur şart), hemen yanında başlık beyaz **Inter Display ExtraBold 96**, **sık satır aralığı 82** (harfler birbirine değmez; ölçülmüş alt sınır 81). Metin numaranın bitiminden ~60 px sonra başlar, sağda 26 px pay bırakarak satırlara bölünür (2–3 satır; tüm maddeler aynı punto, aralık ve düzen). Blok y≈100'den başlar, yüze inmez. Numara ve satırlar **aynı anda** gelir: %112→%100 0,16 sn pop + 90 ms fade, 2,6 sn kalır. Başlıklar sesli okunmaz; Aysun'un okuduğu başlık take'leri kesilir. Başlık sesini Aysun CapCut'ta ekler; teslimde başlık saniyelerini listele.
-- **Veri yazıları:** büyük turuncu rakam (150) + beyaz açıklama (52) göğüs hizasında, kaynak alt satırda; pop sesi. Hazır veri kartları (ChatGPT'nin mor zeminli/turuncu yazılı görselleri) **kullanılmaz**, içerikleri bu stile çevrilir.
+- **Veri bantları (rakamlar):** rakam hem söylenip hem altyazıda hem ortada aynı cümleyle yazılırsa tekrar olur — YASAK. Rakam anında **göbek hizasında tam genişlik turuncu şerit** (y≈1235–1505, soldan açılır): solda beyaz büyük rakam (ExtraBold 150), yanında **özet** açıklama (Bold 58, 2–3 satır, cümlenin aynısı değil, sadeleştirilmiş). Şerit görünürken **altyazı gizlenir**. Şeridin üstünde göğüs hizasında küçük grafik: artış için "geçen yıl / bu yıl" çubukları (oran gerçek değere göre), yüzde/oran için 10 nokta ("her 10 pazarlamacıdan 6'sı"). İki rakam art arda söyleniyorsa tek şeritte iki satır (+%19 / +%32). Büyük sayı ekranı (106 milyon) da aynı şerit; **arka plan karartılmaz**. Hazır veri kartları (ChatGPT'nin mor/turuncu görselleri) kullanılmaz.
+- **Kapanış:** son cümle tek, kesintisiz take'ten (ses tonu ve oturuş değişmesin); son kelimenin üstüne fade binmez (fade konuşma bittikten sonra). Son kare 2,4 sn dondurulur; üstünde turuncu şeritte 2 satırlık özet ("Yapay zekâ herkeste var. / Fark, taklit edilemeyende.") + altında yorum çağrısı (etkileşim için soru).
 - **Giriş yazısı:** ilk soru daktilo gibi harf harf, konuşmayla eşzamanlı; **Inter Display kalın, turuncu, koyu hale (bord 7, blur 9, %55 opak siyah)**, sola yaslı (x=80, y=300), sonda yanıp sönen "_". (Plex Mono ince kaldı, okunmadı.)
 - Tam ekran vurgu yazıları (G8, G13/14 türevi): "630 milyon+" gibi; ya da kelime kelime gelip **yüzü kapatan** büyük yazı ("çok / ilginç / değil mi?" – beyaz, turuncu, beyaz). Ekran karartılmaz; G8'de Aysun arkada hafif, bulanık görünür. Kararma bir sonraki cümle başlamadan kalkar.
 
@@ -98,12 +99,10 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - Logo: daha büyük (≈860 px), gölgeli, eli/imleci kapatmayacak yükseklikte, ~3 sn.
 - Kişi (ör. direktör): siyah-beyaz sticker, pop sesiyle; isim cümlesi bitene + 2 sn kalır.
 
-## 8. Ses efektleri (videoya ben eklerim)
-- **click:** her görsel/kart tıklamasında (orta-yüksek seviye).
-- **pop:** kişi sticker'ı geldiğinde (yalnız pop, click değil) ve büyük rakam ekranında.
-- **whoosh:** yalnızca gerçek bölüm geçişlerinde, en fazla 3 (ör. "Bir düşünün", tam ekran görsel, "Bakın bunun ölçeği"). Gereksiz whoosh koyma.
-- **mesaj sesi:** "arkadaşınız cevap veriyor / benimkisi…" gibi mesajlaşma anında.
-- **Klavye sesi: Aysun CapCut'tan ekler** (benim ürettiklerim beğenilmedi). Teslimde giriş yazısının başlangıç–bitiş saniyesini yaz.
+## 8. Ses efektleri (Aysun CapCut'ta kendisi ekler — videoya GÖMÜLMEZ)
+- Video 03 revizesinde netleşti: **tüm efektleri (rüzgâr/whoosh, tık, pop, klavye) Aysun CapCut'ta kendisi koyar.** Benim render'ımda SFX olmaz.
+- Benden istenen: **efekt yerleşim listesi** (saniye + ne tür ses + neden). En vurucu yerler: daktilo girişi (klavye, başlangıç–bitiş saniyesi), her numaralı başlık (bam/vuruş), her veri bandı (rakamın geldiği an: pop/ding), kart/klip girişleri (tık), "çok ilginç değil mi?" gibi duraklar, sonuç cümlesine giriş ("Benim çıkardığım sonuç…": yükselen geçiş), kapanış kartı (son vuruş).
+- Eski not: benim ürettiğim klavye sesleri beğenilmedi.
 - Müzik gömülmez.
 
 ## 9. Kalite kontrol (her render sonrası ZORUNLU, Aysun'a göndermeden önce)
@@ -112,6 +111,11 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 3. Parça başlarında önceki kelimenin kuyruğu, sonlarında kırpık hece var mı kontrol et (enerji/spektrum).
 4. Kritik karelerden kontak sayfası: görsel yüzü kapatıyor mu, logo okunuyor mu, altyazı çakışıyor mu.
 5. Süre ≤ 2 dk.
+6. **Tekrar avı (whisper tekrarları yutar!):** her parçayı ses enerjisine göre "patlamalara" böl ve her patlamayı ayrı yazıya dök (`burst.py`). Kelime zamanlarında cümle ortasında 0,8 sn+ boşluk = gizli tekrar ("Apple Music … Apple Music bile", "Slow… slow content", "300 bin… üç yüz bin… 300 binden"). Parça içi tekrarları başlangıcı ileri alarak/delik açarak sil. Bir parçanın son kelimesi ile sonrakinin ilk kelimesi aynı mı, onu da kontrol et ("eski | eski sarı").
+7. **Uzatılmış ses:** "şu anda"daki gibi uzatılmış ünsüz (n, m) spektrumda ≥ 0,15 sn sabit düşük merkezli bölge olarak görünür; ortasından ~0,09 sn kes.
+8. **Bakış (aşağı + YANA):** finalin tamamını 10 fps tara (`gscan2.py`/`gq.py`): aşağı (down > 0,72, göz kırpma hariç) **ve yana kayma** (göz yatay > 0,4 ya da baş yaw sıçraması). Cümle sonunda başını eğip notlara bakma (Aysun 0:50'de yakaladı) → son 0,25 sn'yi son temiz karede dondur (`vhold`). Cümle başında göz kayması (1:04) → aynı cümlenin başka take'inden kelime sınırında birleştir.
+9. **Oturuş sürekliliği:** aynı cümlenin parçaları arasında geriye yaslanma/çerçevede küçülme olmasın; aday take'leri kontak sayfasında yan yana karşılaştır, önceki parçayla aynı oturuşta olanı seç.
+10. **Delik/birleştirme sonrası her değişen parçayı tek başına yazıya dök:** delik kelime sonunu yutmuş mu ("hesabında" → "hesabım" çıktı; delik "-da"dan sonra başlamalı).
 Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktalar (ör. whisper'ın emin olamadığı bir kelime) mesajda saniyesiyle belirtilir.
 
 ## 10. Teslim

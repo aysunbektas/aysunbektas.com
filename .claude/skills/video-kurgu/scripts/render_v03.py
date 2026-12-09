@@ -8,11 +8,28 @@ CRF=sys.argv[2] if len(sys.argv)>2 else '18'
 # SFX karışımı
 sr=48000; VOL={'click':0.8,'pop':0.45,'whoosh':0.28,'msg':0.3}
 mix=np.zeros(int((E['TOT']+2)*sr))
+rng=np.random.default_rng(7)
+def bp(x,lo,hi):
+    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/sr); X[(f<lo)|(f>hi)]=0; return np.fft.irfft(X,len(x))
+def key(space=False):
+    n=int(0.16*sr); t=np.arange(n)/sr; y=np.zeros(n)
+    # basış: tok gövde + keskin tık
+    body=np.sin(2*np.pi*(150 if space else 210+rng.uniform(-25,25))*t)*np.exp(-t/0.018)*0.55
+    click=bp(rng.standard_normal(n),1800,7000)*np.exp(-t/0.0035)
+    y+=body+click*0.9
+    # bırakış (60–80 ms sonra, daha hafif)
+    d=int(rng.uniform(0.06,0.08)*sr); r=bp(rng.standard_normal(n-d),2200,6500)*np.exp(-t[:n-d]/0.0025)*0.35
+    y[d:]+=r
+    return y/np.abs(y).max()
 for k,t in E['SFX']:
-    x,r=sf.read(SK+f'sfx/{k}.wav')
-    if x.ndim>1: x=x.mean(1)
-    if r!=sr: x=np.interp(np.arange(0,len(x),r/sr),np.arange(len(x)),x)
-    x=x/np.abs(x).max()*VOL[k]; i=int(max(0,t)*sr); mix[i:i+len(x)]+=x[:len(mix)-i]
+    if k in ('key','space'):
+        x=key(k=='space')*(0.32*rng.uniform(0.8,1.0))
+    else:
+        x,r=sf.read(SK+f'sfx/{k}.wav')
+        if x.ndim>1: x=x.mean(1)
+        if r!=sr: x=np.interp(np.arange(0,len(x),r/sr),np.arange(len(x)),x)
+        x=x/np.abs(x).max()*VOL[k]
+    i=int(max(0,t)*sr); mix[i:i+len(x)]+=x[:len(mix)-i]
 sf.write(A+'clicks.wav',mix,sr)
 # yuvarlak köşe maskesi (video kartları)
 def mask(w,h,r=18):
@@ -20,8 +37,7 @@ def mask(w,h,r=18):
     m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),r,fill=255); m.save(p); return p
 cmd=['ffmpeg','-nostdin','-v','error','-y','-i',A+'kaba_rt.mov']
 fc=[]; ins=1; base='0:v'; k=0
-g8a,g8b=E['g8']
-fc.append(f"[{base}]split[gs][gd];[gd]trim=start={g8a}:end={g8b},setpts=PTS-STARTPTS,gblur=sigma=9,eq=brightness=-0.36:saturation=0.7,format=yuva420p,fade=in:st=0:d=0.3:alpha=1,fade=out:st={g8b-g8a-0.3}:d=0.3:alpha=1,setpts=PTS+{g8a}/TB[g8];[gs][g8]overlay=enable='between(t,{g8a},{g8b})':eof_action=pass[b0]")
+fc.append(f"[{base}]null[b0]")
 base='b0'
 def grow(lbl,a,b,w,C):
     return f"fade=out:st={b-a-0.25}:d=0.25:alpha=1,setpts=PTS+{a}/TB,scale=w='{w}*(0.9+0.1*min(1,max(0,(t-{C})/0.12)))':h=-1:eval=frame[{lbl}]"
