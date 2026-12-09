@@ -76,6 +76,13 @@ KEY=['yapay','ayrışacak','brandwatch','sekiz','prada','elle','emeğin','kathry
 SMALL={'bir','de','da','ki','ve','bu','şu','ama','ya','mi','mı','değil','için','o','en','çok','ise','bile','gibi','göre','kadar','yani','daha','olan','dair','ilişkin','üzere'}
 
 
+def wrap(text,size,maxw=900,st='b'):
+    out=[];cur=''
+    for w in text.split():
+        c=(cur+' '+w).strip()
+        if width(c,st,size)>maxw and cur: out.append(cur); cur=w
+        else: cur=c
+    out.append(cur); return out
 # ---- marka adları büyük harfle
 BRANDS={'brandwatch':'Brandwatch','prada':'Prada','marks':'Marks','spencer':'Spencer','kathryn':'Kathryn','turner':'Turner','tiktok':'TikTok','dove':'Dove','reddit':'Reddit','geo':'GEO','seo':'SEO','vaselin':'Vaselin',"wendy":"Wendy",'apple':'Apple','music':'Music','gpt':'GPT'}
 def caps(w):
@@ -102,7 +109,7 @@ qwords=[m for m in u1]
 qi=0
 for words,fs,col in QL:
     y+=fs*0.62
-    ws=[width(w,'x',fs) for w in words]; gap=fs*0.28
+    ws=[width(w,'x',fs) for w in words]; gap=fs*0.42
     x=540-(sum(ws)+gap*(len(ws)-1))/2
     for w,wd in zip(words,ws):
         m=qwords[min(qi,len(qwords)-1)]; qi+=1
@@ -159,7 +166,7 @@ def rect(w,h): return f"m 0 0 l {w} 0 {w} {h} 0 {h}"
 CH=[]   # (a,b) grafikler: altyazı gizlenir
 def T(lay,a,b,tags,txt): ev.append(f"Dialogue: {lay},{ts(a)},{ts(b)},Base,,0,0,0,,{{{tags}}}{txt}")
 def panel(a,b,h,head):
-    top=chin(a+0.3)+120; X0=90; W=900
+    top=int(min(chin(a+0.3)+100,1815-h)); X0=90; W=900
     FO="\\fad(160,200)"
     T(3,a,b,f"\\an7\\pos({X0+6},{top+14})\\p1\\bord0\\shad0\\1c&H000000&\\1a&H90&\\blur20{FO}",rr(W,h)+"{\\p0}")
     T(4,a,b,f"\\an7\\move({X0},{top+18},{X0},{top},0,200)\\p1\\bord0\\shad0\\1c{CREAMP}{FO}",rr(W,h)+"{\\p0}")
@@ -174,8 +181,8 @@ def bigcap(a,b,x,top,big,cap):
     for j,l in enumerate(L): txt(a,b,x,top+206+j*48,l,40,INK,'b',7,260)
 def slope(a,b,head,v0,v1,lab0,lab1,big,cap,series=None):
     """endeks/eğim grafiği: önceki 12 ay -> son 12 ay; y ekseni 0'dan başlar"""
-    h=660; X0,top,W,FO=panel(a,b,h,head)
-    gx0,gx1=X0+150,X0+W-270; gy0=top+h-80; gH=280
+    h=590; X0,top,W,FO=panel(a,b,h,head)
+    gx0,gx1=X0+150,X0+W-270; gy0=top+h-70; gH=230
     series=series or [(v0,v1,ORANGE,lab0,lab1)]
     vmax=max(max(s[0],s[1]) for s in series)
     T(5,a,b,f"\\an7\\pos({gx0-40},{gy0})\\p1\\bord0\\shad0\\1c{LGREY}{FO}",rect(gx1-gx0+80,3)+"{\\p0}")
@@ -246,13 +253,13 @@ def side(a,b,img=None,vid=None,vss=0,src='',w=300,cy=640,ar=None,k='S',y_top=Non
 BW="Kaynak: Brandwatch, Digital Marketing Trends 2027 raporu"
 U2=uw('2'); card(U2[0][0]-0.45,uend('2')-0.02,C+'bwr_introA.png',BW)
 card(uend('2')-0.02,uend('3')+0.05,C+'bwr_intro.png',BW,nocur=True)
-card(ustart('6')+0.1-0.45,uend('6b')+0.05,C+'bwblog.png',"Kaynak: Brandwatch blog · UCL & Exeter Üniversitesi araştırması (Science Advances, 2024)")
+card(ustart('6')+0.1-0.45,uend('6b')+0.05,C+'bwblog.png',"Kaynak: Brandwatch blog · UCL & Exeter, Science Advances (2024)")
 # Prada: sağdaki boş duvarda alt alta dizilen kampanya görselleri
 u7=uw('7'); pr=[m for m in u7 if 'prada' in m[2]][0]; elle=[m for m in u7 if m[2].startswith('elle')][0]
 u8=uw('8'); ur=[m for m in u8 if m[2].startswith('üretim')][0]
 PB=uend('8')+0.2
-PR=[(pr[0]-0.1,A+'web/img/prada_hype_107.jpg'),(elle[0]-0.1,A+'web/img/prada_hype_102.jpg'),(ur[0]-0.1,A+'web/img/prada_hype_104.jpg')]
-y=150; Wp=290
+PR=[(pr[0]-0.1,A+'web/img/prada_hype_107.jpg'),(elle[0]-0.1,A+'web/img/prada_hype_104.jpg'),(ur[0]-0.1,A+'web/img/prada_hype_103.jpg')]
+y=150; Wp=250
 for t_,f in PR:
     f=rounded(f); h=Wp/ar_of(f); side(t_,PB,img=f,w=Wp,cy=int(y+h/2),k='P'); y+=h+26
 PR_SRC="Görseller: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026"
@@ -268,6 +275,8 @@ u31=uw('31'); card(u31[0][0]-0.45+0.3,uend('32')+0.1,C+'vaseline.png',"Kaynak: U
 u39=uw('39'); side(u39[0][0]+0.2,uend('40r')+0.1,vid=A+'web/vid/wendys_ig.mp4',vss=7.2,ar=0.5625,w=300,cy=640,src="Video: Wendy's · Instagram (sessiz)",k='V')
 u45=uw('45r'); side(u45[0][0]-0.2,uend('46')+0.15,vid=A+'web/vid/apple_ig.mp4',vss=0.2,ar=0.5625,w=300,cy=640,src="Video: Apple Music · Instagram (sessiz)",k='V')
 
+# 47'nin sonunda göz aşağı kayıyor: son ~1,4 sn tam ekran Apple Music görüntüsü (G7)
+e47=uend('47'); G.append(dict(k='F',a=e47-1.45,b=e47+0.02,vid=A+'web/vid/apple_ig.mp4',vss=6.0,ar=1080/1920,w=1080,cx=540,cy=960,src="Video: Apple Music · Instagram",nocur=True))
 # ---- kaynak satırı (en altta, ince)
 SRCY=1872; SRCS=[]
 def source(a,b,text): SRCS.append([a,b,text])
@@ -298,7 +307,7 @@ def subtitles():
         nxt=cl[k+1][0][0] if k+1<len(cl) else c[-1][1]+0.6
         end=min(nxt, c[-1][1]+1.0)
         for a,b in NOSHOW:
-            if c[-1][1]<a<end: end=a
+            if c[0][0]<a<end: end=a
         toks=[]; key_used=False
         for m in c:
             t_=caps(m[2].strip(',.…')); core=low(t_).strip('?!')

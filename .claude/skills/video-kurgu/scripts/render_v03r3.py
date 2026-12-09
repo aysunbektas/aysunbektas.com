@@ -6,7 +6,7 @@ E=json.load(open(A+'events.json'))
 OUT=sys.argv[1] if len(sys.argv)>1 else A+'out/v1.mp4'
 CRF=sys.argv[2] if len(sys.argv)>2 else '18'
 # SFX karışımı
-sr=48000; VOL={'click':0.8,'pop':0.45,'whoosh':0.28,'msg':0.3}
+sr=48000; VOL={'click':0.32,'pop':0.45,'whoosh':0.28,'msg':0.3}
 mix=np.zeros(int((E['TOT']+2)*sr))
 rng=np.random.default_rng(7)
 def bp(x,lo,hi):
@@ -33,6 +33,7 @@ for k,t in E['SFX']:
 sf.write(A+'clicks.wav',mix,sr)
 # yuvarlak köşe maskesi (video kartları)
 def mask(w,h,r=18):
+    if w>=1080: r=0
     p=A+f'cards/mask_{w}x{h}.png'
     m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),r,fill=255); m.save(p); return p
 cmd=['ffmpeg','-nostdin','-v','error','-y','-i',A+'kaba_rt.mov']
@@ -56,7 +57,7 @@ for g in E['G']:
     elif 'vid' in g:
         w=g['w']; h=int(round(w/g['ar']/2)*2)
         cmd+=['-ss',str(g['vss']),'-t',str(round(b-a+0.5,3)),'-i',g['vid'],'-loop','1','-t',str(round(b-a+0.5,3)),'-i',mask(w,h)]
-        fc.append(f"[{ins}:v]fps=30,scale={w}:-2,crop={w}:{h},format=rgba[vv{k}];[{ins+1}:v]format=gray,scale={w}:{h}[mm{k}];[vv{k}][mm{k}]alphamerge,"+grow(f'im{k}',a,b,w,C)+f";[{base}][im{k}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{C},{b})':eof_action=pass[b{k}]")
+        fc.append(f"[{ins}:v]fps=30,scale={w}:-2,crop={w}:{h},format=rgba[vv{k}];[{ins+1}:v]format=gray,scale={w}:{h}[mm{k}];[vv{k}][mm{k}]alphamerge,"+(f"fade=in:st=0:d=0.12:alpha=1,fade=out:st={b-a-0.12}:d=0.12:alpha=1,setpts=PTS+{a}/TB[im{k}]" if g['k']=='F' else grow(f'im{k}',a,b,w,C))+f";[{base}][im{k}]overlay=x='{g['cx']}-w/2':y='{g['cy']}-h/2':enable='between(t,{C},{b})':eof_action=pass[b{k}]")
         base=f'b{k}'; ins+=2
     else:
         cmd+=['-loop','1','-t',str(round(b-a+0.5,3)),'-i',g['img']]
@@ -87,6 +88,6 @@ if DRM:
     VX='vx'
 else:
     fc.append(f"[0:a]"+open(A+"code/chain.txt").read().strip()+fxs+"[vx]"); VX='vx'
-fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8[a]")
+fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8,alimiter=limit=0.84:level=disabled[a]")
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf',CRF,'-r','30','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT]
 subprocess.run(cmd,check=True); print('ok',OUT)
