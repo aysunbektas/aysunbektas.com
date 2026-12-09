@@ -18,12 +18,12 @@ def render(i):
     asel=f"aselect='1{sel}',asetpts=N/SR/TB," if H else ''
     af=f"volume={p.get('gain',0)}dB,highpass=f=70"
     if tag=='hook': af+=","+HOOK
-    ES=2.4 if tag=='end' else 0.0
-    if tag=="end": af+=f",afade=t=out:st={d+0.05}:d=0.3"
+    ES=0.35 if tag=='end' else 0.0
+    if tag=="end": af+=f",afade=t=out:st={d}:d=0.3"
     af=f"[0:a]{asel}{af}"+(f",atempo={sp}" if sp!=1.0 else "")+f",aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=duration={round(d+ES,4)}[ao]"
     vf=(f"[0:v]scale=1080:1920:flags=bicubic,fps=30,{vsel}"+(f"setpts=PTS/{sp}," if sp!=1.0 else "")
-        +(f"crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:(ih-ih/{z})*0.35,scale=1080:1920," if z!=1.0 else "")
-        +f"{COL},fps=30,setsar=1,format=yuv420p,"+(f"trim=duration={th:.3f},tpad=stop_mode=clone:stop_duration={d-th+0.1:.3f}," if th else "")+f"trim=duration={d}"+(f",tpad=stop_mode=clone:stop_duration={ES}" if ES else "")+"[vo]")
+        +(f"crop=iw/{z}:ih/{z}:(iw-iw/{z})*{p.get('cx',0.5)}:(ih-ih/{z})*0.35,scale=1080:1920," if z!=1.0 else "")
+        +(f"zoompan=z='1+{p['push']}*on/{int(d*30)}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)*0.3':d=1:s=1080x1920:fps=30," if p.get('push') else "")+f"{COL},fps=30,setsar=1,format=yuv420p,"+(f"trim=duration={th:.3f},tpad=stop_mode=clone:stop_duration={d-th+0.1:.3f}," if th else "")+f"trim=duration={d}"+(f",tpad=stop_mode=clone:stop_duration={ES}" if ES else "")+"[vo]")
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-threads','2','-ss',str(a),'-t',str(round(b-a,4)+0.25),'-i',SRC,'-filter_complex',vf+';'+af,'-map','[vo]','-map','[ao]','-c:v','libx264','-preset','fast','-crf','16','-c:a','pcm_s16le',f'{A}pc3/u_{p["id"]}.mov'],check=True)
     return i
 idx=only or [i for i in range(len(P)) if not os.path.exists(f"{A}pc3/u_{P[i]['id']}.mov")]

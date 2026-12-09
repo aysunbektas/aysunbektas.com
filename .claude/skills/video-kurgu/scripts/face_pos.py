@@ -13,7 +13,7 @@ for i,p in enumerate(P):
         im=np.frombuffer(b,np.uint8).reshape(960,540,3)
         r=lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB,data=np.ascontiguousarray(im)))
         if r.face_landmarks:
-            L=r.face_landmarks[0]; R.append((L[152].y*1920,L[14].y*1920,min(q.x for q in L)*1080,max(q.x for q in L)*1080))
-    if R: out[p['id']]=[round(max(x[k] for x in R)) if k<2 else round((min if k==2 else max)(x[k] for x in R)) for k in range(4)]
+            L=r.face_landmarks[0]; R.append((L[152].y*1920,L[14].y*1920,min(q.x for q in L)*1080,max(q.x for q in L)*1080,L[10].y*1920))
+    if R: out[p['id']]=[round(max(x[k] for x in R)) if k<2 else round((min if k in (2,4) else max)(x[k] for x in R)) for k in range(5)]
     print(p['id'],out.get(p['id']),flush=True)
 json.dump(out,open(A+'facepos.json','w'))
