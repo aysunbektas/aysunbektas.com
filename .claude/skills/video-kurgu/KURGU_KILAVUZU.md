@@ -79,6 +79,9 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **"Podcast karizması" (revize 4: ses "çocuksu, tok değil" bulundu):** zincir sonuna `rubberband=pitch=0.971:formant=preserved` (≈ −0,5 yarım ton, tını korunur), 190 Hz +3 dB, 3,2 kHz −1,5 dB, hafif kompresör (−22 dB, 2.5:1), tanh softclip; çok hızlı parçalar ≤1.09x. Kulak onayı Aysun'dan.
 - **Göz işaretleri/bakış kaçırma:** cümle sonundaki göz kırpma-yana kayma da kesilir; aynı cümlenin gözü kamerada olan take parçalarıyla birleştir.
 
+- **Bakış kaçırma / aşağı bakma / yutkunma-kafa sallama (revize 5, Aysun'un en çok tekrarladığı düzeltme):** başka take yoksa **ses aynen kalır, yalnızca görüntü kapatılır**. Görüntüyü 1 sn kesmek sesi de keser (kelime kaybolur), o yüzden kesme. Kapatma yolları: (a) o cümle boyunca **bulanık + koyulaştırılmış arka plan (gblur 42, parlaklık −0,13) ve ortada büyük, kelime kelime gelen yazı** (anahtar kelime turuncu, girişte whoosh); (b) konuyla ilgili tam ekran b-roll (ör. Apple Music videosu). Her render sonrası tüm video `gkaba.py` ile taranır, işaretli anlar kare kare kontrol edilir. Aysun'un söylediği saniyeyi tam o kelimede değil, **cümle bazında** kapat (Bir düşünsenize… koyar mıydınız? bütün olarak).
+- **Giriş (revize 5):** ilk cümle + ana soru ("Peki bu markalar…") radyo efektiyle başlar, dikkat çekmek için.
+
 ## 5. Görüntü
 - Renk ("gün ışığı", Aysun onayı): `colorchannelmixer=rr=0.955:gg=0.995:bb=1.055, curves=all='0/0 0.2/0.23 0.5/0.57 0.8/0.86 1/1', eq=saturation=1.06, unsharp=5:5:0.45`. Pus, glow, siyah kaldırma YOK. Her yeni çekimde beyaz yüzeylerden sarı kaymayı ölç, yarı yarıya nötrle.
 - Hafif ten rötuşu (`scripts/retouch.py`): yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma. Saç, göz, gözlük keskin kalır.
@@ -112,7 +115,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - Kişi (ör. direktör): siyah-beyaz sticker, pop sesiyle; isim cümlesi bitene + 2 sn kalır.
 
 ## 8. Ses efektleri (Aysun CapCut'ta kendisi ekler — videoya GÖMÜLMEZ)
-- **Başlık sesi (revize 4):** tık sesi değil; kısa yükselen hava (swoosh) + yumuşak derin vuruş (0,6 sn, vuruş 0,21 sn'de, başlık girişiyle senkron) — dikkat çekici ama cool.
+- **Başlık sesi (revize 5):** derin vuruş Aysun'un sesine karıştı, beğenilmedi → **sesinin frekansından ayrışan, tiz, vurgulu ama kibar** bir ses; 6 alternatif demo videoyla gönderildi, seçime göre güncellenir. Eski (revize 4): kısa yükselen hava (swoosh) + yumuşak derin vuruş (0,6 sn, vuruş 0,21 sn'de, başlık girişiyle senkron) — dikkat çekici ama cool.
 - Video 03 revize 2–3: rüzgâr/whoosh, kart tıkları, pop'lar vb. **Aysun CapCut'ta kendisi koyar**; ama revize 3'te istendiği için **başlık tık sesi ve ana soru whoosh/pop'u videoya gömülür.**
 - **Ses efektleri (monotonluğu kırmak için 3–4 yerde, abartısız):** telefon ahizesi (bant geçiren 480–3200 Hz + hafif doygunluk) — varsayımsal müşteri/ikinci kişi sorusu ("Müşterinizin olumsuz yorumunu kendi reklamınıza koyar mıydınız?"); hayal (yankı/reverb kuyruğu) — hayal ettiren cümle ("Belki de … yan masanızda oturuyordur"); radyo (280–4800 Hz, hafif bit-crush) — kendine sorulan retorik soru ("Peki ürün geliştirme süreçlerimizde?"). Zamanla açılan filtrelerle (`enable=between(t,…)`) render zincirinde uygulanır; kulak onayı Aysun'dan.
 - Benden istenen: **kalan efektler için yerleşim listesi** (saniye + ses türü + neden): kart/klip girişleri (tık), grafik rakamı (pop/ding), "çok ilginç değil mi?", sonuç cümlesine giriş.
