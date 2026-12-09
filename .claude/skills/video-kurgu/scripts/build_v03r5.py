@@ -123,7 +123,7 @@ QL=[("peki bu",qw[0],0),("markalar",qw[2],0),("birbirinden",qw[3],0),("nasıl",q
 x0,W,top,bot=zone(u1[0][0],Q_END,pid='1')
 items,hgt=layout(QL,x0,W,top,EM,hi=170)
 RZ_EMIT(items,Q_END)
-ev_sfx.append(('whoosh',u1[0][0]-0.12)); ev_sfx.append(('title',qw[5]+0.17-0.21))
+ev_sfx.append(('whoosh',u1[0][0]-0.12))  # 'ayrışacak?'ta çan YOK (Aysun)
 EVT['q']=(u1[0][0]-0.05,Q_END)
 # ---- G14: çok / ilginç / değil mi? (göbek hizası)
 U53=uw('53b'); cok=[m for m in U53 if m[2].startswith('çok')][0]; ilg=[m for m in U53 if 'ilginç' in m[2]][0]
