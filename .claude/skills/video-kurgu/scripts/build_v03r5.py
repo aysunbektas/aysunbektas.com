@@ -263,9 +263,16 @@ u7=uw('7'); pr=[m for m in u7 if 'prada' in m[2]][0]; elle=[m for m in u7 if m[2
 u8=uw('8'); ur=[m for m in u8 if m[2].startswith('üretim')][0]
 PB=uend('8')+0.02
 PR=[(pr[0]-0.1,A+'web/img/prada_hype_107.jpg'),(elle[0]-0.1,A+'web/img/prada_hype_104.jpg'),(ur[0]-0.1,A+'web/img/prada_hype_103.jpg')]
-y=150; Wp=250
+u9=uw('9'); dn=[m for m in u9 if m[2].startswith('dönüşüyor')][0]
+PV_A=pr[0]-0.05; PV_B=dn[1]+0.3
+for g in G:
+    if g.get('belly') and g['a']<PV_A<g['b']: g['b']=PV_A
+_top=chin(PV_A+0.5)+110; _w=min(900,int((1790-_top)*1040/556)); _w-=_w%2; _h=_w*556/1040
+G.append(dict(k='G3',a=PV_A,b=PV_B,vid=A+'web/vid/prada_bts_montage.mp4',vss=0.0,ar=1040/556,w=_w,cx=540,cy=int(_top+_h/2),src="Video: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026 (sessiz)",belly=1,nocur=True))
+print('PRADA VID',round(PV_A,2),round(PV_B,2),_w,int(_top))
+y=125; Wp=180
 for t_,f in PR:
-    f=rounded(f); h=Wp/ar_of(f); side(t_,PB,img=f,w=Wp,cy=int(y+h/2),k='P'); y+=h+26
+    f=rounded(f); h=Wp/ar_of(f); side(t_,PB,img=f,w=Wp,cy=int(y+h/2),k='P'); print('PIMG',int(y),int(y+h)); y+=h+20
 PR_SRC="Görseller: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026"
 # Kathryn Turner
 u11=uw('11r'); kt=[m for m in u11 if 'kathryn' in m[2]][0]

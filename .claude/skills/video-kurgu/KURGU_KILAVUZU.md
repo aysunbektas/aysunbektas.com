@@ -111,6 +111,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **Rapor tek seferde, kaydırarak (revize 4):** aynı rapor ekranı art arda iki kez gelmez; haber/özet sayfası rapor diye gösterilmez. Raporun kendisi (kapak → ilgili vurgulu paragraf → içindekiler) tek kart içinde kaydırma videosu olarak oynar.
 - **Influencer/uzmanın kendi videosu varsa (ör. Kathryn Turner TikTok'u) MUTLAKA indirilip konur** (yt-dlp TikTok'ta çalışır): sağ boş alanda büyük (≈380 px), sessiz, kaynak etiketli.
 - **Örnek ürün görselleri** (ör. Vaselin yeni ürünleri) ürün adının söylenmesinden ~0,7 sn ÖNCE gelir.
+- **Aysun kamera arkası videosunu kendisi verirse (Prada):** marka adının söylendiği andan o anlatım bitene kadar göbek hizasında, sessiz, tıklamasız oynar. Videonun kendi altyazıları kırpılır; 2–3 sahneden montaj yapılır (süreç → ara aşama → sonuç). Kampanya görselleri aynı anda sağda tek tek gelir (küçültülerek, videoya binmeden).
 - **Kampanya görselleri (ör. Prada):** tek kart yerine Aysun'un yanındaki boş alanda alt alta dizilen 2–3 görsel, her biri ilgili kelimede gelir ve kalır. Kamera arkası/üretim süreci videosu varsa o kullanılır (YouTube indirmeye izin vermezse bağlantısı Aysun'a verilir, CapCut'ta ekler).
 - Görseli anlatılanla birebir eşleştir; ironik eşleşmelerden kaçın (ör. "dinleme yaşım" derken yaşlı sanatçı görünmesin).
 - Logo: daha büyük (≈860 px), gölgeli, eli/imleci kapatmayacak yükseklikte, ~3 sn.
