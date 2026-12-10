@@ -267,7 +267,8 @@ u9=uw('9'); dn=[m for m in u9 if m[2].startswith('dönüşüyor')][0]
 PV_A=pr[0]-0.05; PV_B=dn[1]+0.3
 for g in G:
     if g.get('belly') and g['a']<PV_A<g['b']: g['b']=PV_A
-_top=chin(PV_A+0.5)+110; _w=min(900,int((1790-_top)*1040/556)); _w-=_w%2; _h=_w*556/1040
+_top=max(chin(PV_A+0.05+0.1*i) for i in range(int((PV_B-PV_A)/0.1)))+150   # tüm aralıkta en alçak çene + pay: dudak asla kapanmaz
+_w=min(900,int((1800-_top)*1040/556)); _w-=_w%2; _h=_w*556/1040
 G.append(dict(k='G3',a=PV_A,b=PV_B,vid=A+'web/vid/prada_bts_montage.mp4',vss=0.0,ar=1040/556,w=_w,cx=540,cy=int(_top+_h/2),src="Video: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026 (sessiz)",belly=1,nocur=True))
 print('PRADA VID',round(PV_A,2),round(PV_B,2),_w,int(_top))
 y=125; Wp=180

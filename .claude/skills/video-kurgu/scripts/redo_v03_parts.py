@@ -1,0 +1,22 @@
+import sys,subprocess
+sys.argv=['parts.py','out/FULL_v10.mp4','vo/outro1.wav','vo/intro2.wav']
+src=open('/tmp/claude-0/s/797914534803/scratchpad/ai/code/parts.py').read().split("if __name__=='__main__':")[0]
+exec(src)
+c=voice_card('outro1',V_OUT,1,P1_END-12)
+s1=seg(0,Q_CUT,f'{W}/s1a.mp4'); s2=seg(Q_CUT,P1_END,f'{W}/s1b.mp4')
+concat([s1,f'{W}/card_p1.mp4',s2,c],A+'out/Video03_Part1_v3.mp4')
+voice_card('intro2',V_IN2,2,P1_END)
+run(['ffmpeg','-v','error','-y','-i','am/close_m.wav','-af','adelay=450|450,apad=whole_dur=14.33','-ar','48000','-ac','2','closing/close_voice.wav'])
+T0,T1=93.914,183.64; F0,F1=189.945,191.17
+run(['ffmpeg','-v','error','-y','-ss',str(T0),'-t',str(round(T1-T0,3)),'-i','out/FULL_v10.mp4','-i','closing/gfx.mp4','-i','closing/close_voice.wav',
+ '-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','kaba_rt.mov','-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','out/FULL_v10.mp4',
+ '-loop','1','-t',str(round(F1-F0+0.6,3)),'-i','closing/onemli.png','-filter_complex',
+ f"[0:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[v0];[0:a]asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={round(T1-T0-0.05,3)}:d=0.05[a0];"
+ "[1:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[v1];[2:a]asetpts=PTS-STARTPTS[a1];"
+ "[3:v]setpts=PTS-STARTPTS,fps=30,scale=1080:1920,tpad=stop_mode=clone:stop_duration=0.6[f];[5:v]format=rgba,fade=in:st=0.03:d=0.12:alpha=1[t];[f][t]overlay=0:0:shortest=1,format=yuv420p[v2];"
+ "[4:a]asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.015,apad=pad_dur=0.6[a2];[v0][a0][v1][a1][v2][a2]concat=n=3:v=1:a=1[v][a]",
+ '-map','[v]','-map','[a]','-c:v','libx264','-crf','14','-preset','medium','-r','30','-c:a','aac','-b:a','192k','-ar','48000','parts/s2_new.mp4'])
+run(['ffmpeg','-v','error','-y','-i','parts/intro2.mp4','-i','parts/s2_new.mp4','-filter_complex',
+ '[0:v]fps=30,format=yuv420p,setsar=1[a];[1:v]fps=30,format=yuv420p,setsar=1[b];[0:a]aresample=48000[x];[1:a]aresample=48000[y];[a][x][b][y]concat=n=2:v=1:a=1[v][au]',
+ '-map','[v]','-map','[au]','-c:v','libx264','-preset','slow','-crf','14','-maxrate','18M','-bufsize','36M','-c:a','aac','-b:a','192k','-movflags','+faststart','out/Video03_Part2_v5.mp4'])
+print('P2DONE')
