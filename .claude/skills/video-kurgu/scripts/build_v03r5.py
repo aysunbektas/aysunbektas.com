@@ -256,7 +256,7 @@ U2=uw('2')
 def vcard(a,b,vid,ar,src,maxw=820):
     top=chin(a+0.5)+110; w=int(min(maxw,(1790-top)*ar)); w-=w%2; h=w/ar
     G.append(dict(k='G3',a=a,b=b,vid=vid,vss=0.0,ar=ar,w=w,cx=540,cy=int(top+h/2),src=src,belly=1))
-vcard(U2[0][0]-0.45,uend('3')+0.05,A+'web/vid/bw_scroll.mp4',1290/1200,BW)
+vcard(max(U2[0][0]-0.45,ustart('2')+0.06),uend('3')+0.05,A+'web/vid/bw_scroll.mp4',1290/1200,BW)
 card(ustart('6')+0.1-0.45,uend('6b')+0.05,C+'bwr_exp.png',"Kaynak: Brandwatch, Digital Marketing Trends 2027 · UCL & Exeter deneyi")
 # Prada: sağdaki boş duvarda alt alta dizilen kampanya görselleri
 u7=uw('7'); pr=[m for m in u7 if 'prada' in m[2]][0]; elle=[m for m in u7 if m[2].startswith('elle')][0]
@@ -288,7 +288,7 @@ u39=uw('39'); side(u39[0][0]+0.2,uend('40r')+0.1,vid=A+'web/vid/wendys_ig.mp4',v
 u45=uw('45r'); side(u45[0][0]-0.2,uend('46')+0.15,vid=A+'web/vid/apple_ig.mp4',vss=0.2,ar=0.5625,w=300,cy=640,src="Video: Apple Music · Instagram (sessiz)",k='V')
 
 # 47'nin sonunda göz aşağı kayıyor: son ~1,4 sn tam ekran Apple Music görüntüsü (G7)
-e47=uend('47'); a47=ustart('47')+0.02; G.append(dict(k='F',a=a47,b=e47+0.02,vid=A+'web/vid/apple_ig.mp4',vss=round(6.0-((e47-1.45)-a47),2),ar=1080/1920,w=1080,cx=540,cy=960,src="Video: Apple Music · Instagram",nocur=True))
+e47=uend('47'); a47=ustart('47y')+0.02; G.append(dict(k='F',a=a47,b=e47+0.02,vid=A+'web/vid/apple_ig.mp4',vss=round(6.0-((e47-1.45)-a47),2),ar=1080/1920,w=1080,cx=540,cy=960,src="Video: Apple Music · Instagram",nocur=True))
 # ---- kaynak satırı (en altta, ince)
 SRCY=1872; SRCS=[]
 def source(a,b,text): SRCS.append([a,b,text])
@@ -309,7 +309,7 @@ def piece_end(uid): i=[k for k,p in enumerate(P) if p['id']==uid][0]; return ST[
 fz=[m for m in uw('42b') if low(m[2]).startswith('fiziksel')][0]
 BLUR=[(ustart('19')+0.02,piece_end('20')-0.06,['reklamınıza']),(ustart('42a')+0.02,fz[1]+0.06,['fiziksel'])]
 # ---- ÜST YAZI (sağ üst): maddenin özü, örnek cümleleri ve kapanış — altyazı yerine
-RZ_P=['9','13r','16','17a','17b','18','25','26','27','28','31','32','33','34','35a','35b','41a','41b','47','55r']
+RZ_P=['9','13r','16','17a','17b','18','25','26','27','28','31','32','33','34','35a','35b','41a','41b','47y','47','55r']
 from rz import fit_fs
 RZW=[]
 for m in M:
@@ -334,6 +334,8 @@ for bi,bl in enumerate(blocks):
     t1=min(bl[-1][1]+0.9,nxt)
     for a_,b_,_ in BLUR:
         if t0<a_<t1: t1=a_-0.1
+    SPLIT=ustart('29')-0.02   # seri bölme noktası (Part 1 | Part 2)
+    if t0<SPLIT<t1: t1=SPLIT-0.02
     for a_,b_ in CH: 
         if t0<a_<t1: pass
     title_on=any(a_<t1 and t0<b_ for a_,b_ in TITLE_SPANS)
@@ -393,7 +395,7 @@ for a,b,keys in BLUR:
 
 # ---- altyazılar (göbek hizası, büyük)
 def subtitles():
-    NOSHOW=[EVT['q'],(g14a,g14b)]+[(a,b) for a,b,_ in BLUR]+[(g['a'],g['b']) for g in G if g['k']=='F']+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
+    NOSHOW=[EVT['q'],(g14a,g14b),(ustart('29')-0.02,ustart('29')-0.01)]+[(a,b) for a,b,_ in BLUR]+[(g['a'],g['b']) for g in G if g['k']=='F']+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
     def hidden(t): return any(a-0.05<=t<b for a,b in NOSHOW)
     words=[m for m in M if not hidden(m[0]) and id(m) not in RZSET and id(m) not in BLURSET]
     cl=[];cur=[]
@@ -458,7 +460,7 @@ for g in G:
     if g.get('belly') or g.get('cx',540)<700: continue
     for a,b in RZ_SPANS:
         if g['a']<a<g['b']: g['b']=a-0.02
-json.dump(dict(MUTE=[(144.53,144.71)],BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
+json.dump(dict(MUTE=[],BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
 print('TOT',round(TOT,2))
 for n,a,t in TT: print('başlık',n,a,t)
 print('FX',FX); print('SFX',ev_sfx)
