@@ -79,9 +79,12 @@ def card_part1():
     return make_card('card_p1',Q_CUT,D,ev,[])
 # ---- sesli kart (Part 1 kapanışı / Part 2 açılışı)
 KEYS=('vaselin','fiziksel','takipte','ayrışacak','ikinci','dört','part')
+# telefon kaydı zincirden sonra videodan kalın çıkıyor: kart başına ölçülerek ayarlanmış bas düzeltmesi
+POST={'intro2':(-4,-2.5),'outro1':(-8,-5),'close':(-4,-2.5)}
+def post_eq(name): g1,g2=POST.get(name,(0,0)); return f',equalizer=f=140:t=q:w=1.0:g={g1},equalizer=f=320:t=q:w=1.0:g={g2}'
 def voice_card(name,wav,part,src_t):
     pv=f'{W}/{name}_voice.wav'
-    run(['ffmpeg','-v','error','-y','-i',wav,'-af',MATCH+VOICE+',loudnorm=I=-14:TP=-1.5:LRA=8','-ar','48000','-ac','2',pv])
+    run(['ffmpeg','-v','error','-y','-i',wav,'-af',MATCH+VOICE+post_eq(name)+',loudnorm=I=-14:TP=-1.5:LRA=8','-ar','48000','-ac','2',pv])
     dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',pv],capture_output=True,text=True).stdout)+0.4
     # kelime zamanları
     j=A+f'vo/{name}_words.json'   # ham kayıttan düzeltilmiş kelimeler (birleştirilmiş zaman çizelgesi)
