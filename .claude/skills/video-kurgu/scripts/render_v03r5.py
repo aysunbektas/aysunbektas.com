@@ -102,6 +102,6 @@ if DRM:
     VX='vx'
 else:
     fc.append(f"[0:a]"+MUTE+(open(A+"code/chain.txt").read().strip()+",rubberband=pitch=0.971:formant=preserved:pitchq=quality,equalizer=f=190:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1.4:g=-1.5,highshelf=f=9000:g=0.5,acompressor=threshold=-22dB:ratio=2.5:attack=12:release=140:makeup=1.5,asoftclip=type=tanh")+fxs+"[vx]"); VX='vx'
-fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8[ln];[{ins+1}:a]aformat=sample_rates=48000:channel_layouts=stereo[tt];[ln][tt]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.78:level=disabled[a]")
+fc.append(f"[{VX}]anull[vo];[{ins}:a]aformat=sample_rates=48000:channel_layouts=stereo[ck];[vo][ck]amix=inputs=2:normalize=0:duration=first,apad=pad_dur=4,loudnorm=I=-14:TP=-1.5:LRA=8[ln];[{ins+1}:a]aformat=sample_rates=48000:channel_layouts=stereo[tt];[ln][tt]amix=inputs=2:normalize=0:duration=longest,atrim=0:{E['TOT']+0.05},alimiter=limit=0.78:level=disabled[a]")
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf',CRF,'-r','30','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT]
 subprocess.run(cmd,check=True); print('ok',OUT)

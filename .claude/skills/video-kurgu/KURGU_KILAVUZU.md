@@ -142,6 +142,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktalar (ör. whisper'ın emin olamadığı bir kelime) mesajda saniyesiyle belirtilir.
 
 ## 10. Teslim
+- **ZORUNLU son kontrol: ses akışı video kadar uzun mu ve son kelime duyuluyor mu?** (`ffprobe` ile audio/video süresi + son 5 sn enerji zarfı ham ses ile karşılaştırılır). Video 03'te loudnorm sonrası amix, loudnorm'un 3 sn'lik tamponunu kesti; son cümle ("başka markaların…") kayboldu ve Aysun fark etti. Çözüm: loudnorm'dan önce `apad=pad_dur=4`, sonra `atrim` ile video süresine kes.
 - Son teslim ("yüksek hali"): CRF 12, 1080×1920, 30 fps, AAC 192k, −14 LUFS (Video 03: ≈650 MB, 2:59).
 - Önizleme: 1080x1920, crf 24 (~50 MB) → onay → **final: 1080x1920, 30 fps, H.264 crf 18, AAC 192k, faststart.**
 - İstenirse efektsiz kopya (yalnız ses) + efekt saniye listesi (CapCut için).
