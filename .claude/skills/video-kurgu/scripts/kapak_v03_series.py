@@ -19,14 +19,15 @@ def person_mask(im):
     return fg, Image.fromarray((soft*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
 def right_edge(fg,y0,y1): 
     band=fg[max(0,int(y0)):int(y1)]; c=np.where(band.any(0))[0]; return c.max() if len(c) else 0
-def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242):
+def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242,swap=False,shade=0.38,tcol=None):
     im=Image.open(src).convert('RGB')
     if im.size!=(W,H):
         w,h=im.size; a=min(w,h*9/16); b=a*16/9; im=im.crop(((w-a)/2,(h-b)/2,(w+a)/2,(h+b)/2)).resize((W,H),Image.LANCZOS)
     fg,alpha=person_mask(im); head_top=np.where(fg.any(1))[0][0]
     base=im.convert('RGBA')
     S=[0.66,1.0,1.0]  # 2027 küçük, turuncu; asıl büyüklük 'pazarlama trendleri'de
-    L=[('2027',ORANGE),('pazarlama',WHITE),('trendleri',WHITE)]
+    TC=tcol or ORANGE
+    L=[('2027',WHITE),('pazarlama',TC),('trendleri',TC)] if swap else [('2027',ORANGE),('pazarlama',WHITE),('trendleri',WHITE)]
     def geom(fs,b3):
         b2=b3-0.92*fs; b1=b2-0.86*fs; return [b1,b2,b3]
     if layout=='top':
@@ -44,12 +45,12 @@ def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242)
             if max(ov)<=28: break
     # başlığın arkasına hafif karartma (yalnızca yazı bandı, kişi üstüne değil)
     yy=np.arange(H); t0=bl[0]-0.72*S[0]*fs-80; t1=bl[2]+60
-    gr=np.clip(1-np.maximum(t0-yy,yy-t1)/180,0,1)*0.38
+    gr=np.clip(1-np.maximum(t0-yy,yy-t1)/180,0,1)*shade
     g=Image.fromarray((np.tile(gr[:,None],(1,W))*255).astype(np.uint8))
     base=Image.composite(Image.new('RGBA',(W,H),(0,0,0,255)),base,g)
     person=im.convert('RGBA'); person.putalpha(alpha)   # kişi orijinal parlaklıkta, karartmasız
     txt=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(txt); sh=Image.new('RGBA',(W,H),(0,0,0,0)); ds=ImageDraw.Draw(sh)
-    for (t,c),x,y,k in zip(L,xs,bl,S): f=F(fs*k); put(ds,x,y+4,t,f,(0,0,0,150 if c==WHITE else 210)); put(d,x,y,t,f,c)
+    for (t,c),x,y,k in zip(L,xs,bl,S): f=F(fs*k); put(ds,x,y+4,t,f,(0,0,0,150 if c==WHITE else 200)); put(d,x,y,t,f,c)
     base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); base.alpha_composite(txt); base.alpha_composite(person)
     # part n: başlığın sağ altında, kişinin önünde
     pf=F(max(58,fs*0.36)); ptxt=f'part {part}'
@@ -65,8 +66,9 @@ def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242)
             lines.append((ln,y)); y+=qfs*1.04
         if okk: break
     if qmode=='bottom':
-        qf=F(qfs); words=question.split(); half=None
-        best=min(range(1,len(words)),key=lambda k:max(tw(' '.join(words[:k]),qf),tw(' '.join(words[k:]),qf)))
+        qf=F(qfs); words=question.replace('|','').split(); half=None
+        best=question.split('|')[0].count(' ')+1 if '|' in question else min(range(1,len(words)),key=lambda k:max(tw(' '.join(words[:k]),qf),tw(' '.join(words[k:]),qf)))
+        words=question.replace('|','').split()
         L2=[' '.join(words[:best]),' '.join(words[best:])]
         while max(tw(l,qf) for l in L2)>W-2*M: qf=F(qf.size-2)
         lines=[(L2[0],1590-qf.size*1.04),(L2[1],1590)]
@@ -74,10 +76,10 @@ def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242)
     put(dsl,px,py+3,ptxt,pf,(0,0,0,170),0); put(dl,px,py,ptxt,pf,ORANGE if False else WHITE,0)
     for i,(ln,yv) in enumerate(lines):
         x=W-M-tw(ln,qf); put(dsl,x,yv+3,ln,qf,(0,0,0,190)); put(dl,x,yv,ln,qf,WHITE)
-    base.alpha_composite(sl.filter(ImageFilter.GaussianBlur(9))); base.alpha_composite(sl.filter(ImageFilter.GaussianBlur(3))); base.alpha_composite(lay)
+    base.alpha_composite(sl.filter(ImageFilter.GaussianBlur(9))); base.alpha_composite(sl.filter(ImageFilter.GaussianBlur(9))); base.alpha_composite(sl.filter(ImageFilter.GaussianBlur(3))); base.alpha_composite(lay)
     base.convert('RGB').save(out,quality=95)
     print(out,'fs',fs,'başlık',int(bl[0]-0.72*S[0]*fs),'-',int(bl[2]),'part',int(py),'soru',[(l,int(v)) for l,v in lines])
 if __name__=='__main__':
     K=A+'kapak/'
     cover(K+'p1_foto.jpg',K+'Part1_kapak.jpg',1,'yapay zekâ çağında markalar nasıl ayrışacak?','top',qfs=72,qmode='bottom')
-    cover(K+'c02.png',K+'Part2_kapak.jpg',2,'herkes aynı araçları kullanırken farkı ne yaratacak?','side',qfs=58)
+    cover(K+'c02.png',K+'Part2_kapak.jpg',2,'herkes aynı araçları kullanırken| farkı ne yaratacak?','side',qfs=70,qmode='bottom',swap=True,shade=0.55,tcol=(240,100,45,255))
