@@ -5,6 +5,7 @@ sys.path.insert(0,'/home/user/aysunbektas.com/.claude/skills/video-kurgu/scripts
 from gaze import make
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 BOLD="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
+TAGS=44
 W,H=1080,1920; WHITE,ORANGE=(255,255,255,255),(232,93,42,255); TRACK=-0.045; M=72
 lm=make()
 def F(s): return ImageFont.truetype(BOLD,s)
@@ -22,22 +23,22 @@ def cover(src,out,tag,small,big,align='l',fb0=150):
     im=ImageEnhance.Brightness(im).enhance(0.9).convert('RGBA')
     fb=F(fb0)
     while max(tw(b,fb) for b in big)>W-2*M-10: fb=F(fb.size-2)
-    fo=F(int(fb.size*0.62)); ft=F(30); lead=fb.size*0.92
+    fo=F(int(fb.size*0.62)); ft=F(TAGS); lead=fb.size*0.92
     while tw(small,fo)>W-2*M-10: fo=F(fo.size-2)
-    block=30+30+fo.size*0.9+len(big)*lead
+    block=TAGS+34+fo.size*0.9+len(big)*lead
     top=max(chin+45,1040); at_top=top+block>1680
     if at_top: top=260
     if at_top and top+block>top_face-30:   # sığmıyorsa yazıyı küçült
         while top+block>top_face-30 and fb.size>90:
-            fb=F(fb.size-4); fo=F(min(fo.size,int(fb.size*0.62))); lead=fb.size*0.92; block=30+30+fo.size*0.9+len(big)*lead
-    ty=top+30; y0=ty+30+fo.size*0.9
+            fb=F(fb.size-4); fo=F(min(fo.size,int(fb.size*0.62))); lead=fb.size*0.92; block=TAGS+34+fo.size*0.9+len(big)*lead
+    ty=top+TAGS; y0=ty+34+fo.size*0.9
     g=Image.new('L',(1,H)); a0=top-140; a1=int(top+block+120)
     for y in range(H):
         if at_top: a=1 if y<a1-200 else max(0,1-(y-(a1-200))/200)
         else: a=0 if y<a0-200 else min(1,(y-(a0-200))/200)
         g.putpixel((0,y),int(255*0.58*a**1.2))
     im=Image.composite(Image.new('RGBA',(W,H),(0,0,0,255)),im,g.resize((W,H)))
-    lines=[(ty,tag,ft,(255,255,255,215),0.06),(y0,small,fo,ORANGE,TRACK)]+[(y0+lead*(i+1)-(fb.size*0.0),b,fb,WHITE,TRACK) for i,b in enumerate(big)]
+    lines=[(ty,tag,ft,(255,255,255,235),0.0),(y0,small,fo,ORANGE,TRACK)]+[(y0+lead*(i+1)-(fb.size*0.0),b,fb,WHITE,TRACK) for i,b in enumerate(big)]
     lines[2:]=[(y0+fo.size*0.2+lead*(i+1),b,fb,WHITE,TRACK) for i,b in enumerate(big)]
     def X(t,f,tr): 
         if align=='l': return M
