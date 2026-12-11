@@ -19,7 +19,7 @@ def person_mask(im):
     return fg, Image.fromarray((soft*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
 def right_edge(fg,y0,y1): 
     band=fg[max(0,int(y0)):int(y1)]; c=np.where(band.any(0))[0]; return c.max() if len(c) else 0
-def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242,swap=False,shade=0.38,tcol=None):
+def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242,swap=False,shade=0.38,tcol=None,fs_fix=None,g1=0.86,g2=0.92):
     im=Image.open(src).convert('RGB')
     if im.size!=(W,H):
         w,h=im.size; a=min(w,h*9/16); b=a*16/9; im=im.crop(((w-a)/2,(h-b)/2,(w+a)/2,(h+b)/2)).resize((W,H),Image.LANCZOS)
@@ -29,14 +29,14 @@ def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242,
     TC=tcol or ORANGE
     L=[('2027',WHITE),('pazarlama',TC),('trendleri',TC)] if swap else [('2027',ORANGE),('pazarlama',WHITE),('trendleri',WHITE)]
     def geom(fs,b3):
-        b2=b3-0.92*fs; b1=b2-0.86*fs; return [b1,b2,b3]
+        b2=b3-g2*fs; b1=b2-g1*fs; return [b1,b2,b3]
     if layout=='top':
         best=None
         for fs in range(260,100,-2):
             if tw('pazarlama',F(fs))>W-2*M: continue
             b3=head_top+hide*0.72*fs; bl=geom(fs,b3)
             if bl[0]-0.72*S[0]*fs>=top_min: best=fs; break
-        fs=best; bl=geom(fs,head_top+hide*0.72*fs); xs=[M]*3
+        fs=fs_fix or best; bl=geom(fs,head_top+hide*0.72*fs); xs=[M]*3
     else:
         for fs in range(240,100,-2):
             b1=max(260+0.72*0.72*fs,head_top+0.5*0.72*fs); bl=[b1,b1+0.86*fs,b1+1.78*fs]
@@ -81,5 +81,5 @@ def cover(src,out,part,question,layout,hide=0.18,qfs=66,qmode='col',top_min=242,
     print(out,'fs',fs,'başlık',int(bl[0]-0.72*S[0]*fs),'-',int(bl[2]),'part',int(py),'soru',[(l,int(v)) for l,v in lines])
 if __name__=='__main__':
     K=A+'kapak/'
-    cover(K+'p1_foto.jpg',K+'Part1_kapak.jpg',1,'yapay zekâ çağında markalar nasıl ayrışacak?','top',qfs=72,qmode='bottom')
+    cover(K+'p1_foto.jpg',K+'Part1_kapak.jpg',1,'yapay zekâ çağında markalar nasıl ayrışacak?','top',qfs=72,qmode='bottom',fs_fix=188,hide=0.38,g1=0.76,g2=0.90)  # Aysun: bir tık büyük, trendleri başın biraz daha arkasında, 2027 hafif aşağıda
     cover(K+'c02.png',K+'Part2_kapak.jpg',2,'herkes aynı araçları kullanırken| farkı ne yaratacak?','side',qfs=70,qmode='bottom',swap=True,shade=0.55,tcol=(240,100,45,255))
