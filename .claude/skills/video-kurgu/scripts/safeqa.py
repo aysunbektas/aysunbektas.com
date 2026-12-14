@@ -9,7 +9,7 @@ def frames(p,ss=0):
         b=pr.stdout.read(W*H)
         if len(b)<W*H: break
         yield np.frombuffer(b,np.uint8).astype(np.int16).reshape(H,W)
-SAFE=json.loads(sys.argv[4]) if len(sys.argv)>4 else dict(top=270,bot=1520,left=90,right=990,right_low=900,low_y=950)  # KURGU_KILAVUZU §6 GÜVENLİ ALAN
+SAFE=json.loads(sys.argv[4]) if len(sys.argv)>4 else dict(top=270,bot=1520,left=114,right=964,right_low=880,low_y=850)  # KURGU_KILAVUZU §6 GÜVENLİ ALAN
 bad=[]
 for i,(f,g) in enumerate(zip(frames(fin),frames(base,off))):
     d=np.abs(f-g)>40
