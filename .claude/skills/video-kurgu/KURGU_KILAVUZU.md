@@ -124,3 +124,17 @@ Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktala
 
 ## 12. Pipeline (referans scriptler, `.claude/skills/video-kurgu/scripts/`)
 `tr_one.py` (yazıya döküm) → parça listesi `pieces.json` [dosya, başlangıç, bitiş, etiket(hook/radioA/radioQ/end/o1), kazanç dB, hız, mikro-kesimler] → `pieces_spot.py` (parça render: renk, ses, hız, yakınlaşma, senkron, birleştirme) → `retouch.py` → `build_spot.py` (altyazı ASS, daktilo, olay zamanları, SFX listesi) → `render_spot.py` (G efektleri, tık imleci, SFX karışımı, ses zinciri, loudnorm) → QA.
+
+## 13. Creator ekonomisi (UGS) videosundan güncellemeler (Aralık 2026, Aysun onayı)
+Bu bölüm önceki maddelerle çelişirse **bu bölüm geçerlidir**.
+- **Font:** Montserrat (800 başlık/altyazı, 700 ara, 500 küçük). Inter Display'i beğenmedi.
+- **Renk dünyası:** yazılar beyaz + turuncu (#E85D2A). Turuncu duvar önünde turuncu kelimeye ince beyaz kontur (3 px). Mor kutu yok.
+- **Giriş cümlesi (call to action):** cümlenin tamamı ekranda, büyük (≈70 px), satır genişlikleri birbirine yakın, ortalı (referans: itsayseser). Kelimeler söylendikçe gelir, kişinin önünde durur.
+- **Grafikler:** bizim tasarımımız (krem kart, turuncu vurgu). Yalnız konum ve giriş tekniği referanstan: üstten perde gibi iner, başın hafif arkasında durur; baş grafiği çok kapatmaz. Güvenli alan: üst 0–230 boş, alt >1580 boş, sağ x>930 (y 1000–1580) boş.
+- **Kart varken altyazı:** kartın altında sağa yaslı ve önde (kafa arkasında kaybolmasın).
+- **Yakınlaşma:** rakamlarda ani yakınlaşma (%10–14), vurgulu cümlede yavaş itme (1.0→1.10/1.12), aynı cümlede atlamalı kesimlerde 1.06 dönüşümlü. Grafik yazıları yakınlaşmadan etkilenmez (kompozitte uygulanır).
+- **Kesim:** parçalar arası sert kesim + 12–15 ms ses yumuşatma. xfade hayalet görüntü yaptı, kullanma. `setpts` önce, `fps=30` sonra (yoksa görüntü sesle kayıyor).
+- **Ses:** "tok" (highpass 75 + bas +1.8 dB @170 Hz). Perde kaydırma (rubberband pitch) YOK: "uzaktan, boğuk" dedi. Radyo efekti fark edilmedi; ekstra kompresör sessizlikte gürültüyü ~10 dB artırdı.
+- **Yeniden kayıt (telefon mikrofonu):** tüm cümle telefon kaydı olunca "uyumlu değil" dedi. Çözüm: yalnız hatalı ifade ("bu bütçenin 52 milyar dolarlık kısmı") yeni kayıttan, 1/6 oktav spektrum eşleme + video oda tonu + seviye eşleme, üstünde **tam ekran grafik** (dudak senkronu görünmez). Sınırlar cümle aralarındaki duraklamalardan.
+- **Görüntü:** renk orijinale yakın (mix 0.15), rötuş 0.40 + ten tonu eşitleme, duvardaki bant izi temizlenir. "Gün ışığı" yüz aydınlatması ve burun parlaması alma **istemedi** (yüzde iz / burun kızarıklığı) – orijinal kalsın.
+- **Ses efektleri:** videoya gömülmez; Aysun CapCut'ta ekler. Teslimde liste: saniye → CapCut arama terimi → neden.
