@@ -71,11 +71,12 @@ def cluster(top,end,lines,cx=None):
     hh=sum(h*0.80 for h in hs)+0.25*hs[-1]
     # göbek hizası (Aysun: göbeğim şiş): blok altı = çene + 650, en fazla 1588 (altyazıya özel alt sınır; şablon 1651, Aysun'un ekranında kullanıcı adı ≈1610)
     a_=min(w[0] for _,ws in lines for w in ws)
-    y=min(chin(a_)+540-hh/2,1588-hh)   # blok ORTASI göbeğin ortasında (çene+540), alt ≤ 1588
+    # Video 03 ÖZEL (Aysun: 'bu video özelinde güvenli alanı aşabiliriz'): göbek defterin sağında, çene+730 civarı, x≈600
+    cx=600; y=min(chin(a_)+730-hh/2,1850-hh)
     for (off,words),total,size in zip(lines,tots,hs):
         y+=size*0.80
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
-        x=cx-total/2
+        x=min(max(cx-total/2,SL),1000-total)
         # şerit: harflerin gerçek yüksekliği kadar (x-yüksekliği+üst/alt pay)
         sx0=int(x-PX); sy0=int(y+size*0.2-size*0.78); sw=int(total+2*PX); sh=int(size*0.98)
         a0=words[0][0]-0.04
