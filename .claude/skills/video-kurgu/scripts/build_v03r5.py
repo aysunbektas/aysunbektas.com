@@ -60,14 +60,16 @@ def word_ev(a,b,word,st,size,color,x,y):
     fin,fout,rise=110,90,10
     ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x+5},{y+rise+6},{x+5},{y+6},0,{fin+40})\\fad({fin},{fout})\\1c&H000000&\\1a&H50&\\blur9}}{word}")
     ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x},{y+rise},{x},{y},0,{fin+40})\\fad({fin},{fout})\\1c{color}}}{word}")
-def cluster(top,end,lines,cx=540):
-    y=top
+def cluster(top,end,lines,cx=None):
+    cx=cx or SCX
+    hh=sum(max(w[3] for w in ws)*0.80 for _,ws in lines)+0.25*max(w[3] for w in lines[-1][1])
+    top=min(top,SB-hh); y=top
     for off,words in lines:
         size=max(w[3] for w in words); y+=size*0.80
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
         total=sum(width(w[1],w[2],w[3]) for w in words)+sum(gaps[:-1])
         x=cx-total/2+off
-        x=min(max(x,50),1030-total)
+        x=min(max(x,SL+4),SRL-10-total)
         for (t,word,st,sz,col),g in zip(words,gaps):
             word_ev(t,end,word,st,sz,col,round(x),round(y+sz*0.2)); x+=width(word,st,sz)+g
 S_,M_,L_,XL=68,94,122,164
@@ -94,6 +96,9 @@ def pid_at(t):
     for i in range(len(P)):
         if ST[i]<=t<ST[i]+DU[i]: return P[i]['id']
     return P[-1]['id']
+# GÜVENLİ ALAN (KURGU_KILAVUZU §6): x 114–964 (y>=850'de x<=880), y 270–1520
+SL,SR,SRL,ST_,SB,SYL=114,964,880,270,1520,850
+SCX=(SL+SRL)//2
 def chin(t): return FP.get(pid_at(t),[1000])[0]
 def subtop(t): return int(min(max(chin(t)+470,1420),1540))
 
@@ -113,9 +118,9 @@ def RZ_EMIT(items,a_end,big_key_pop=True):
         ev.append(f"Dialogue: 7,{ts(t)},{ts(a_end)},Base,,0,0,0,,{{{mv}{st}{col}\\shad0{IN}{pop}\\fad(0,160)}}{txt}")
 def zone(t0,t1,title_on=False,pid=None):
     pid=pid or pid_at((t0+t1)/2); f=FP.get(pid,[1000,900,200,600,350])
-    x0=max(f[3]+40,560); W=1030-x0
-    top=410 if title_on else 160
-    bot=f[0]+60
+    x0=max(f[3]+40,560); W=SR-22-x0   # pop %110 + gölge payı
+    top=650 if title_on else ST_+24
+    bot=min(f[0]+60,SYL-50)   # satır aşağıdan kayarak gelir: 850 sınırını geçmesin
     return x0,W,top,bot
 u1=uw('1'); Q_END=ustart('2')+0.15
 qw=[m[0]-0.03 for m in u1]
@@ -132,7 +137,7 @@ g14a=cok[0]-0.05; g14b=min(U53[-1][1]+0.6, ustart('54')-0.05)
 c53=FP['53b'][0]
 SH14="\\bord0\\shad6\\4c&H000000&\\4a&H30&"
 for t_,yy,fs,col,txt_ in [(cok[0],c53+190,150,WHITE,'çok'),(ilg[0],c53+380,240,ORANGE,'ilginç'),(deg[0],c53+570,150,WHITE,'değil mi?')]:
-    ev.append(f"Dialogue: 3,{ts(t_)},{ts(g14b)},Base,,0,0,0,,{{\\an5\\pos(540,{yy})\\fnInter Display ExtraBold\\fs{fs}\\fsp-6\\1c{col}{SH14}\\fscx125\\fscy125\\t(0,140,\\fscx100\\fscy100)\\fad(60,200)}}{txt_}")
+    ev.append(f"Dialogue: 3,{ts(t_)},{ts(g14b)},Base,,0,0,0,,{{\\an5\\pos({SCX},{min(yy,SB-fs*0.55):.0f})\\fnInter Display ExtraBold\\fs{fs}\\fsp-6\\1c{col}{SH14}\\fscx125\\fscy125\\t(0,140,\\fscx100\\fscy100)\\fad(60,200)}}{txt_}")
 
 # ---- Başlıklar: numara yukarıdan düşer, satırlar aşağıdan kayar, tık sesiyle "beliriverir"
 SEC_FIRST={1:'5',2:'10a',3:'14r',4:'21',5:'29',6:'36',7:'42a',8:'48'}
@@ -143,13 +148,13 @@ for n_,uid in SEC_FIRST.items():
     TT.append((n_,round(a,2),title))
     FS=96; LH=82
     NW=width(num,'x',340)+30
-    TX=int(30+NW+28); L=wrap(title,FS,1080-TX-26,'x')
-    top=100; mid=top+LH*max(3,len(L))/2
+    TX=int(SL+NW+28); L=wrap(title,FS,SR-TX,'x')
+    top=ST_+20; mid=top+LH*max(3,len(L))/2
     NB="\\fnInter Display ExtraBold\\b0\\fs340\\fsp-10\\shad0"
     OUT=f"\\t({int((b-a)*1000)-170},{int((b-a)*1000)},\\alpha&HFF&)"
     D=170
-    ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({36},{mid+10-160:.0f},{36},{mid+10:.0f},0,{D}){NB}\\bord0\\1c&H000000&\\1a&H38&\\blur18\\alpha&HFF&\\t(0,90,\\alpha&H38&){OUT}}}{num}")
-    ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move(30,{mid-160:.0f},30,{mid:.0f},0,{D}){NB}\\bord5\\3c&H00FFFFFF&\\1c&H002A5DE8&\\alpha&HFF&\\t(0,90,\\alpha&H00&){OUT}}}{num}")
+    ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({SL+6},{mid+10-60:.0f},{SL+6},{mid+10:.0f},0,{D}){NB}\\bord0\\1c&H000000&\\1a&H38&\\blur18\\alpha&HFF&\\t(0,90,\\alpha&H38&){OUT}}}{num}")
+    ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({SL},{mid-60:.0f},{SL},{mid:.0f},0,{D}){NB}\\bord5\\3c&H00FFFFFF&\\1c&H002A5DE8&\\alpha&HFF&\\t(0,90,\\alpha&H00&){OUT}}}{num}")
     for n2,l in enumerate(L):
         yy=top+LH*n2+LH/2; dl=30*n2
         ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({TX+4},{yy+6+120:.0f},{TX+4},{yy+6:.0f},{dl},{dl+D})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H000000&\\blur10\\bord0\\shad0\\alpha&HFF&\\t({dl},{dl+90},\\alpha&H48&){OUT}}}{l}")
@@ -164,10 +169,10 @@ def rr(w,h,r=34):
             f"l {r} {h} b {r-k:.1f} {h} 0 {h-r+k:.1f} 0 {h-r} l 0 {r} b 0 {r-k:.1f} {r-k:.1f} 0 {r} 0")
 def poly(pts): return "m "+" l ".join(f"{x:.0f} {y:.0f}" for x,y in pts)
 def rect(w,h): return f"m 0 0 l {w} 0 {w} {h} 0 {h}"
-CH=[]   # (a,b) grafikler: altyazı gizlenir
+CHTOP=[]; CH=[]   # (a,b) grafikler: altyazı gizlenir
 def T(lay,a,b,tags,txt): ev.append(f"Dialogue: {lay},{ts(a)},{ts(b)},Base,,0,0,0,,{{{tags}}}{txt}")
 def panel(a,b,h,head):
-    top=int(min(chin(a+0.3)+100,1815-h)); X0=90; W=900
+    top=int(min(chin(a+0.3)+100,SB-50-h)); X0=SL; W=SRL-SL-12; CHTOP.append(top+h)
     FO="\\fad(160,200)"
     T(3,a,b,f"\\an7\\pos({X0+6},{top+14})\\p1\\bord0\\shad0\\1c&H000000&\\1a&HB0&\\blur24{FO}",rr(W,h)+"{\\p0}")
     T(4,a,b,f"\\an7\\move({X0},{top+18},{X0},{top},0,200)\\p1\\bord0\\shad0\\1c{CREAMP}\\1a&H5A&{FO}",rr(W,h)+"{\\p0}")
@@ -176,9 +181,10 @@ def panel(a,b,h,head):
 def txt(a,b,x,y,s,fs,col,st='b',an=7,dl=0,extra=""):
     fn={"b":"Inter Display\\b1","x":"Inter Display ExtraBold\\b0","r":"Inter Display\\b0"}[st]
     T(6,a,b,f"\\an{an}\\pos({x:.0f},{y:.0f})\\fn{fn}\\fs{fs}\\fsp{-fs*0.02:.1f}\\1c{col}\\bord0\\shad2\\4c&H000000&\\4a&H60&\\alpha&HFF&\\t({dl},{dl+120},\\alpha&H00&)\\fad(0,200){extra}",s)
+W_CAP=SRL-SL-12-110
 def bigcap(a,b,x,top,big,cap):
     txt(a,b,x,top+78,big,108,ORANGE,'x',7,120,"\\fscx112\\fscy112\\t(120,280,\\fscx100\\fscy100)")
-    L=wrap(cap,40,800,'b')
+    L=wrap(cap,40,W_CAP,'b')
     for j,l in enumerate(L): txt(a,b,x,top+206+j*48,l,40,INK,'b',7,260)
 def slope(a,b,head,v0,v1,lab0,lab1,big,cap,series=None):
     """endeks/eğim grafiği: önceki 12 ay -> son 12 ay; y ekseni 0'dan başlar"""
@@ -237,25 +243,27 @@ share(w49[0]-0.3,uend('51cr')+0.1,"Brandwatch anketi · 1.000+ pazarlamacı",49,
 from PIL import Image
 C=A+'cards/'; G=[]
 def ar_of(f): i=Image.open(f); return i.width/i.height
-def card(a,b,img,src,nocur=False,maxw=900):
+def card(a,b,img,src,nocur=False,maxw=SRL-SL):
     top=chin(a+0.5)+110; ar=ar_of(img)
-    w=int(min(maxw,(1790-top)*ar)); h=w/ar
-    G.append(dict(k='G3',a=a,b=b,img=img,w=w,cx=540,cy=int(top+h/2),src=src,nocur=nocur,belly=1))
+    w=int(min(maxw,(SB-50-top)*ar)); h=w/ar
+    G.append(dict(k='G3',a=a,b=b,img=img,w=w,cx=SCX,cy=int(top+h/2),src=src,nocur=nocur,belly=1))
 def rounded(f,r=22):
     from PIL import ImageDraw
     o=C+'r_'+f.split('/')[-1].rsplit('.',1)[0]+'.png'
     im=Image.open(f).convert('RGBA'); im=im.resize((600,round(im.height*600/im.width)))
     m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,im.width-1,im.height-1),r*2,fill=255); im.putalpha(m); im.save(o); return o
 def side(a,b,img=None,vid=None,vss=0,src='',w=300,cy=640,ar=None,k='S',y_top=None):
-    g=dict(k=k,a=a,b=b,w=w,cx=905,cy=cy,src=src,nocur=True)
+    h=w/(ar if ar else ar_of(img)); cy=min(max(cy,ST_+20+h/2),SYL-10-h/2) if h<SYL-ST_-30 else cy
+    rgt=SR if cy+h/2<=SYL else SRL
+    g=dict(k=k,a=a,b=b,w=w,cx=int(rgt-w/2),cy=int(cy),src=src,nocur=True)
     if img: g['img']=img
     if vid: g.update(vid=vid,vss=vss,ar=ar)
     G.append(g)
 BW="Kaynak: Brandwatch, Digital Marketing Trends 2027 raporu"
 U2=uw('2')
-def vcard(a,b,vid,ar,src,maxw=820):
-    top=chin(a+0.5)+110; w=int(min(maxw,(1790-top)*ar)); w-=w%2; h=w/ar
-    G.append(dict(k='G3',a=a,b=b,vid=vid,vss=0.0,ar=ar,w=w,cx=540,cy=int(top+h/2),src=src,belly=1))
+def vcard(a,b,vid,ar,src,maxw=SRL-SL):
+    top=chin(a+0.5)+110; w=int(min(maxw,(SB-50-top)*ar)); w-=w%2; h=w/ar
+    G.append(dict(k='G3',a=a,b=b,vid=vid,vss=0.0,ar=ar,w=w,cx=SCX,cy=int(top+h/2),src=src,belly=1))
 vcard(max(U2[0][0]-0.45,ustart('2')+0.06),uend('3')+0.05,A+'web/vid/bw_scroll.mp4',1290/1200,BW)
 card(ustart('6')+0.1-0.45,uend('6b')+0.05,C+'bwr_exp.png',"Kaynak: Brandwatch, Digital Marketing Trends 2027 · UCL & Exeter deneyi")
 # Prada: sağdaki boş duvarda alt alta dizilen kampanya görselleri
@@ -268,10 +276,10 @@ PV_A=pr[0]-0.05; PV_B=dn[1]+0.3
 for g in G:
     if g.get('belly') and g['a']<PV_A<g['b']: g['b']=PV_A
 _top=max(chin(PV_A+0.05+0.1*i) for i in range(int((PV_B-PV_A)/0.1)))+150   # tüm aralıkta en alçak çene + pay: dudak asla kapanmaz
-_w=min(900,int((1800-_top)*1040/556)); _w-=_w%2; _h=_w*556/1040
-G.append(dict(k='G3',a=PV_A,b=PV_B,vid=A+'web/vid/prada_bts_montage.mp4',vss=0.0,ar=1040/556,w=_w,cx=540,cy=int(_top+_h/2),src="Video: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026 (sessiz)",belly=1,nocur=True))
+_w=min(SRL-SL,int((SB-50-_top)*1040/556)); _w-=_w%2; _h=_w*556/1040
+G.append(dict(k='G3',a=PV_A,b=PV_B,vid=A+'web/vid/prada_bts_montage.mp4',vss=0.0,ar=1040/556,w=_w,cx=SCX,cy=int(_top+_h/2),src="Video: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026 (sessiz)",belly=1,nocur=True))
 print('PRADA VID',round(PV_A,2),round(PV_B,2),_w,int(_top))
-y=125; Wp=180
+y=ST_+20; Wp=115
 for t_,f in PR:
     f=rounded(f); h=Wp/ar_of(f); side(t_,PB,img=f,w=Wp,cy=int(y+h/2),k='P'); print('PIMG',int(y),int(y+h)); y+=h+20
 PR_SRC="Görseller: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026"
@@ -279,7 +287,7 @@ PR_SRC="Görseller: Prada, “Drawing Prada: Animated by Hand” · Holiday 2026
 u11=uw('11r'); kt=[m for m in u11 if 'kathryn' in m[2]][0]
 side(kt[0]-0.3,ustart('12r')+0.05,img=A+'st/kt_vogue.png',w=330,cy=620,src="Fotoğraf: British Vogue",k='G10')
 u12=uw('12r'); t300=[m for m in u12 if m[2].startswith('300')][0]
-G.append(dict(k='V',a=ustart('12r')+0.08,b=t300[0]-0.4,vid=A+'web/vid/kt_7692333863531498774.mp4',vss=0.3,ar=0.5625,w=384,cx=853,cy=180+341,src="Video: Kathryn Turner, M&S ürün geliştirme · TikTok @kathrynlturner (sessiz)",nocur=True))
+G.append(dict(k='V',a=ustart('12r')+0.08,b=t300[0]-0.4,vid=A+'web/vid/kt_7692333863531498774.mp4',vss=0.3,ar=0.5625,w=300,cx=SR-150,cy=ST_+20+267,src="Video: Kathryn Turner, M&S ürün geliştirme · TikTok @kathrynlturner (sessiz)",nocur=True))
 card(t300[0]-0.45,uend('12r')+0.2,C+'kt_tiktok.png',"Kaynak: TikTok @kathrynlturner (Kasım 2026)")
 card(ustart('17b')-0.35,uend('17b')+0.05,C+'bwr_dove.png',BW)
 card(uend('17b')+0.05,uend('18')+0.25,C+'dove_bb.png',"Görsel: Dove / Ogilvy, “r/eal reviews” kampanyası",nocur=True)
@@ -291,20 +299,39 @@ u45=uw('45r'); side(u45[0][0]-0.2,uend('46')+0.15,vid=A+'web/vid/apple_ig.mp4',v
 # 47'nin sonunda göz aşağı kayıyor: son ~1,4 sn tam ekran Apple Music görüntüsü (G7)
 e47=uend('47'); a47=ustart('47y')+0.02; G.append(dict(k='F',a=a47,b=e47+0.02,vid=A+'web/vid/apple_ig.mp4',vss=round(6.0-((e47-1.45)-a47),2),ar=1080/1920,w=1080,cx=540,cy=960,src="Video: Apple Music · Instagram",nocur=True))
 # ---- kaynak satırı (en altta, ince)
-SRCY=1872; SRCS=[]
-def source(a,b,text): SRCS.append([a,b,text])
+SRCS=[]
+def src_pos(g):
+    h=g['w']/(g['ar'] if g.get('ar') else ar_of(g['img'])) if (g.get('ar') or g.get('img')) else 0
+    if g['k']=='F': return (SCX,SB-30,5,SRL-SL)
+    if g.get('belly'): return (SCX,int(min(g['cy']+h/2+22,SB-40)),5,SRL-SL)
+    return (int(g['cx']+g['w']/2),int(g['cy']+h/2+18),9,max(g['w']+60,300))
+def source(a,b,text,pos): SRCS.append([a,b,text,pos])
 for g in G:
-    if g.get('src'): source(g['a']+(0 if g.get('nocur') else 0.45),g['b'],g['src'])
-source(PR[0][0],PB,PR_SRC)
-for (a,b),hd in zip(CH,[None]*len(CH)): source(a,b,"Kaynak: Brandwatch, Digital Marketing Trends 2027")
-SRCS.sort()
+    if g.get('src'): source(g['a']+(0 if g.get('nocur') else 0.45),g['b'],g['src'],src_pos(g))
+_pl=[g for g in G if g['k']=='P']; _pg=max(_pl,key=lambda g:g['cy'])
+source(PR[0][0],PB,PR_SRC,src_pos(_pg))
+for (a,b),pt in zip(CH,CHTOP): source(a,b,"Kaynak: Brandwatch, Digital Marketing Trends 2027",(SCX,int(min(pt+22,SB-40)),5,SRL-SL))
+SRCS.sort(key=lambda r:r[0])
 merged=[]
-for a,b,t in SRCS:
+for a,b,t,pos in SRCS:
     if merged and merged[-1][2]==t and a<=merged[-1][1]+0.3: merged[-1][1]=max(merged[-1][1],b)
-    else: merged.append([a,b,t])
-for k,(a,b,t) in enumerate(merged):
+    else: merged.append([a,b,t,pos])
+def swrap(t,fs,mw):
+    out=[];cur=''
+    for w in t.split(' '):
+        c=(cur+' '+w).strip()
+        if cur and width(c,'b',fs)>mw: out.append(cur); cur=w
+        else: cur=c
+    return out+[cur]
+for k,(a,b,t,(x,y,an,mw)) in enumerate(merged):
     if k+1<len(merged): b=min(b,merged[k+1][0]-0.05)
-    ev.append(f"Dialogue: 5,{ts(a+0.15)},{ts(b)},Base,,0,0,0,,{{\\an5\\pos(540,{SRCY})\\fnInter Display ExtraLight\\b0\\fs38\\fsp0\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H40&\\fad(200,180)}}{t}")
+    fs=34 if an==5 else 28
+    L=swrap(t,fs,mw-40)
+    hb=len(L)*fs*1.25
+    y=int(min(y,SB-8-hb))
+    if an==9 and y+hb>SYL-10: x=min(x,SRL-6)
+    tag=f"\\an{8 if an==5 else 9}\\pos({x},{y})"
+    ev.append(f"Dialogue: 5,{ts(a+0.15)},{ts(b)},Base,,0,0,0,,{{{tag}\\fnInter Display Light\\b0\\fs{fs}\\fsp0\\q2\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H40&\\fad(200,180)}}"+"\\N".join(L))
 
 def piece_end(uid): i=[k for k,p in enumerate(P) if p['id']==uid][0]; return ST[i]+DU[i]
 fz=[m for m in uw('42b') if low(m[2]).startswith('fiziksel')][0]
@@ -348,7 +375,7 @@ for bi,bl in enumerate(blocks):
         txt,t=words[i]; j=i+1
         while j<len(words):
             cand=txt+' '+words[j][0]
-            if low(txt).strip('?!') in SMALL or (len(cand.split())<=3 and fit_fs(cand,W,EM)>=74): txt=cand; j+=1
+            if (low(txt).strip('?!') in SMALL and fit_fs(cand,W,EM)>=58) or (len(cand.split())<=3 and fit_fs(cand,W,EM)>=74): txt=cand; j+=1
             else: break
         lines.append([txt,t,0]); i=j
     keyed=False
@@ -388,8 +415,8 @@ for a,b,keys in BLUR:
             else: break
         k_=1 if any(low(w).strip('?!.,').startswith(tuple(keys)) for w in txt.split()) else 0
         lines.append((txt,t,k_)); i=j
-    _,h=layout(lines,90,900,0,EM,hi=200)
-    items,_=layout(lines,90,900,int(930-h/2),EM,hi=200)
+    _,h=layout(lines,SL+10,SRL-SL-30,0,EM,hi=200)
+    items,_=layout(lines,SL+10,SRL-SL-30,int(930-h/2),EM,hi=200)
     RZ_EMIT(items,b)
     ev_sfx.append(('whoosh',a-0.12))
     print('BLUR',round(a,2),round(b,2),[(it[0],it[1]) for it in items])
@@ -421,7 +448,7 @@ def subtitles():
             if toks[i][3]>=L_: lines.append(toks[i:i+1]); i+=1
             else:
                 j=i+1
-                if j<len(toks) and toks[j][3]<L_ and width(toks[i][1]+' '+toks[j][1],'b',M_)<900: j+=1
+                if j<len(toks) and toks[j][3]<L_ and width(toks[i][1]+' '+toks[j][1],'b',M_)<SRL-SL-40: j+=1
                 lines.append(toks[i:j]); i=j
         offs=[-30,20,60,-10]
         cluster(subtop(c[0][0]),end,[(offs[n%4],l) for n,l in enumerate(lines)])

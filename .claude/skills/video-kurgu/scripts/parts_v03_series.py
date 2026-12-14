@@ -35,17 +35,17 @@ def typed(txt,t0,cps=0.035):
 def kulisi(t0,dur,x,y,an=8):
     return f"Dialogue: 8,{ts(t0)},{ts(dur)},Base,,0,0,0,,{{\\an{an}\\pos({x},{y})\\fnInter Display\\b0\\fs42\\fsp30\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\alpha&HFF&\\blur10\\t(0,450,\\fsp7\\blur0\\alpha&H00&)\\fad(0,150)}}PAZARLAMA KULİSİ"
 def label_typed(dur,part,name):
-    ev=[kulisi(0,dur,540,150)]
+    ev=[kulisi(0,dur,497,300)]   # GÜVENLİ ALAN: üst ≥ 270, merkez (114+880)/2
     t1,e1=typed('2027 Pazarlama Trendleri',0.45); TYPED.append((name,0.45,e1,'2027 Pazarlama Trendleri'))
-    ev.append(f"Dialogue: 8,{ts(0.45)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(540,205)\\fnInter Display ExtraBold\\b0\\fs64\\fsp-2\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(0,150)}}"+t1)
+    ev.append(f"Dialogue: 8,{ts(0.45)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(497,355)\\fnInter Display ExtraBold\\b0\\fs64\\fsp-2\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(0,150)}}"+t1)
     t2,e2=typed(f'PART {part}',e1+0.1,0.07); TYPED.append((name,e1+0.1,e2,f'PART {part}'))
-    ev.append(f"Dialogue: 9,{ts(e1+0.1)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(540,290)\\fnInter Display ExtraBold\\b0\\fs92\\fsp2\\1c{ORANGE}\\bord5\\3c&H00FFFFFF&\\shad0\\fad(0,150)}}"+t2)
+    ev.append(f"Dialogue: 9,{ts(e1+0.1)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(497,440)\\fnInter Display ExtraBold\\b0\\fs92\\fsp2\\1c{ORANGE}\\bord5\\3c&H00FFFFFF&\\shad0\\fad(0,150)}}"+t2)
     return ev
 def label(dur,part):
     # üstte seri etiketi: PAZARLAMA KULİSİ · 2027 PAZARLAMA TRENDLERİ + PART n rozeti
-    return [f"Dialogue: 8,{ts(0)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(540,150)\\fnInter Display\\b0\\fs40\\fsp6\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(150,150)}}PAZARLAMA KULİSİ",
-            f"Dialogue: 8,{ts(0)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(540,205)\\fnInter Display ExtraBold\\b0\\fs64\\fsp-2\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(150,150)}}2027 Pazarlama Trendleri",
-            f"Dialogue: 9,{ts(0.15)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(540,290)\\fnInter Display ExtraBold\\b0\\fs92\\fsp2\\1c{ORANGE}\\bord5\\3c&H00FFFFFF&\\shad0\\fscx125\\fscy125\\t(0,170,\\fscx100\\fscy100)\\fad(60,150)}}PART {part}"]
+    return [f"Dialogue: 8,{ts(0)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(497,300)\\fnInter Display\\b0\\fs40\\fsp6\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(150,150)}}PAZARLAMA KULİSİ",
+            f"Dialogue: 8,{ts(0)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(497,355)\\fnInter Display ExtraBold\\b0\\fs64\\fsp-2\\1c&H00FFFFFF&\\bord0\\shad2\\4c&H000000&\\4a&H60&\\fad(150,150)}}2027 Pazarlama Trendleri",
+            f"Dialogue: 9,{ts(0.15)},{ts(dur)},Base,,0,0,0,,{{\\an8\\pos(497,440)\\fnInter Display ExtraBold\\b0\\fs92\\fsp2\\1c{ORANGE}\\bord5\\3c&H00FFFFFF&\\shad0\\fscx125\\fscy125\\t(0,170,\\fscx100\\fscy100)\\fad(60,150)}}PART {part}"]
 def bg(src_t,dur,out):
     run(['ffmpeg','-v','error','-y','-ss',str(src_t),'-t',str(dur),'-i',A+'kaba_rt.mov','-vf','gblur=sigma=42,eq=brightness=-0.13:saturation=0.75,fps=30,format=yuv420p','-an','-c:v','libx264','-crf','14',out])
 def make_card(name,src_t,dur,ass_events,audio_filter_inputs):
@@ -105,18 +105,18 @@ def voice_card(name,wav,part,src_t):
         lines=[];i=0
         while i<len(words):
             txt,t=words[i]; j_=i+1
-            while j_<len(words) and len((txt+' '+words[j_][0]).split())<=2 and fit_fs(txt+' '+words[j_][0],900,EM)>=110: txt+=' '+words[j_][0]; j_+=1
+            while j_<len(words) and len((txt+' '+words[j_][0]).split())<=2 and fit_fs(txt+' '+words[j_][0],740,EM)>=100: txt+=' '+words[j_][0]; j_+=1
             lines.append((txt,t,1 if any(low(x).startswith(KEYS) for x in txt.split()) else 0)); i=j_
         pages=[];pg=[]
         for L in lines:
-            _,h=layout(pg+[L],90,900,0,EM,hi=180)
-            if h>1000 and pg: pages.append(pg); pg=[L]
+            _,h=layout(pg+[L],124,740,0,EM,hi=170)
+            if h>880 and pg: pages.append(pg); pg=[L]
             else: pg.append(L)
         if pg: pages.append(pg)
         for pi,pg in enumerate(pages):
             pb=pages[pi+1][0][1]-0.06 if pi+1<len(pages) else t1
-            _,h=layout(pg,90,900,0,EM,hi=180)
-            items,_=layout(pg,90,900,int(1000-h/2),EM,hi=180)
+            _,h=layout(pg,124,740,0,EM,hi=170)
+            items,_=layout(pg,124,740,int(min(max(1040-h/2,580),1505-h)),EM,hi=170)
             for txt,fs,x,y,t,key in items: ev+=ev_line(txt,fs,x,y,t,pb,key)
     return make_card(name,src_t,dur,ev,[(pv,0.2,1.0)])
 def seg(t0,t1,out):

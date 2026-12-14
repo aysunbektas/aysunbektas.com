@@ -31,9 +31,9 @@ def draw_page(im,pg,t,dark):
     for L in pg['lines']:
         s0=L['size']; ws=L['words']
         tot=od.textlength(' '.join(w[1] for w in ws),font=font(s0))
-        if tot>940: s0=int(s0*940/tot)
+        if tot>720: s0=int(s0*720/tot)   # GÜVENLİ ALAN: x 114–880
         widths=[od.textlength(w[1],font=font(s0)) for w in ws]; sp=od.textlength(' ',font=font(s0))
-        x=(W-(sum(widths)+sp*(len(ws)-1)))/2
+        x=497-(sum(widths)+sp*(len(ws)-1))/2
         for w,wd in zip(ws,widths):
             if t>=w[0]:
                 k=ease((t-w[0])/0.16); s=max(8,int(s0*(1.10-0.10*k)))
@@ -70,7 +70,7 @@ def frame(t):
     if t>=TD+0.9:
         d=ImageDraw.Draw(im,'RGBA'); a=int(255*ease((t-TD-0.9)/0.4)); f=font(30)
         s='PAZARLAMA KULİSİ  ·  2027 PAZARLAMA TRENDLERİ'
-        d.text(((W-d.textlength(s,font=f))/2,150),s,font=f,fill=DARK+(a,))
+        d.text((497-d.textlength(s,font=f)/2,300),s,font=f,fill=DARK+(a,))
     return im
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
                     '-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
