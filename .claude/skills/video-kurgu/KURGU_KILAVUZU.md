@@ -86,6 +86,8 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 
 - **Ses "tok" olmalı (Aysun, Part 2 v7):** zincir (`chain.txt` 3,3 kHz +9,5 / 7 kHz rafı +6) sesi ince-parlak bırakıyordu. Finalde tüm ses (kartlar dahil) `scripts/tok.txt` EQ'sundan geçer: 150 Hz +2,5, 280 Hz +1,5, 3,3 kHz −3, 7 kHz rafı −2, hafif kompresör; ardından iki geçişli loudnorm −14. (Ölçüm: 80–160 Hz bandı +3 dB, 2,5–5 kHz −1 dB.)
 
+- **Hızlandırılan / telefonla kaydedilen ses (köprü kartları):** hızlandırma + tok EQ hışırtıyı ve s/ş keskinliğini öne çıkarır (Aysun, Part 2 girişi: "girişte hışırtı var"). Bu seslere `afftdn=nr=14:nf=-48:tn=1, deesser=i=0.45, highshelf 8k −3, lowpass 12k` uygulanır; kelime araları HF tabanı ölçülür (hedef ≤ −70 dB). Hızlandırma kesmesiz `atempo` ile; açılış cümlesi (hook) en fazla ×1,03, gerisi ×1,15'e kadar.
+
 ## 5. Görüntü
 - Renk ("gün ışığı", Aysun onayı): `colorchannelmixer=rr=0.955:gg=0.995:bb=1.055, curves=all='0/0 0.2/0.23 0.5/0.57 0.8/0.86 1/1', eq=saturation=1.06, unsharp=5:5:0.45`. Pus, glow, siyah kaldırma YOK. Her yeni çekimde beyaz yüzeylerden sarı kaymayı ölç, yarı yarıya nötrle.
 - Hafif ten rötuşu (`scripts/retouch.py`): yalnızca ten maskesinde bilateral yumuşatma %45 + parlama azaltma. Saç, göz, gözlük keskin kalır.
