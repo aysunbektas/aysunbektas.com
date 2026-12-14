@@ -61,22 +61,23 @@ def word_ev(a,b,word,st,size,color,x,y):
     ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x+5},{y+rise+6},{x+5},{y+6},0,{fin+40})\\fad({fin},{fout})\\1c&H000000&\\1a&H50&\\blur9}}{word}")
     ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x},{y+rise},{x},{y},0,{fin+40})\\fad({fin},{fout})\\1c{color}}}{word}")
 def cluster(top,end,lines,cx=None):
-    # Aysun: arkası dolgulu altyazı, göbek hizasına sabit (koyu cam zemin, grafik kartlarıyla aynı)
-    cx=cx or SCX; PX,PY=36,24
-    hh=sum(max(w[3] for w in ws)*0.80 for _,ws in lines)+0.25*max(w[3] for w in lines[-1][1])
+    # Aysun: dolgu yalnızca yazının kendisinde (satır başına sıkı, yuvarlak koyu şerit), kare alan YOK; göbek hizasında
+    cx=cx or SCX; PX=22
+    hs=[max(w[3] for w in ws) for _,ws in lines]
     tots=[]
     for off,words in lines:
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
         tots.append(sum(width(w[1],w[2],w[3]) for w in words)+sum(gaps[:-1]))
-    bw=min(max(max(tots)+2*PX,600),SRL-SL); bh=hh+2*PY
-    by1=SB-12; by0=by1-bh; bx0=int(cx-bw/2)
-    a0=min(w[0] for _,ws in lines for w in ws)-0.06
-    ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({bx0},{int(by0)})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H48&\\fad(90,90)}}"+rr(int(bw),int(bh),28)+"{\\p0}")
-    y=by0+PY
-    for (off,words),total in zip(lines,tots):
-        size=max(w[3] for w in words); y+=size*0.80
+    hh=sum(h*0.80 for h in hs)+0.25*hs[-1]
+    y=SB-20-hh
+    for (off,words),total,size in zip(lines,tots,hs):
+        y+=size*0.80
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
         x=cx-total/2
+        # şerit: harflerin gerçek yüksekliği kadar (x-yüksekliği+üst/alt pay)
+        sx0=int(x-PX); sy0=int(y+size*0.2-size*0.78); sw=int(total+2*PX); sh=int(size*0.98)
+        a0=words[0][0]-0.04
+        ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({sx0},{sy0})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H40&\\fad(80,90)}}"+rr(sw,sh,min(18,sh//3))+"{\\p0}")
         for (t,word,st,sz,col),g in zip(words,gaps):
             word_ev(t,end,word,st,sz,col,round(x),round(y+sz*0.2)); x+=width(word,st,sz)+g
 S_,M_,L_,XL=68,94,122,164
