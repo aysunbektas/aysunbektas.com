@@ -69,7 +69,9 @@ def cluster(top,end,lines,cx=None):
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
         tots.append(sum(width(w[1],w[2],w[3]) for w in words)+sum(gaps[:-1]))
     hh=sum(h*0.80 for h in hs)+0.25*hs[-1]
-    y=SB-20-hh
+    # göbek hizası (Aysun: göbeğim şiş): blok altı = çene + 650, en fazla 1588 (altyazıya özel alt sınır; şablon 1651, Aysun'un ekranında kullanıcı adı ≈1610)
+    a_=min(w[0] for _,ws in lines for w in ws)
+    y=min(chin(a_)+650,1588)-hh
     for (off,words),total,size in zip(lines,tots,hs):
         y+=size*0.80
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]

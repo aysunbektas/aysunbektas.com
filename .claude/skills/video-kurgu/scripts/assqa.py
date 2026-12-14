@@ -12,7 +12,7 @@ while True:
     ys,xs=np.nonzero(f)
     if not len(ys): continue
     X=xs*2;Y=ys*2
-    o=(Y<270)|(Y>1520)|(X<114)|((Y<850)&(X>964))|((Y>=850)&(X>880))
+    o=(Y<270)|(Y>1592)|(X<114)|((Y<850)&(X>964))|((Y>=850)&(X>880))
     if o.sum()>6: bad.append((round(t,1),int(o.sum()),int(Y[o].min()),int(Y[o].max()),int(X[o].min()),int(X[o].max())))
 for r in bad: print(*r)
 print('N',len(bad))
