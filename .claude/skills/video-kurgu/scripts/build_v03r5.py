@@ -82,6 +82,7 @@ def cluster(top,end,lines,cx=None):
         ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({sx0},{sy0})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H40&\\fad(80,90)}}"+rr(sw,sh,min(18,sh//3))+"{\\p0}")
         for (t,word,st,sz,col),g in zip(words,gaps):
             word_ev(t,end,word,st,sz,col,round(x),round(y+sz*0.2)); x+=width(word,st,sz)+g
+YELLOW='&H0000C8FF'   # 'sarı' kelimesi sarı yazılır (Aysun)
 S_,M_,L_,XL=68,94,122,164
 SUBY=1330
 KEY=['yapay','ayrışacak','brandwatch','sekiz','prada','elle','emeğin','kathryn','tiktok','yan','dove','reddit','olumsuz','geo','haberler','uzman','vaselin','laboratuvar','ürünlere','minimalizm',"wendy's",'sarı','geçici','plak','apple','titreşim','slow','yorgunluğ','ilginç','sonuç','takip','benzemeye','şeffaf']
@@ -451,7 +452,7 @@ def subtitles():
         for m in c:
             t_=caps(m[2].strip(',.…')); core=low(t_).strip('?!')
             k_=any(core.startswith(x) for x in KEY) and not key_used
-            if k_: toks.append((m[0],t_,'x',XL if len(core)<=9 else L_,ORANGE)); key_used=True
+            if k_: toks.append((m[0],t_,'x',XL if len(core)<=9 else L_,YELLOW if core.startswith('sarı') else ORANGE)); key_used=True
             elif core in SMALL: toks.append((m[0],t_,'b',S_,WHITE))
             else: toks.append((m[0],t_,'b',M_,WHITE))
         lines=[]; i=0
