@@ -58,18 +58,25 @@ def word_ev(a,b,word,st,size,color,x,y):
     name,bold,ital,_,sp=FONTS[st]; sp*=size
     base=f"\\an1\\fn{name}\\b{1 if bold else 0}\\i{ital}\\fs{size}\\fsp{sp:.1f}"
     fin,fout,rise=110,90,10
-    ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x+5},{y+rise+6},{x+5},{y+6},0,{fin+40})\\fad({fin},{fout})\\1c&H000000&\\1a&H50&\\blur9}}{word}")
-    ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x},{y+rise},{x},{y},0,{fin+40})\\fad({fin},{fout})\\1c{color}}}{word}")
+    ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x+5},{y+rise+6},{x+5},{y+6},0,{fin+40})\\fad({fin},{fout})\\1c&H000000&\\1a&H50&\\blur9}}{word}")
+    ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Base,,0,0,0,,{{{base}\\move({x},{y+rise},{x},{y},0,{fin+40})\\fad({fin},{fout})\\1c{color}}}{word}")
 def cluster(top,end,lines,cx=None):
-    cx=cx or SCX
+    # Aysun: arkası dolgulu altyazı, göbek hizasına sabit (koyu cam zemin, grafik kartlarıyla aynı)
+    cx=cx or SCX; PX,PY=36,24
     hh=sum(max(w[3] for w in ws)*0.80 for _,ws in lines)+0.25*max(w[3] for w in lines[-1][1])
-    top=min(top,SB-hh); y=top
+    tots=[]
     for off,words in lines:
+        gaps=[width(" ",w[2],w[3])*1.5 for w in words]
+        tots.append(sum(width(w[1],w[2],w[3]) for w in words)+sum(gaps[:-1]))
+    bw=min(max(max(tots)+2*PX,600),SRL-SL); bh=hh+2*PY
+    by1=SB-12; by0=by1-bh; bx0=int(cx-bw/2)
+    a0=min(w[0] for _,ws in lines for w in ws)-0.06
+    ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({bx0},{int(by0)})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H48&\\fad(90,90)}}"+rr(int(bw),int(bh),28)+"{\\p0}")
+    y=by0+PY
+    for (off,words),total in zip(lines,tots):
         size=max(w[3] for w in words); y+=size*0.80
         gaps=[width(" ",w[2],w[3])*1.5 for w in words]
-        total=sum(width(w[1],w[2],w[3]) for w in words)+sum(gaps[:-1])
-        x=cx-total/2+off
-        x=min(max(x,SL+4),SRL-10-total)
+        x=cx-total/2
         for (t,word,st,sz,col),g in zip(words,gaps):
             word_ev(t,end,word,st,sz,col,round(x),round(y+sz*0.2)); x+=width(word,st,sz)+g
 S_,M_,L_,XL=68,94,122,164
