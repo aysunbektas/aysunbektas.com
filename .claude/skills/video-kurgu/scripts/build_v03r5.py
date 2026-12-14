@@ -79,7 +79,12 @@ def cluster(top,end,lines,cx=None):
         # şerit: harflerin gerçek yüksekliği kadar (x-yüksekliği+üst/alt pay)
         sx0=int(x-PX); sy0=int(y+size*0.2-size*0.78); sw=int(total+2*PX); sh=int(size*0.98)
         a0=words[0][0]-0.04
-        ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({sx0},{sy0})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H40&\\fad(80,90)}}"+rr(sw,sh,min(18,sh//3))+"{\\p0}")
+        # şerit kelimeyle birlikte uzar: yalnızca görünen yazının arkası dolu (\clip animasyonu)
+        xe=[];xx=x
+        for (t,word,st,sz,col),g in zip(words,gaps): xx+=width(word,st,sz); xe.append((t,int(xx+PX))); xx+=g
+        c0,c1=sy0-2,sy0+sh+2
+        clip=f"\\clip({sx0-2},{c0},{xe[0][1]},{c1})"+"".join(f"\\t({int((t-a0)*1000)},{int((t-a0)*1000)+90},\\clip({sx0-2},{c0},{e},{c1}))" for t,e in xe[1:])
+        ev.append(f"Dialogue: 0,{ts(a0)},{ts(end)},Base,,0,0,0,,{{\\an7\\pos({sx0},{sy0})\\p1\\bord0\\shad0\\1c&H00141010&\\1a&H40&{clip}\\fad(80,90)}}"+rr(sw,sh,min(18,sh//3))+"{\\p0}")
         for (t,word,st,sz,col),g in zip(words,gaps):
             word_ev(t,end,word,st,sz,col,round(x),round(y+sz*0.2)); x+=width(word,st,sz)+g
 YELLOW='&H0000C8FF'   # 'sarı' kelimesi sarı yazılır (Aysun)
@@ -147,8 +152,9 @@ deg=[m for m in U53 if m[2].startswith('değil')][0]
 g14a=cok[0]-0.05; g14b=min(U53[-1][1]+0.6, ustart('54')-0.05)
 c53=FP['53b'][0]
 SH14="\\bord0\\shad6\\4c&H000000&\\4a&H30&"
-for t_,yy,fs,col,txt_ in [(cok[0],c53+190,150,WHITE,'çok'),(ilg[0],c53+380,240,ORANGE,'ilginç'),(deg[0],c53+570,150,WHITE,'değil mi?')]:
-    ev.append(f"Dialogue: 3,{ts(t_)},{ts(g14b)},Base,,0,0,0,,{{\\an5\\pos({SCX},{min(yy,SB-fs*0.55):.0f})\\fnInter Display ExtraBold\\fs{fs}\\fsp-6\\1c{col}{SH14}\\fscx125\\fscy125\\t(0,140,\\fscx100\\fscy100)\\fad(60,200)}}{txt_}")
+_d=min(c53+570,1500); _i=min(c53+380,_d-160); _c=min(c53+190,_i-160)   # yığın alttan, çakışmasız (güvenli alan)
+for t_,yy,fs,col,txt_ in [(cok[0],_c,150,WHITE,'çok'),(ilg[0],_i,240,ORANGE,'ilginç'),(deg[0],_d,150,WHITE,'değil mi?')]:
+    ev.append(f"Dialogue: 3,{ts(t_)},{ts(g14b)},Base,,0,0,0,,{{\\an5\\pos({SCX},{yy:.0f})\\fnInter Display ExtraBold\\fs{fs}\\fsp-6\\1c{col}{SH14}\\fscx125\\fscy125\\t(0,140,\\fscx100\\fscy100)\\fad(60,200)}}{txt_}")
 
 # ---- Başlıklar: numara yukarıdan düşer, satırlar aşağıdan kayar, tık sesiyle "beliriverir"
 SEC_FIRST={1:'5',2:'10a',3:'14r',4:'21',5:'29',6:'36',7:'42a',8:'48'}

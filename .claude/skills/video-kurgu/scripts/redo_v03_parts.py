@@ -1,12 +1,12 @@
 import sys,subprocess
-sys.argv=['parts.py','out/FULL_v13.mp4','vo/outro1.wav','vo/intro2.wav']
+sys.argv=['parts.py','out/FULL_v15.mp4','vo/outro1.wav','vo/intro2.wav']
 src=open('/tmp/claude-0/s/797914534803/scratchpad/ai/code/parts.py').read().split("if __name__=='__main__':")[0]
 exec(src)
 voice_card('intro2',V_IN2,2,P1_END)
 run(['ffmpeg','-v','error','-y','-i','am/close_m.wav','-af','adelay=450|450,apad=whole_dur=14.33','-ar','48000','-ac','2','closing/close_voice.wav'])
 T0,T1=93.914,183.64; F0,F1=189.945,191.17
-run(['ffmpeg','-v','error','-y','-ss',str(T0),'-t',str(round(T1-T0,3)),'-i','out/FULL_v13.mp4','-i','closing/gfx.mp4','-i','closing/close_voice.wav',
- '-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','kaba_rt.mov','-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','out/FULL_v13.mp4',
+run(['ffmpeg','-v','error','-y','-ss',str(T0),'-t',str(round(T1-T0,3)),'-i','out/FULL_v15.mp4','-i','closing/gfx.mp4','-i','closing/close_voice.wav',
+ '-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','kaba_rt.mov','-ss',str(F0),'-t',str(round(F1-F0,3)),'-i','out/FULL_v15.mp4',
  '-loop','1','-t',str(round(F1-F0+0.6,3)),'-i','closing/onemli.png','-filter_complex',
  f"[0:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[v0];[0:a]asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={round(T1-T0-0.05,3)}:d=0.05[a0];"
  "[1:v]setpts=PTS-STARTPTS,fps=30,format=yuv420p[v1];[2:a]asetpts=PTS-STARTPTS[a1];"
