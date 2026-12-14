@@ -119,7 +119,7 @@ def RZ_EMIT(items,a_end,big_key_pop=True):
 def zone(t0,t1,title_on=False,pid=None):
     pid=pid or pid_at((t0+t1)/2); f=FP.get(pid,[1000,900,200,600,350])
     x0=max(f[3]+40,560); W=SR-22-x0   # pop %110 + gölge payı
-    top=650 if title_on else ST_+24
+    top=ST_+24
     bot=min(f[0]+60,SYL-50)   # satır aşağıdan kayarak gelir: 850 sınırını geçmesin
     return x0,W,top,bot
 u1=uw('1'); Q_END=ustart('2')+0.15
@@ -146,10 +146,11 @@ for n_,uid in SEC_FIRST.items():
     a=ustart(uid)+0.10; b=a+2.6
     num,title=TITLES[n_-1].split(' ',1); num=num.lstrip('0') or '0'
     TT.append((n_,round(a,2),title))
-    FS=96; LH=82
+    FS=88; LH=76
     NW=width(num,'x',340)+30
-    TX=int(SL+NW+28); L=wrap(title,FS,SR-TX,'x')
-    top=ST_+20; mid=top+LH*max(3,len(L))/2
+    TX=int(SL+NW+28); L=wrap(title,FS,SRL-TX-10,'x')
+    # yüze yazı gelmez (Aysun): başlık çenenin altında, göbek hizasında; güvenli alan içinde
+    blockh=max(280,LH*len(L)); top=int(min(chin(a+0.3)+130,SB-60-blockh)); mid=top+blockh/2
     NB="\\fnInter Display ExtraBold\\b0\\fs340\\fsp-10\\shad0"
     OUT=f"\\t({int((b-a)*1000)-170},{int((b-a)*1000)},\\alpha&HFF&)"
     D=170
@@ -157,8 +158,8 @@ for n_,uid in SEC_FIRST.items():
     ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({SL},{mid-60:.0f},{SL},{mid:.0f},0,{D}){NB}\\bord5\\3c&H00FFFFFF&\\1c&H002A5DE8&\\alpha&HFF&\\t(0,90,\\alpha&H00&){OUT}}}{num}")
     for n2,l in enumerate(L):
         yy=top+LH*n2+LH/2; dl=30*n2
-        ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({TX+4},{yy+6+120:.0f},{TX+4},{yy+6:.0f},{dl},{dl+D})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H000000&\\blur10\\bord0\\shad0\\alpha&HFF&\\t({dl},{dl+90},\\alpha&H48&){OUT}}}{l}")
-        ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({TX},{yy+120:.0f},{TX},{yy:.0f},{dl},{dl+D})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H00FFFFFF&\\bord0\\shad0\\alpha&HFF&\\t({dl},{dl+90},\\alpha&H00&){OUT}}}{l}")
+        ev.append(f"Dialogue: 6,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({TX+4},{yy+6+40:.0f},{TX+4},{yy+6:.0f},{dl},{dl+D})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H000000&\\blur10\\bord0\\shad0\\alpha&HFF&\\t({dl},{dl+90},\\alpha&H48&){OUT}}}{l}")
+        ev.append(f"Dialogue: 7,{ts(a)},{ts(b)},Base,,0,0,0,,{{\\an4\\move({TX},{yy+40:.0f},{TX},{yy:.0f},{dl},{dl+D})\\fnInter Display ExtraBold\\b0\\fs{FS}\\fsp-4\\1c&H00FFFFFF&\\bord0\\shad0\\alpha&HFF&\\t({dl},{dl+90},\\alpha&H00&){OUT}}}{l}")
     ev_sfx.append(('title',a+0.17-0.21))
 
 # ---- Veri grafikleri: krem kart üzerinde sade, ölçekli grafik (göbek hizası)
@@ -172,7 +173,7 @@ def rect(w,h): return f"m 0 0 l {w} 0 {w} {h} 0 {h}"
 CHTOP=[]; CH=[]   # (a,b) grafikler: altyazı gizlenir
 def T(lay,a,b,tags,txt): ev.append(f"Dialogue: {lay},{ts(a)},{ts(b)},Base,,0,0,0,,{{{tags}}}{txt}")
 def panel(a,b,h,head):
-    top=int(min(chin(a+0.3)+100,SB-50-h)); X0=SL; W=SRL-SL-12; CHTOP.append(top+h)
+    top=int(min(chin(a+0.3)+100,SB-10-h)); X0=SL; W=SRL-SL-12; CHTOP.append(top+h)
     FO="\\fad(160,200)"
     T(3,a,b,f"\\an7\\pos({X0+6},{top+14})\\p1\\bord0\\shad0\\1c&H000000&\\1a&HB0&\\blur24{FO}",rr(W,h)+"{\\p0}")
     T(4,a,b,f"\\an7\\move({X0},{top+18},{X0},{top},0,200)\\p1\\bord0\\shad0\\1c{CREAMP}\\1a&H5A&{FO}",rr(W,h)+"{\\p0}")
@@ -188,8 +189,8 @@ def bigcap(a,b,x,top,big,cap):
     for j,l in enumerate(L): txt(a,b,x,top+206+j*48,l,40,INK,'b',7,260)
 def slope(a,b,head,v0,v1,lab0,lab1,big,cap,series=None):
     """endeks/eğim grafiği: önceki 12 ay -> son 12 ay; y ekseni 0'dan başlar"""
-    h=590; X0,top,W,FO=panel(a,b,h,head)
-    gx0,gx1=X0+150,X0+W-270; gy0=top+h-70; gH=230
+    h=520; X0,top,W,FO=panel(a,b,h,head)
+    gx0,gx1=X0+150,X0+W-270; gy0=top+h-62; gH=170
     series=series or [(v0,v1,ORANGE,lab0,lab1)]
     vmax=max(max(s[0],s[1]) for s in series)
     T(5,a,b,f"\\an7\\pos({gx0-40},{gy0})\\p1\\bord0\\shad0\\1c{LGREY}{FO}",rect(gx1-gx0+80,3)+"{\\p0}")
@@ -253,7 +254,7 @@ def rounded(f,r=22):
     im=Image.open(f).convert('RGBA'); im=im.resize((600,round(im.height*600/im.width)))
     m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,im.width-1,im.height-1),r*2,fill=255); im.putalpha(m); im.save(o); return o
 def side(a,b,img=None,vid=None,vss=0,src='',w=300,cy=640,ar=None,k='S',y_top=None):
-    h=w/(ar if ar else ar_of(img)); cy=min(max(cy,ST_+20+h/2),SYL-10-h/2) if h<SYL-ST_-30 else cy
+    w=min(w,260) if k=='V' else w; h=w/(ar if ar else ar_of(img)); cy=min(max(cy,ST_+20+h/2),SYL-80-h/2) if h<SYL-ST_-90 else cy
     rgt=SR if cy+h/2<=SYL else SRL
     g=dict(k=k,a=a,b=b,w=w,cx=int(rgt-w/2),cy=int(cy),src=src,nocur=True)
     if img: g['img']=img
@@ -304,13 +305,13 @@ def src_pos(g):
     h=g['w']/(g['ar'] if g.get('ar') else ar_of(g['img'])) if (g.get('ar') or g.get('img')) else 0
     if g['k']=='F': return (SCX,SB-30,5,SRL-SL)
     if g.get('belly'): return (SCX,int(min(g['cy']+h/2+22,SB-40)),5,SRL-SL)
-    return (int(g['cx']+g['w']/2),int(g['cy']+h/2+18),9,max(g['w']+60,300))
+    return (int(g['cx']+g['w']/2),int(g['cy']+h/2+14),9,g['w']+20)
 def source(a,b,text,pos): SRCS.append([a,b,text,pos])
 for g in G:
     if g.get('src'): source(g['a']+(0 if g.get('nocur') else 0.45),g['b'],g['src'],src_pos(g))
 _pl=[g for g in G if g['k']=='P']; _pg=max(_pl,key=lambda g:g['cy'])
 source(PR[0][0],PB,PR_SRC,src_pos(_pg))
-for (a,b),pt in zip(CH,CHTOP): source(a,b,"Kaynak: Brandwatch, Digital Marketing Trends 2027",(SCX,int(min(pt+22,SB-40)),5,SRL-SL))
+for (a,b),pt in []: source(a,b,"Kaynak: Brandwatch, Digital Marketing Trends 2027",(SCX,int(min(pt+22,SB-40)),5,SRL-SL))
 SRCS.sort(key=lambda r:r[0])
 merged=[]
 for a,b,t,pos in SRCS:
@@ -416,14 +417,14 @@ for a,b,keys in BLUR:
         k_=1 if any(low(w).strip('?!.,').startswith(tuple(keys)) for w in txt.split()) else 0
         lines.append((txt,t,k_)); i=j
     _,h=layout(lines,SL+10,SRL-SL-30,0,EM,hi=200)
-    items,_=layout(lines,SL+10,SRL-SL-30,int(930-h/2),EM,hi=200)
+    items,_=layout(lines,SL+10,SRL-SL-30,int(max(ST_+30,600-h/2)),EM,hi=200)   # başlık göbekte: blur yazısı üstte
     RZ_EMIT(items,b)
     ev_sfx.append(('whoosh',a-0.12))
     print('BLUR',round(a,2),round(b,2),[(it[0],it[1]) for it in items])
 
 # ---- altyazılar (göbek hizası, büyük)
 def subtitles():
-    NOSHOW=[EVT['q'],(g14a,g14b),(ustart('29')-0.02,ustart('29')-0.01)]+[(a,b) for a,b,_ in BLUR]+[(g['a'],g['b']) for g in G if g['k']=='F']+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
+    NOSHOW=[(a_,a_+2.6) for _,a_,_ in TT]+[EVT['q'],(g14a,g14b),(ustart('29')-0.02,ustart('29')-0.01)]+[(a,b) for a,b,_ in BLUR]+[(g['a'],g['b']) for g in G if g['k']=='F']+CH+[((g['a']+(0 if g.get('nocur') else 0.45)),g['b']) for g in G if g.get('belly')]
     def hidden(t): return any(a-0.05<=t<b for a,b in NOSHOW)
     words=[m for m in M if not hidden(m[0]) and id(m) not in RZSET and id(m) not in BLURSET]
     cl=[];cur=[]
