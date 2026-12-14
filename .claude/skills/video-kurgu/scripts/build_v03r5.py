@@ -507,7 +507,15 @@ for g in G:
     if g.get('belly') or g.get('cx',540)<700: continue
     for a,b in RZ_SPANS:
         if g['a']<a<g['b']: g['b']=a-0.02
-json.dump(dict(MUTE=[],BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
+# ---- SORU ANLARINDA ÇARPICI YAKINLAŞMA (Aysun): iki kademe, yüz merkezli, sonunda kesme gibi geri döner; her kademede swish vuruşu
+ZOOM=[]
+def zoom(a,b,steps,pid):
+    f=FP[pid]; px=int((f[2]+f[3])/2); py=int((f[4]+f[1])/2)
+    ZOOM.append(dict(a=round(a,3),b=round(b,3),steps=[(round(t,3),z) for t,z in steps],px=px,py=py))
+    for t,z in steps: ev_sfx.append(('zoom',t-0.06))
+zoom(98.66,100.36,[(98.66,1.12),(99.56,1.25)],'30')     # "Peki ürün geliştirme süreçlerimizde"
+zoom(179.92,180.95,[(179.92,1.12),(180.46,1.25)],'53b')  # "çok ilginç değil mi?"
+json.dump(dict(ZOOM=ZOOM,MUTE=[],BLUR=[(a,b) for a,b,_ in BLUR],SFX=sorted(ev_sfx,key=lambda x:x[1]),FX=FX,G=G,g14=[g14a,g14b],TOT=TOT,TT=TT),open(A+'events.json','w'),indent=0)
 print('TOT',round(TOT,2))
 for n,a,t in TT: print('başlık',n,a,t)
 print('FX',FX); print('SFX',ev_sfx)

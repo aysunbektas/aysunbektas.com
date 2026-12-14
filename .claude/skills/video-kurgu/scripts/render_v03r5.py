@@ -22,7 +22,7 @@ def key(space=False):
     y[d:]+=r
     return y/np.abs(y).max()
 for k,t in E['SFX']:
-    if k=='title': continue  # başlık sesi sonradan, seçilen alternatifle eklenir
+    if k in ('title','zoom'): continue  # başlık sesi sonradan, seçilen alternatifle eklenir
     if k in ('key','space'):
         x=key(k=='space')*(0.32*rng.uniform(0.8,1.0))
     else:
@@ -37,6 +37,10 @@ tm=np.zeros(int((E['TOT']+2)*sr)); tx,_=sf.read(A+'sfx/opt/2_daktilo_zili_lv.wav
 if tx.ndim>1: tx=tx.mean(1)
 for k,t in E['SFX']:
     if k=='title': i=int(max(0,t)*sr); tm[i:i+len(tx)]+=tx[:len(tm)-i]
+zx,_=sf.read(A+'sfx/opt/5_swish_vurus_lv.wav')
+if zx.ndim>1: zx=zx.mean(1)
+for k,t in E['SFX']:
+    if k=='zoom': i=int(max(0,t)*sr); tm[i:i+len(zx)]+=0.8*zx[:len(tm)-i]
 sf.write(A+'titles.wav',tm,sr)
 # yuvarlak köşe maskesi (video kartları)
 def mask(w,h,r=18):
@@ -47,6 +51,15 @@ cmd=['ffmpeg','-nostdin','-v','error','-y','-i',A+'kaba_rt.mov']
 fc=[]; ins=1; base='0:v'; k=0
 fc.append(f"[{base}]null[b0]")
 base='b0'
+# soru anlarında yakınlaşma: aynı anın büyütülmüş kopyası tam kare bindirilir (yazı/kartlar üstte kalır)
+for j,Z in enumerate(E.get('ZOOM',[])):
+    a,b=Z['a'],Z['b']; px,py=Z['px'],Z['py']
+    cmd+=['-ss',str(a),'-t',str(round(b-a,3)),'-i',A+'kaba_rt.mov']
+    ze='1'
+    for t0,z in Z['steps']:
+        tt=round(t0-a,3); ze=f"if(gte(t,{tt}),{z}-({z}-({ze}))*pow(1-min(1,(t-{tt})/0.13),3),{ze})"
+    fc.append(f"[{ins}:v]setpts=PTS-STARTPTS,scale=w='trunc(1080*({ze})/2)*2':h=-2:eval=frame,setpts=PTS+{a}/TB[zm{j}];[{base}][zm{j}]overlay=x='{px}-{px}*w/1080':y='{py}-{py}*h/1920':enable='between(t,{a},{b})':eof_action=pass[zo{j}]")
+    ins+=1; base=f'zo{j}'
 # bakış kapatma: bulanık + koyulaştırılmış kopya, 0,15 sn yumuşak geçişle
 for j,(a,b) in enumerate(E.get('BLUR',[])):
     cmd+=['-ss',str(a-0.1),'-t',str(round(b-a+0.2,3)),'-i',A+'kaba_rt.mov']
