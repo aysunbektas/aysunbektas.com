@@ -85,6 +85,7 @@ Aysun'un en beğendiği stil: **son bölümdeki gibi sıkı, akıcı, hızlı am
 - **Tam ekran b-roll üstünde alt altyazı gösterilmez** (videonun kendi yazısıyla çakışıyor).
 
 - **Ses "tok" olmalı (Aysun, Part 2 v7):** zincir (`chain.txt` 3,3 kHz +9,5 / 7 kHz rafı +6) sesi ince-parlak bırakıyordu. Finalde tüm ses (kartlar dahil) `scripts/tok.txt` EQ'sundan geçer: 150 Hz +2,5, 280 Hz +1,5, 3,3 kHz −3, 7 kHz rafı −2, hafif kompresör; ardından iki geçişli loudnorm −14. (Ölçüm: 80–160 Hz bandı +3 dB, 2,5–5 kHz −1 dB.)
+  - **DÜZELTME (Part 2 v14, Aysun: "boğuk olmuş yine ses"):** 3,3 kHz −3 ve 7 kHz rafı −2 netlik bandını (2,5–5 kHz) ham sese göre ≈2,6 dB düşürüp sesi boğuklaştırdı. Tokluk tizi kısarak DEĞİL, gövdeyi verip çamuru alarak sağlanır. Geçerli EQ `scripts/tok2.txt`: highpass 70, 140 Hz +2, 380 Hz −2,5, 3 kHz +2, 6,5 kHz −2 (s/ş), 10 kHz rafı +0,5, hafif kompresör. Kural: final EQ 2,5–5 kHz bandını ham sesin altına indiremez (`bands.py` ile ölç); giriş kartının HF tabanı ≤ −70 dB kalmalı.
 
 - **Hızlandırılan / telefonla kaydedilen ses (köprü kartları):** hızlandırma + tok EQ hışırtıyı ve s/ş keskinliğini öne çıkarır (Aysun, Part 2 girişi: "girişte hışırtı var"). Bu seslere `afftdn=nr=14:nf=-48:tn=1, deesser=i=0.45, highshelf 8k −3, lowpass 12k` uygulanır; kelime araları HF tabanı ölçülür (hedef ≤ −70 dB). Hızlandırma kesmesiz `atempo` ile; açılış cümlesi (hook) en fazla ×1,03, gerisi ×1,15'e kadar.
 

@@ -19,7 +19,7 @@ run(['ffmpeg','-v','error','-y','-i','parts/intro2f.mp4','-i','parts/s2_new.mp4'
 print('P2DONE')
 # Aysun: "ses daha tok olmalı" → tüm Part 2 (kart + gövde + kapanış) aynı tok EQ, iki geçişli loudnorm
 import json as _j,re as _re
-TOK=open('code/tok.txt').read().strip()
+TOK=open('code/tok2.txt').read().strip()
 m=subprocess.run(['ffmpeg','-hide_banner','-i','out/Video03_Part2_v14_pre.mp4','-af',TOK+',loudnorm=I=-14:TP=-1.5:LRA=8:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 J=_j.loads(m[m.rindex('{'):m.rindex('}')+1])
 LN=f"loudnorm=I=-14:TP=-1.5:LRA=8:measured_I={J['input_i']}:measured_TP={J['input_tp']}:measured_LRA={J['input_lra']}:measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true"
