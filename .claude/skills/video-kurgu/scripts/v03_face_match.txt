@@ -1,0 +1,1 @@
+highpass=f=90,equalizer=f=170:t=q:w=1.0:g=-7,equalizer=f=1800:t=q:w=1.2:g=2.5,equalizer=f=3500:t=q:w=1.2:g=4,equalizer=f=6500:t=q:w=1.4:g=2.5,volume=3dB
