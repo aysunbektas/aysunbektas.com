@@ -183,6 +183,7 @@ Aysun'a yalnızca bu kontrolden geçmiş versiyon gönderilir; şüpheli noktala
 - **Başlık:** Aysun verir. Kısa, merak uyandıran, rakam varsa rakamlı (ör. "Bir reklamı / 630 milyon kişi, / gönüllü paylaştı.").
 - **Logo:** Gerçek logo dosyası **beyaz tek renk**, küçük (≈250 px), yazının hemen üstünde etiket gibi.
 - **Yerleşim:** Yazı yüze binmez. Yaslanmış karelerde çenenin altına, yakın çekimlerde başın üstüne yerleşir. Profil ızgarasındaki 3:4 kırpımda (y 240–1680) kesilmez. Her kare için ortalı ve sola yaslı versiyon verilir; Claude'un önerisi sola yaslı.
+- **Yüz rötuşu (Aysun, Part 2 kapak: "yüzümü hafif düzelt"):** kapak karesine `scripts/kapak_yuz_rotus.py` uygulanır — yalnız yüz (göz, kaş, dudak hariç), doku korunarak yumuşatma (%55, gözenek %45 geri), göz altı +%7 aydınlatma, parlama azaltma. Önce/sonra yakın çekimi kontrol edilir; plastik görünüm yok.
 - **Görüntü:** Pozlama hafif kısılır (×0.9). Yalnızca yazının arkası yumuşakça karartılır. Videodaki renk ayarı ve rötuş uygulanmış kare kullanılır.
 - **Teslim:** 1080x1920 JPG (kalite 95). Ayrıca karşılaştırma önizlemesi ve 3:4 ızgara önizlemesi. Kod: `scripts/kapak.py`.
 

@@ -33,4 +33,4 @@ def cover(src,out,bottom=1560,exp=0.92):
     base.convert('RGB').save(out,quality=95); print(out,'fs',fs,'çene',int(chin),'yazı',int(top),'-',bottom)
 if __name__=='__main__':
     K=A+'kapak/'
-    for i in (1,2,5): cover(K+f'p2_aday2_{i}.jpg',K+f'Part2_kapak_aday{i}.jpg')
+    for i in (1,2,5): cover(K+f'p2_aday2_{i}_rt.jpg',K+f'Part2_kapak_aday{i}.jpg')
