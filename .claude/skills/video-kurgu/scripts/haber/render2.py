@@ -2,7 +2,7 @@
 import json, subprocess, sys, re, difflib, numpy as np, soundfile as sf
 from PIL import ImageFont, Image, ImageDraw, ImageFilter
 W='/home/user/work/coca'; OUT=W+'/out'; SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets'
-C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; VSRC=OUT+'/video_bt.mp4'
+C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; RAW='raw' in sys.argv; VSRC=OUT+('/video_ham_raw.mp4' if RAW else '/video_bt.mp4')
 TL=json.load(open(OUT+'/timeline.json')); L={p['label']:p for p in TL}
 TOT=TL[-1]['T1']+C.get('tail',0.0)
 FD='/usr/share/fonts/opentype/inter/'
@@ -154,7 +154,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """+"\n".join(ev)+"\n"
 open(OUT+'/alt2.ass','w').write(ass)
 # ---------- video katmanları
-cmd=['ffmpeg','-nostdin','-v','error','-y','-i',VSRC,'-i',OUT+'/ses_ham.wav']
+cmd=['ffmpeg','-nostdin','-v','error','-y','-i',VSRC,'-i',OUT+('/ses_raw.wav' if RAW else '/ses_ham.wav')]
 GR=open(OUT+'/grade.txt').read().strip() or 'null'
 fc=[f"[0:v]{GR}[gr]"];base='gr';ins=2;k=0
 for kind,a,b in VF:   # G8: arkada sen, bulanık ve karartılmış
@@ -208,7 +208,7 @@ PG=C.get('post_gain',[])
 if PG:
     seg='+'.join(f"between(t,{a:.2f},{b:.2f}-0.0001)*({ga}+({gb}-({ga}))*(t-{a:.2f})/{max(b-a,1e-3):.3f})" for (a,ga),(b,gb) in zip(PG,PG[1:]))
     LN+=f",volume='pow(10,({seg})/20)':eval=frame,alimiter=limit=0.84:attack=2:release=60:level=false"
-fc.append("[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
+fc.append('[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a]' if RAW else "[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
 q=['-crf','24','-preset','veryfast'] if PREV else ['-crf','18','-preset','medium']
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-t',f'{TOT:.3f}','-c:v','libx264',*q,'-r','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',f'{OUT}/{TAG}.mp4']
 subprocess.run(cmd,check=True)
