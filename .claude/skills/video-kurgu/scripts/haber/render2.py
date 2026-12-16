@@ -1,7 +1,7 @@
 # v2: kelime kelime biriken kalın altyazı (masada), büyük rakamlar (G8 + baş üstü), masada dönen dünya, şeritli seri başlığı, tok ses
 import json, subprocess, sys, re, difflib, numpy as np, soundfile as sf
 from PIL import ImageFont, Image, ImageDraw, ImageFilter
-W='/home/user/work/coca'; OUT=W+'/out'; SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets'
+W='/home/user/work/coca'; OUT=W+'/'+json.load(open(sys.argv[1])).get('out','out'); SK='/home/user/aysunbektas.com/.claude/skills/video-kurgu/assets'
 C=json.load(open(sys.argv[1])); TAG=sys.argv[2]; PREV='prev' in sys.argv; RAW='raw' in sys.argv; VSRC=OUT+('/video_ham_raw.mp4' if RAW else '/video_bt.mp4')
 TL=json.load(open(OUT+'/timeline.json')); L={p['label']:p for p in TL}
 TOT=TL[-1]['T1']+C.get('tail',0.0)
@@ -11,7 +11,7 @@ def ts(t): t=max(t,0); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f
 WJ=OUT+'/ww.json'
 if 'retr' in sys.argv or not __import__('os').path.exists(WJ):
     from faster_whisper import WhisperModel
-    a,sr=sf.read(OUT+'/ses_ham.wav'); a=np.interp(np.arange(0,len(a),sr/16000),np.arange(len(a)),a).astype(np.float32)
+    a,sr=sf.read(OUT+('/ses_raw.wav' if RAW else '/ses_ham.wav')); a=np.interp(np.arange(0,len(a),sr/16000),np.arange(len(a)),a).astype(np.float32)
     m=WhisperModel('mobiuslabsgmbh/faster-whisper-large-v3-turbo',device='cpu',compute_type='int8',cpu_threads=4)
     segs,_=m.transcribe(a,language='tr',word_timestamps=True,beam_size=5,condition_on_previous_text=False)
     json.dump([[w.start,w.end,w.word.strip()] for s in segs for w in s.words],open(WJ,'w'),ensure_ascii=False)
@@ -114,7 +114,7 @@ OV=[]   # (dosya, başlangıç, x, y)
 tt=C.get('title')
 if tt:
     a=L[tt['label']]['T0']+tt['off']; b=L[tt['label']]['T1']+tt['ext']
-    f,_=broll.title(OUT+'/title.mov',b-a); OV.append((f,a,0,tt.get('y',40))); SFX.append(['whoosh',a-0.1])
+    f,_=broll.title(OUT+'/title.mov',b-a,width=tt.get('width',980)); OV.append((f,a,0,tt.get('y',40))); SFX.append(['whoosh',a-0.1])
 for st in C.get('stills',[]):
     a=wt(st['label'],st['word'])-st.get('pre',0.08); b=(L[st['to']]['T1']+st.get('post',0.1)) if 'to' in st else a+st['dur']
     if st['type']=='full':
@@ -122,6 +122,16 @@ for st in C.get('stills',[]):
     else:
         f,(w,h)=broll.card(st['src'],OUT+f"/st_{st['label']}.mov",b-a,width=st.get('width',820),credit=st.get('credit'))
         OV.append((f,a,(1080-w)//2,st.get('bottom',1478)-h)); SFX.append(['pop',a-0.02])
+for ph in C.get('photos',[]):
+    a=wt(ph['label'],ph['word'])-0.06; b=(L[ph['to']]['T1']+ph.get('post',0.05))
+    its=[]
+    for it in ph['items']:
+        it=dict(it); it['t0']=max(0.0,wt(it['label'],it['word'])-0.06-a) if 'word' in it else 0.0; its.append(it)
+    fn=OUT+f"/ph_{ph['label']}.mov"
+    if ph['mode']=='slides': broll.photo_slides(fn,b-a,its)
+    else: broll.polaroids(fn,b-a,its)
+    OV.append((fn,a,0,0))
+    if ph.get('credit'): ev.append(f"Dialogue: 1,{ts(a+0.1)},{ts(b)},Cred,,0,0,0,,{{\\an8\\pos(540,{ph.get('cy',230)})\\fad(150,150)}}{ph['credit']}")
 CL=[]
 for cl in C.get('clips',[]):
     if 'word' in cl: a=wt(cl['label'],cl['word'])-0.08; b=L[cl['to']]['T1']+cl.get('post',0.1)
@@ -201,13 +211,14 @@ DK=''.join(f",volume='1-{1-10**(g/20):.3f}*clip((t-{a:.2f})/0.08,0,1)*clip(({b:.
 AG=f"aformat=sample_rates=48000:channel_layouts=stereo,{CH}{DK}[vo];[FX]aformat=sample_rates=48000:channel_layouts=stereo[fx];[vo][fx]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOT-0.35:.2f}:d=0.35"
 # 1. geçiş: ölç (sabit kazanç için)
 import re as _re
-r=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',OUT+'/ses_ham.wav','-i',OUT+'/sfx.wav','-filter_complex','[0:a]'+AG.replace('[FX]','[1:a]')+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
-M=json.loads(r[r.rindex('{'):r.rindex('}')+1])
-LN=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={M['input_i']}:measured_TP={M['input_tp']}:measured_LRA={M['input_lra']}:measured_thresh={M['input_thresh']}:offset={M['target_offset']}:linear=true"
-PG=C.get('post_gain',[])
-if PG:
-    seg='+'.join(f"between(t,{a:.2f},{b:.2f}-0.0001)*({ga}+({gb}-({ga}))*(t-{a:.2f})/{max(b-a,1e-3):.3f})" for (a,ga),(b,gb) in zip(PG,PG[1:]))
-    LN+=f",volume='pow(10,({seg})/20)':eval=frame,alimiter=limit=0.84:attack=2:release=60:level=false"
+if not RAW:
+    r=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',OUT+'/ses_ham.wav','-i',OUT+'/sfx.wav','-filter_complex','[0:a]'+AG.replace('[FX]','[1:a]')+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+    M=json.loads(r[r.rindex('{'):r.rindex('}')+1])
+    LN=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={M['input_i']}:measured_TP={M['input_tp']}:measured_LRA={M['input_lra']}:measured_thresh={M['input_thresh']}:offset={M['target_offset']}:linear=true"
+    PG=C.get('post_gain',[])
+    if PG:
+        seg='+'.join(f"between(t,{a:.2f},{b:.2f}-0.0001)*({ga}+({gb}-({ga}))*(t-{a:.2f})/{max(b-a,1e-3):.3f})" for (a,ga),(b,gb) in zip(PG,PG[1:]))
+        LN+=f",volume='pow(10,({seg})/20)':eval=frame,alimiter=limit=0.84:attack=2:release=60:level=false"
 fc.append('[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a]' if RAW else "[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
 q=['-crf','24','-preset','veryfast'] if PREV else ['-crf','18','-preset','medium']
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-t',f'{TOT:.3f}','-c:v','libx264',*q,'-r','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',f'{OUT}/{TAG}.mp4']

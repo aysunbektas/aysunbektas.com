@@ -85,3 +85,64 @@ def card(src, out, dur, width=900, credit=None, radius=34):
             al=np.asarray(fr).copy(); al[...,3]=(al[...,3]*max(a,0)).astype(np.uint8)
             yield Image.fromarray(al)
     return write(frames(),N,W,H,out),(W,H)
+
+def _cover(im, W, H, box=None):
+    if box: x0,y0,x1,y1=box; im=im.crop((int(x0*im.width),int(y0*im.height),int(x1*im.width),int(y1*im.height)))
+    s=max(W/im.width,H/im.height); im=im.resize((math.ceil(im.width*s),math.ceil(im.height*s)),Image.LANCZOS)
+    l=(im.width-W)//2; t=(im.height-H)//2; return im.crop((l,t,l+W,t+H))
+
+def photo_slides(out, dur, items, cw=1000, ch=760, cy=720, radius=30):
+    """Tam ekran fotoğraf akışı: arkada aynı fotoğrafın bulanık hali, önde Ken Burns ile yaklaşan kart; kartlar yukarı kayarak değişir"""
+    W,H=1080,1920; N=int(dur*FPS)
+    P=[]
+    for it in items:
+        im=Image.open(it['src']).convert('RGB')
+        bg=_cover(im,W,H).filter(ImageFilter.GaussianBlur(38)); bg=Image.blend(bg,Image.new('RGB',(W,H),(0,0,0)),0.38)
+        big=_cover(im,int(cw*1.12),int(ch*1.12),it.get('box'))
+        P.append((it['t0'],bg,big))
+    m=Image.new('L',(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),radius,fill=255)
+    sh=Image.new('RGBA',(cw+80,ch+80),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((40,54,40+cw,54+ch),radius,fill=(0,0,0,150)); sh=sh.filter(ImageFilter.GaussianBlur(18))
+    def card(big,z):
+        bw,bh=big.size; w=int(cw*(1.12-0.10*z)); h=int(ch*(1.12-0.10*z)); l=(bw-w)//2; t=(bh-h)//2
+        c=big.crop((l,t,l+w,t+h)).resize((cw,ch),Image.BILINEAR).convert('RGBA'); c.putalpha(m)
+        ImageDraw.Draw(c).rounded_rectangle((0,0,cw-1,ch-1),radius,outline=(255,255,255,240),width=6); return c
+    def frames():
+        for k in range(N):
+            t=k/FPS; i=max(j for j,p in enumerate(P) if p[0]<=t+1e-6)
+            t0=P[i][0]; t1=P[i+1][0] if i+1<len(P) else dur; z=(t-t0)/max(t1-t0,0.1)
+            e=ease((t-t0)/0.22) if i>0 else 1.0
+            fr=P[i][1].copy().convert('RGBA')
+            if i>0 and e<1: fr=Image.blend(P[i-1][1].convert('RGBA'),fr,e)
+            x=(W-cw)//2; y=cy-ch//2
+            if i>0 and e<1:   # önceki kart yerinde kalır, yenisi üstüne kayar
+                o=Image.new('RGBA',(W,H),(0,0,0,0)); o.alpha_composite(sh,(x-40,y-40)); o.alpha_composite(card(P[i-1][2],1.0),(x,y)); fr=Image.alpha_composite(fr,o)
+            c=card(P[i][2],z); yy=y+int(300*(1-e))
+            o=Image.new('RGBA',(W,H),(0,0,0,0)); o.alpha_composite(sh,(x-40,yy-40)); o.alpha_composite(c,(x,yy))
+            fr=Image.alpha_composite(fr,o)
+            a=int(255*min(1,t/0.16,(dur-t)/0.16)); fr.putalpha(a)
+            yield fr
+    return write(frames(),N,W,H,out)
+
+def polaroids(out, dur, items):
+    """Ekrana tek tek düşüp üst üste biriken polaroid fotoğraflar (şeffaf katman)"""
+    W,H=1080,1920; N=int(dur*FPS); PL=[]
+    for it in items:
+        w=it['w']; ph=int(w*it.get('ar',0.86)); b=20; bb=78
+        im=_cover(Image.open(it['src']).convert('RGB'),w,ph,it.get('box'))
+        card=Image.new('RGBA',(w+2*b,ph+b+bb),(250,248,243,255)); card.paste(im,(b,b))
+        pad=40; full=Image.new('RGBA',(card.width+2*pad,card.height+2*pad),(0,0,0,0))
+        s=Image.new('RGBA',full.size,(0,0,0,0)); ImageDraw.Draw(s).rectangle((pad+6,pad+14,pad+card.width+6,pad+card.height+14),fill=(0,0,0,130)); s=s.filter(ImageFilter.GaussianBlur(14))
+        full.alpha_composite(s); full.alpha_composite(card,(pad,pad)); PL.append((it,full))
+    def frames():
+        for k in range(N):
+            t=k/FPS; fr=Image.new('RGBA',(W,H),(0,0,0,0))
+            for it,full in PL:
+                if t<it['t0']: continue
+                u=(t-it['t0'])/0.32; e=back(u); sc=1.35-0.35*e if u<1 else 1.0
+                rot=it['rot']+(1-ease(u))*10+0.6*math.sin((t-it['t0'])*2.2)
+                im=full.resize((int(full.width*sc),int(full.height*sc)),Image.BILINEAR).rotate(rot,resample=Image.BICUBIC,expand=True)
+                if u<1: a=np.array(im); a[...,3]=(a[...,3]*min(1,u*2.5)).astype(np.uint8); im=Image.fromarray(a)
+                fr.alpha_composite(im,(int(it['cx']-im.width/2),int(it['cy']-im.height/2)))
+            if dur-t<0.25: a=np.array(fr); a[...,3]=(a[...,3]*max(0,(dur-t)/0.25)).astype(np.uint8); fr=Image.fromarray(a)
+            yield fr
+    return write(frames(),N,W,H,out)

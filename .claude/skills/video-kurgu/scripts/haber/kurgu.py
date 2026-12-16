@@ -1,7 +1,8 @@
 # Coca-Cola / Dünyadan Marka Haberleri kurgu motoru
 # cut.json -> parça videoları + ses zaman çizelgesi + altyazı + efektler -> final
 import json, subprocess, sys, os, numpy as np, soundfile as sf, re
-W='/home/user/work/coca'; OUT=W+'/out'; os.makedirs(OUT+'/pc',exist_ok=True); os.makedirs(OUT+'/pc_raw',exist_ok=True)
+W='/home/user/work/coca'; OUT=W+'/out';
+import json as _j; _C=_j.load(open(sys.argv[1])); OUT=W+'/'+_C.get('out','out'); os.makedirs(OUT+'/pc',exist_ok=True); os.makedirs(OUT+'/pc_raw',exist_ok=True)
 C=json.load(open(sys.argv[1])); TAG=sys.argv[2] if len(sys.argv)>2 else 'v1'
 P=C['pieces']; FPS=30; SR=48000
 RAW=os.environ.get('RAW')=='1'
@@ -9,7 +10,7 @@ COL="null" if RAW else "colorchannelmixer=rr=0.975:gg=0.995:bb=1.03,curves=all='
 fr=lambda x: round(x*FPS)/FPS
 # ---- zaman çizelgesi (ses), çerçeveye yuvarlanmış
 T=[0.0]
-for p in P: T.append(fr(T[-1]+(p['b']-p['a'])))
+for p in P: T.append(fr(T[-1]+(p['b']-p['a'])/p.get('speed',1.0)))
 for i,p in enumerate(P):
     p['T0'],p['T1']=T[i],T[i+1]; p['d']=T[i+1]-T[i]
     p['j']=p.get('j',0.0) if i>0 else 0.0
@@ -21,7 +22,15 @@ A,_=sf.read(W+'/a48.wav')
 buf=np.zeros(int((TOT+1)*SR))
 F=int(0.03*SR); ramp=0.5-0.5*np.cos(np.linspace(0,np.pi,F))
 for p in P:
-    x=A[int(p['a']*SR):int(p['a']*SR)+int(p['d']*SR)].copy()
+    sp=p.get('speed',1.0)
+    x=A[int(p['a']*SR):int(p['a']*SR)+int(p['d']*sp*SR)+SR//10].copy()
+    af=[]
+    if sp!=1.0: af.append(f'atempo={sp}')
+    if p.get('radio'): af.append("highpass=f=380,lowpass=f=3300,equalizer=f=1800:t=q:w=1:g=5,acompressor=threshold=-26dB:ratio=8:attack=2:release=60:makeup=8,asoftclip=type=hard:threshold=0.5")
+    if af:
+        sf.write(OUT+'/_p.wav',x,SR); subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',OUT+'/_p.wav','-af',','.join(af),'-ar',str(SR),'-ac','1',OUT+'/_q.wav'],check=True)
+        x,_=sf.read(OUT+'/_q.wav')
+    x=x[:int(p['d']*SR)].copy()
     # konuşma p90 -> -22 dB
     h=480; n=len(x)//h; e=20*np.log10(np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))+1e-9)
     g=np.clip(-22-np.percentile(e,90),-6,9)+p.get('gain',0); x*=10**(g/20)
@@ -34,7 +43,13 @@ for i,p in enumerate(P):
     jn=P[i+1]['j'] if i+1<len(P) else C.get('tail',0.0)
     v0=p['a']+p['j']; nfr=round((p['d']-p['j']+jn)*FPS)
     z=p.get('zoom',1.0); zy=p.get('zy',0.30)
-    vf=f"fps=30,"+(f"crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:(ih-ih/{z})*{zy},scale=1080:1920:flags=lanczos," if z!=1.0 else "")+COL+",setsar=1,format=yuv420p"
+    sp=p.get('speed',1.0)
+    pre=f"setpts=PTS/{sp}," if sp!=1.0 else ""
+    if p.get('bw'):
+        dd=(p['d']-p['j']+jn); z0=p.get('zoom',1.12)
+        pre+=f"scale=w='trunc(1080*({z0}+0.16*t/{dd:.3f})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.32,hue=s=0,eq=contrast=1.15:brightness=-0.02,"
+        z=1.0
+    vf=pre+f"fps=30,"+(f"crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:(ih-ih/{z})*{zy},scale=1080:1920:flags=lanczos," if z!=1.0 else "")+COL+",setsar=1,format=yuv420p"
     f=f"{OUT}/{'pc_raw' if RAW else 'pc'}/{i:02d}.mp4"; segs.append(f)
     key=f"{v0:.3f}|{nfr}|{vf}"
     if os.path.exists(f+'.key') and open(f+'.key').read()==key: continue
@@ -42,5 +57,5 @@ for i,p in enumerate(P):
     open(f+'.key','w').write(key)
 open(OUT+'/list_raw.txt' if RAW else OUT+'/list.txt','w').write(''.join(f"file '{s}'\n" for s in segs))
 subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',OUT+('/list_raw.txt' if RAW else '/list.txt'),'-c','copy',OUT+('/video_ham_raw.mp4' if RAW else '/video_ham.mp4')],check=True)
-RAW or json.dump([{k:p[k] for k in ('label','a','b','T0','T1','j')} for p in P],open(OUT+'/timeline.json','w'),ensure_ascii=False,indent=0)
+json.dump([{k:p[k] for k in ('label','a','b','T0','T1','j')} for p in P],open(OUT+'/timeline.json','w'),ensure_ascii=False,indent=0)
 print('süre',round(TOT,2))
