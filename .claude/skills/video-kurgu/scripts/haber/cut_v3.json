@@ -34,7 +34,8 @@
    "b": 261.25,
    "text": "Dünyadan Marka Haberleri'ne hoş geldiniz.",
    "zoom": 1.0,
-   "j": 0
+   "j": 0,
+   "radio": true
   },
   {
    "label": "S5a",
@@ -98,8 +99,7 @@
    "b": 379.5,
    "text": "Hatta sıraya bakın.",
    "zoom": 1.12,
-   "j": 0.2,
-   "radio": true
+   "j": 0.2
   },
   {
    "label": "S8b1",
