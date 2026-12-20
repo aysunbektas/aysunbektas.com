@@ -152,8 +152,16 @@
   {
    "label": "S12b",
    "a": 552.25,
+   "b": 554.17,
+   "text": "24 Kasım'da New York'un Times",
+   "zoom": 1.0,
+   "j": 0
+  },
+  {
+   "label": "S12c",
+   "a": 554.29,
    "b": 555.83,
-   "text": "24 Kasım'da New York'un Times Meydanı'nda çekilmiş.",
+   "text": "Meydanı'nda çekilmiş.",
    "zoom": 1.0,
    "j": 0
   },
