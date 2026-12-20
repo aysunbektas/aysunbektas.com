@@ -26,8 +26,9 @@ for p in P:
     x=A[int(p['a']*SR):int(p['a']*SR)+int(p['d']*sp*SR)+SR//10].copy()
     af=[]
     if sp!=1.0: af.append(f'atempo={sp}')
-    if C.get('voice') and not p.get('radio'): af.append(open(C['voice']).read().strip())
-    if p.get('radio'): af.append("highpass=f=380,lowpass=f=3300,equalizer=f=1800:t=q:w=1:g=5,acompressor=threshold=-26dB:ratio=8:attack=2:release=60:makeup=8,asoftclip=type=hard:threshold=0.5")
+    PLAIN=os.environ.get('PLAIN')=='1'
+    if C.get('voice') and not p.get('radio') and not PLAIN: af.append(open(C['voice']).read().strip())
+    if p.get('radio') and not PLAIN: af.append("highpass=f=380,lowpass=f=3300,equalizer=f=1800:t=q:w=1:g=5,acompressor=threshold=-26dB:ratio=8:attack=2:release=60:makeup=8,asoftclip=type=hard:threshold=0.5")
     if af:
         sf.write(OUT+'/_p.wav',x,SR); subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',OUT+'/_p.wav','-af',','.join(af),'-ar',str(SR),'-ac','1',OUT+'/_q.wav'],check=True)
         x,_=sf.read(OUT+'/_q.wav')
@@ -37,6 +38,7 @@ for p in P:
     g=np.clip(-22-np.percentile(e,90),-6,9)+p.get('gain',0); x*=10**(g/20)
     x[:F]*=ramp; x[-F:]*=ramp[::-1]
     i=int(p['T0']*SR); buf[i:i+len(x)]+=x
+if os.environ.get('PLAIN')=='1': sf.write(OUT+'/ses_plain.wav',buf[:int(TOT*SR)],SR); sys.exit()
 sf.write(OUT+('/ses_raw.wav' if RAW else '/ses_ham.wav'),buf[:int(TOT*SR)],SR)
 # ---- video parçaları: görüntü [a+j_i, b+j_{i+1}]
 segs=[]
