@@ -26,6 +26,7 @@ for p in P:
     x=A[int(p['a']*SR):int(p['a']*SR)+int(p['d']*sp*SR)+SR//10].copy()
     af=[]
     if sp!=1.0: af.append(f'atempo={sp}')
+    if C.get('voice') and not p.get('radio'): af.append(open(C['voice']).read().strip())
     if p.get('radio'): af.append("highpass=f=380,lowpass=f=3300,equalizer=f=1800:t=q:w=1:g=5,acompressor=threshold=-26dB:ratio=8:attack=2:release=60:makeup=8,asoftclip=type=hard:threshold=0.5")
     if af:
         sf.write(OUT+'/_p.wav',x,SR); subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',OUT+'/_p.wav','-af',','.join(af),'-ar',str(SR),'-ac','1',OUT+'/_q.wav'],check=True)

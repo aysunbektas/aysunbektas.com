@@ -555,5 +555,11 @@
     }
    ]
   }
- ]
+ ],
+ "hook": {
+  "png": "/home/user/work/coca/out3/hook.png",
+  "to": "S2",
+  "y": 190
+ },
+ "voice": "/home/user/work/tools/voice_chain.txt"
 }

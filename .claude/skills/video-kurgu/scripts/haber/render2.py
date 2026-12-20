@@ -122,6 +122,11 @@ for st in C.get('stills',[]):
     else:
         f,(w,h)=broll.card(st['src'],OUT+f"/st_{st['label']}.mov",b-a,width=st.get('width',820),credit=st.get('credit'))
         OV.append((f,a,(1080-w)//2,st.get('bottom',1478)-h)); SFX.append(['pop',a-0.02])
+hk=C.get('hook')
+if hk:
+    b=L[hk['to']]['T0']+L[hk['to']].get('j',0)-0.01; fn=OUT+'/hook.mov'
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-t',f'{b:.3f}','-r','30','-i',hk['png'],'-c:v','qtrle','-pix_fmt','argb',fn],check=True)
+    OV.append((fn,0.0,0,hk.get('y',190)))
 for ph in C.get('photos',[]):
     a=wt(ph['label'],ph['word'])-0.06; b=(L[ph['to']]['T1']+ph.get('post',0.05))
     its=[]
@@ -219,7 +224,15 @@ if not RAW:
     if PG:
         seg='+'.join(f"between(t,{a:.2f},{b:.2f}-0.0001)*({ga}+({gb}-({ga}))*(t-{a:.2f})/{max(b-a,1e-3):.3f})" for (a,ga),(b,gb) in zip(PG,PG[1:]))
         LN+=f",volume='pow(10,({seg})/20)':eval=frame,alimiter=limit=0.84:attack=2:release=60:level=false"
-fc.append('[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a]' if RAW else "[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
+VOICE='voice' in sys.argv
+if RAW and VOICE:
+    VC=CH.replace('afftdn=nr=6:nf=-50','afftdn=nr=10:nf=-48:tn=1')
+    VA=f"aformat=sample_rates=48000:channel_layouts=stereo,{VC},afade=t=out:st={TOT-0.35:.2f}:d=0.35"
+    r=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-i',OUT+'/ses_raw.wav','-af',VA+',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+    M=json.loads(r[r.rindex('{'):r.rindex('}')+1])
+    fc.append("[1:a]"+VA+f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={M['input_i']}:measured_TP={M['input_tp']}:measured_LRA={M['input_lra']}:measured_thresh={M['input_thresh']}:offset={M['target_offset']}:linear=true[a]")
+else:
+ fc.append('[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a]' if RAW else "[1:a]"+AG.replace('[FX]',f'[{ins}:a]')+","+LN+"[a]")
 q=['-crf','24','-preset','veryfast'] if PREV else ['-crf','18','-preset','medium']
 cmd+=['-filter_complex',';'.join(fc),'-map','[v]','-map','[a]','-t',f'{TOT:.3f}','-c:v','libx264',*q,'-r','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',f'{OUT}/{TAG}.mp4']
 subprocess.run(cmd,check=True)
