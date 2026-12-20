@@ -401,6 +401,23 @@
  ],
  "clips": [
   {
+   "label": "S1",
+   "word": "insanlar",
+   "to": "S1",
+   "post": 0.02,
+   "src": "/home/user/work/dl/ad/adweek_x.mp4",
+   "ss": 7.35,
+   "mode": "card",
+   "crop": [
+    0,
+    346,
+    720,
+    400
+   ],
+   "width": 900,
+   "credit": "Coca-Cola “Enjoy Joy” reklamı · via Adweek"
+  },
+  {
    "label": "S5a",
    "word": "kırmızı",
    "to": "S5b",

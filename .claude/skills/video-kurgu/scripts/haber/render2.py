@@ -144,9 +144,9 @@ for cl in C.get('clips',[]):
     CL.append((cl,a,b))
     if cl.get('mode')=='card':
         w=cl['width']; h=int(cl['crop'][3]*w/cl['crop'][2])//2*2; cl['wh']=(w,h); cl['xy']=((1080-w)//2,cl.get('bottom',1470)-h)
-        m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),32,fill=255); m.save(OUT+'/cardmask.png')
+        m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),32,fill=255); m.save(OUT+f"/cardmask_{cl['label']}.png")
         fr=Image.new('RGBA',(w+80,h+80),(0,0,0,0)); sh=Image.new('RGBA',fr.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((40,52,40+w,52+h),32,fill=(0,0,0,140)); sh=sh.filter(ImageFilter.GaussianBlur(16))
-        fr.alpha_composite(sh); Image.new('RGBA',(w,h)); ImageDraw.Draw(fr).rounded_rectangle((40,40,40+w-1,40+h-1),32,outline=(255,255,255,235),width=5); fr.save(OUT+'/cardframe.png')
+        fr.alpha_composite(sh); Image.new('RGBA',(w,h)); ImageDraw.Draw(fr).rounded_rectangle((40,40,40+w-1,40+h-1),32,outline=(255,255,255,235),width=5); fr.save(OUT+f"/cardframe_{cl['label']}.png")
         if cl.get('credit'): ev.append(f"Dialogue: 1,{ts(a+0.1)},{ts(b)},Cred,,0,0,0,,{{\\an3\\pos({cl['xy'][0]+w-20},{cl['xy'][1]+h-14})\\fs26\\fad(150,150)}}{cl['credit']}")
     elif cl.get('credit'): ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cred,,0,0,0,,{{\\an8\\pos(540,120)\\fad(150,150)}}{cl['credit']}")
 ass=f"""[Script Info]
@@ -188,7 +188,7 @@ for j,(cl,a,b) in enumerate(CL):
     cmd+=['-ss',f"{cl['ss']:.2f}",'-t',f'{b-a:.2f}','-i',cl['src']]
     if cl.get('mode')=='card':
         (w,h),(x,y)=cl['wh'],cl['xy']; cx,cy,cw,ch=cl['crop']
-        cmd+=['-loop','1','-t',f'{b-a:.2f}','-i',OUT+'/cardmask.png','-loop','1','-t',f'{b-a:.2f}','-i',OUT+'/cardframe.png']
+        cmd+=['-loop','1','-t',f'{b-a:.2f}','-i',OUT+f"/cardmask_{cl['label']}.png",'-loop','1','-t',f'{b-a:.2f}','-i',OUT+f"/cardframe_{cl['label']}.png"]
         fc.append(f"[{ins}:v]crop={cw}:{ch}:{cx}:{cy},scale={w}:{h},fps=30,format=rgba[cv{j}];[{ins+1}:v]format=gray,scale={w}:{h}[cm{j}];[cv{j}][cm{j}]alphamerge[ca{j}];[{ins+2}:v]format=rgba[cf{j}];[cf{j}][ca{j}]overlay=40:40:shortest=1,format=rgba,fade=in:st=0:d=0.18:alpha=1,fade=out:st={b-a-0.2:.2f}:d=0.2:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[cc{j}];[{base}][cc{j}]overlay={x-40}:{y-40}:eof_action=pass[cb{j}]"); base=f'cb{j}'; ins+=3; SFX.append(['pop',a-0.02]); continue
     fc.append(f"[{ins}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuva420p,fade=in:st=0:d=0.15:alpha=1,fade=out:st={b-a-0.15:.2f}:d=0.15:alpha=1,setpts=PTS-STARTPTS+{a:.3f}/TB[cl{j}];[{base}][cl{j}]overlay=0:0:eof_action=pass[cb{j}]"); base=f'cb{j}'; ins+=1
 for j,(f,a,x,y) in enumerate(OV):
