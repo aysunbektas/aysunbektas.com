@@ -162,6 +162,7 @@ input,select,textarea{font-family:inherit}
  .infl-card{min-height:0!important;padding:26px 22px!important}
  .ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .ep-grid .epc{margin-top:0!important}
+ .ep-grid .epw{margin-top:0!important}
  .davet{display:flex;flex-direction:column;min-height:0!important}
  .davet>div[style*="position: relative"]{order:1;padding:64px 20px 20px!important}
  .davet .stagep{position:relative!important;right:auto!important;order:2;height:auto!important;width:82%!important;max-width:none!important;margin:0 auto;display:block}
@@ -551,11 +552,15 @@ input,select,textarea{font-family:inherit}
 </div>
 <div class="rv ep-grid" style="flex: 1 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
 <sc-for list="{{ episodes }}" as="ep" hint-placeholder-count="4">
-<a href="{{ep.href}}" data-reel="{{ep.id}}" target="_blank" rel="noopener" aria-label="Bölüm {{ep.no}}: {{ep.t}}" class="epc" style="aspect-ratio: 9 / 16; border-radius: 16px; background: radial-gradient(120% 70% at 50% 100%, rgba(232,93,42,0.35), transparent 60%), linear-gradient(160deg, #572540, #4B1B35); border: 1px solid #673651; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; margin-top: {{ep.mt}}px; text-decoration: none; opacity: {{ep.op}};">
-<div style="display: flex; flex-direction: column; gap: 4px;"><div class="m" style="font-size: 10px; color: #E85D2A;">Bölüm {{ep.no}}</div><div class="m" style="font-size: 9px; color: #C6A6B8;">{{ep.d}}</div></div>
-<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: #E85D2A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -8px rgba(232,93,42,0.7);"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
-<div class="d" style="font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.02em; color: #F5EFE6;">{{ep.t}}</div>
+<div class="epw" style="display: flex; flex-direction: column; gap: 10px; margin-top: {{ep.mt}}px; min-width: 0;">
+<a href="{{ep.href}}" data-reel="{{ep.id}}" target="_blank" rel="noopener" aria-label="Bölüm {{ep.no}}: {{ep.t}}" class="epc" style="aspect-ratio: 9 / 16; border-radius: 16px; background: radial-gradient(120% 70% at 50% 100%, rgba(232,93,42,0.35), transparent 60%), linear-gradient(160deg, #572540, #4B1B35); border: 1px solid #673651; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; text-decoration: none;">
+<sc-if value="{{ ep.hasVid }}" hint-placeholder-val="{{ false }}"><video class="epv" src="{{ep.vid}}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></video><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,10,30,0.55) 0%, transparent 30%, transparent 55%, rgba(43,10,30,0.85) 100%);"></div></sc-if>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px;"><div class="m" style="font-size: 10px; color: #E85D2A;">Bölüm {{ep.no}}</div><div class="m" style="font-size: 9px; color: #F5EFE6; opacity: 0.8;">{{ep.d}}</div></div>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(232,93,42,0.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -8px rgba(232,93,42,0.7);"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+<div class="d" style="position: relative; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.02em; color: #F5EFE6;">{{ep.t}}</div>
 </a>
+<a href="{{ep.ig}}" target="_blank" rel="noopener" class="m" style="font-size: 9.5px; letter-spacing: 0.12em; white-space: nowrap; color: #E85D2A; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram'da izle</a>
+</div>
 </sc-for>
 </div>
 </div>
@@ -793,7 +798,7 @@ class Component extends DCLogic {
       { x: (920/12).toFixed(2), t: 'PR & etkinlik', r: 'Haber değeri ve deneyim' },
       { x: (1080/12).toFixed(2), t: 'Kanal & raf', r: 'Çok kanallı portföy ve dönüşüm' }
     ];
-    const episodes = [['01','Spotify Wrapped neden paylaşılır?',0,'DguNQGvhl1V','9 Aralık'],['02','2027 pazarlama trendleri',22,'DgzJIVsPlLN','10 Aralık'],['03','Takipçi sayısı ne kadar önemli?',0,'DhD67vAoH_j','17 Aralık'],['04','Reklam sahnesinin arkasında ne var?',22,'DhLN-S5I6us','20 Aralık']].map(([no,t,mt,id,d]) => ({ no, t, mt, id, d, href: id ? 'https://www.instagram.com/reel/' + id + '/' : 'https://www.instagram.com/bektasaysun_/reels/', op: id ? 1 : 0.55 }));
+    const episodes = [['01','Spotify Wrapped neden paylaşılır?',0,'DguNQGvhl1V','9 Aralık'],['02','2027 pazarlama trendleri',22,'DgzJIVsPlLN','10 Aralık'],['03','Takipçi sayısı ne kadar önemli?',0,'DhD67vAoH_j','17 Aralık'],['04','Reklam sahnesinin arkasında ne var?',22,'DhLN-S5I6us','20 Aralık']].map(([no,t,mt,id,d]) => ({ no, t, mt, id, d, vid: '', hasVid: false, ig: 'https://www.instagram.com/reel/' + id + '/', href: id ? 'https://www.instagram.com/reel/' + id + '/' : 'https://www.instagram.com/bektasaysun_/reels/', op: id ? 1 : 0.55 }));
     const steps = [];
     return {
       episodes,
@@ -908,6 +913,14 @@ class Component extends DCLogic {
     m.querySelector('iframe').src='https://www.instagram.com/reel/'+id+'/embed/';
     m.classList.add('on'); document.documentElement.style.overflow='hidden';
   });
+})();
+</script>
+<script>
+(function(){
+  function kick(){document.querySelectorAll('video.epv').forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});}
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(kick,100);}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',kick);window.addEventListener('load',kick);
+  ['touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,kick,{passive:true,once:true});});
 })();
 </script>
 </body>
